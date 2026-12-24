@@ -278,3 +278,13 @@
 .fpi-engine-cinematic_hero .fpi-engine-media-wrap:after,.fpi-engine-bento_showcase .fpi-engine-media-wrap:after,.fpi-engine-video_showcase .fpi-video-overlay{opacity:var(--fpi-engine-overlay-opacity,.76)}
 .fpi-engine-fullscreen_gallery:not(.fpi-setting-no-zoom) .fpi-engine-media{cursor:zoom-in;transition:transform .35s ease}
 .fpi-engine-fullscreen_gallery:not(.fpi-setting-no-zoom) .fpi-engine-media:hover{transform:scale(1.035)}
+
+/* Correct nested layout targets for the editorial renderer */
+.fpi-engine-editorial_split .fpi-editorial-layout{grid-template-columns:var(--fpi-engine-split-ratio,50%) 1fr}
+.fpi-engine-editorial_split.fpi-setting-image_side-start .fpi-editorial-artwork{grid-column:1;grid-row:1}
+.fpi-engine-editorial_split.fpi-setting-image_side-start .fpi-editorial-copy{grid-column:2;grid-row:1}
+.fpi-engine-editorial_split.fpi-setting-image_side-end .fpi-editorial-artwork{grid-column:2;grid-row:1}
+.fpi-engine-editorial_split.fpi-setting-image_side-end .fpi-editorial-copy{grid-column:1;grid-row:1}
+.fpi-engine-product_showcase:not(.fpi-setting-no-center-mode) .fpi-engine-track{justify-content:center}
+.fpi-engine-bento_showcase.fpi-setting-featured_span-3x2 .fpi-engine-slide.is-featured{grid-column:span 3;grid-row:span 2}
+@media(max-width:767px){.fpi-engine-bento_showcase.fpi-setting-featured_span-3x2 .fpi-engine-slide.is-featured{grid-column:span 2;grid-row:span 1}}
