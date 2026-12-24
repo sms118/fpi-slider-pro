@@ -48,6 +48,8 @@ final class EngineRenderer
         $videoAutoplay = filter_var($options['videoAutoplay'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $videoControls = filter_var($options['videoControls'] ?? true, FILTER_VALIDATE_BOOLEAN);
         $videoMuted = filter_var($options['videoMuted'] ?? true, FILTER_VALIDATE_BOOLEAN);
+        if (array_key_exists('show_controls', $engineSettings)) $videoControls = (bool) $engineSettings['show_controls'];
+        if (array_key_exists('mute_default', $engineSettings)) $videoMuted = (bool) $engineSettings['mute_default'];
         $videoLoop = filter_var($options['videoLoop'] ?? true, FILTER_VALIDATE_BOOLEAN);
         $loop = filter_var($options['loop'] ?? true, FILTER_VALIDATE_BOOLEAN);
         $drag = filter_var($options['drag'] ?? true, FILTER_VALIDATE_BOOLEAN);
