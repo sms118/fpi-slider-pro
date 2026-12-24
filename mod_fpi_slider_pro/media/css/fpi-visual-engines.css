@@ -253,7 +253,7 @@
 .fpi-engine-thumbnail_gallery .fpi-thumbnail-button{flex-basis:var(--fpi-engine-thumb-size,76px);width:var(--fpi-engine-thumb-size,76px);gap:var(--fpi-engine-thumb-gap,8px)}
 .fpi-visual-engine.fpi-setting-snap_strength-proximity .fpi-engine-track{scroll-snap-type:x proximity}
 .fpi-visual-engine.fpi-setting-snap_strength-mandatory .fpi-engine-track{scroll-snap-type:x mandatory}
-.fpi-visual-engine.fpi-setting-zoom_enabled-false .fpi-engine-media{animation:none}
+.fpi-visual-engine.fpi-setting-no-zoom .fpi-engine-media{animation:none}
 .fpi-visual-engine.fpi-setting-card_elevation-none .fpi-engine-slide{box-shadow:none}
 .fpi-visual-engine.fpi-setting-card_elevation-high .fpi-engine-slide{box-shadow:0 18px 42px rgba(0,0,0,.2)}
 .fpi-visual-engine.fpi-setting-divider_style-none .fpi-luxury-rule{display:none}
@@ -265,3 +265,12 @@
 .fpi-visual-engine.fpi-setting-card_style-outlined .fpi-engine-slide{box-shadow:none;border:1px solid color-mix(in srgb,var(--fpi-v-text) 18%,transparent)}
 .fpi-visual-engine.fpi-setting-card_style-elevated .fpi-engine-slide{box-shadow:var(--fpi-v-shadow)}
 .fpi-visual-engine.fpi-setting-no-category .fpi-portfolio-category,.fpi-visual-engine.fpi-setting-no-project-meta .fpi-portfolio-index{display:none}
+
+.fpi-visual-engine.fpi-setting-no-center-mode .fpi-engine-track{justify-content:flex-start}
+.fpi-visual-engine.fpi-setting-no-peek .fpi-engine-track{scroll-padding-inline:0}
+.fpi-engine-coverflow_3d .fpi-engine-slide.is-prev{transform:translateX(calc(-65% + var(--fpi-engine-stretch,0px))) rotateY(var(--fpi-engine-rotation,32deg)) scale(calc(.86 - var(--fpi-engine-modifier,2)*.04))}
+.fpi-engine-coverflow_3d .fpi-engine-slide.is-next{transform:translateX(calc(65% - var(--fpi-engine-stretch,0px))) rotateY(calc(-1 * var(--fpi-engine-rotation,32deg))) scale(calc(.86 - var(--fpi-engine-modifier,2)*.04))}
+.fpi-engine-thumbnail_gallery .fpi-thumbnail-nav{gap:var(--fpi-engine-thumb-gap,8px)}
+.fpi-visual-engine.fpi-setting-thumb_position-left .fpi-thumbnail-nav,.fpi-visual-engine.fpi-setting-thumb_position-right .fpi-thumbnail-nav{position:absolute;z-index:8;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;max-height:85%;overflow-y:auto}
+.fpi-visual-engine.fpi-setting-thumb_position-left .fpi-thumbnail-nav{left:10px}
+.fpi-visual-engine.fpi-setting-thumb_position-right .fpi-thumbnail-nav{right:10px}
