@@ -31,7 +31,12 @@
 
       slides.forEach((slide, i) => {
         const current = i === active;
+        const previous = slides.length > 2 && i === (active - 1 + slides.length) % slides.length;
+        const next = i === (active + 1) % slides.length;
         slide.classList.toggle('is-active', current);
+        slide.classList.toggle('is-prev', previous);
+        slide.classList.toggle('is-next', next);
+        slide.classList.toggle('is-far', !current && !previous && !next);
         slide.setAttribute('aria-hidden', current ? 'false' : 'true');
 
         slide.querySelectorAll('video').forEach((video) => {
@@ -45,6 +50,12 @@
             video.pause();
           }
         });
+      });
+
+      root.querySelectorAll('[data-fpi-thumb]').forEach((button) => {
+        const selected = Number.parseInt(button.dataset.fpiThumb || '-1', 10) === active;
+        button.classList.toggle('is-active', selected);
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
       });
 
       if (counter) {
@@ -62,6 +73,14 @@
 
       show(active + direction);
     };
+
+    root.querySelectorAll('[data-fpi-thumb]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number.parseInt(button.dataset.fpiThumb || '-1', 10);
+        if (Number.isInteger(index) && index >= 0 && index < slides.length) show(index);
+        start();
+      });
+    });
 
     root.querySelector('[data-fpi-prev]')?.addEventListener('click', () => move(-1));
     root.querySelector('[data-fpi-next]')?.addEventListener('click', () => move(1));
