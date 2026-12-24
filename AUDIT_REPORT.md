@@ -28,6 +28,7 @@
 - The module administrator form now exposes a schema-driven settings panel for all 12 engines. Values are retained per engine when switching engines, stored in the `engine_settings` JSON parameter, and normalized against the shared allowlist during rendering and Import/Export.
 
 ### Front-end behavior
+- The root package installer records only administrator language files it creates and removes those owned files plus empty language directories during package uninstall; pre-existing language files are not marked for deletion.
 - The new visual engines now receive the existing video controls, mute, loop and autoplay settings.
 - YouTube and Vimeo embed URLs receive the corresponding playback options; external iframe sources are loaded only for the active slide.
 - Navigation visibility, pagination type/style, progress bar, play/pause, fullscreen, loop, drag, mouse wheel, transition speed, Ken Burns, hover zoom and mouse parallax settings are now wired into the visual renderer.
