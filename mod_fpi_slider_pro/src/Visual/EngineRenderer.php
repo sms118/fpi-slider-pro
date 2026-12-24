@@ -57,6 +57,7 @@ final class EngineRenderer
         $requestedPaginationType = $options['paginationType'] ?? 'dots';
         $paginationType = in_array($requestedPaginationType, ['dots', 'fraction', 'thumbnails'], true) ? $requestedPaginationType : 'dots';
         $showProgress = filter_var($options['showProgress'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        if (array_key_exists('show_progress', $engineSettings)) $showProgress = (bool) $engineSettings['show_progress'];
         $showPlayPause = filter_var($options['showPlayPause'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $showFullscreen = filter_var($options['showFullscreen'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $requestedNavStyle = $options['navStyle'] ?? 'glass';
@@ -98,11 +99,11 @@ final class EngineRenderer
             $style .= '--fpi-engine-gallery-background:' . strtolower((string) $engineSettings['background']) . ';';
         }
         if (isset($engineSettings['stretch'])) $style .= '--fpi-engine-stretch:' . (int) $engineSettings['stretch'] . 'px;';
-        if (isset($engineSettings['modifier'])) $style .= '--fpi-engine-modifier:' . (int) $engineSettings['modifier'] . ';'
+        if (isset($engineSettings['modifier'])) $style .= '--fpi-engine-modifier:' . (int) $engineSettings['modifier'] . ';';
         if (isset($engineSettings['image_focus'])) {
             $focus = ['center'=>'center center','top'=>'center top','bottom'=>'center bottom','left'=>'left center','right'=>'right center'][$engineSettings['image_focus']] ?? 'center center';
             $style .= '--fpi-engine-image-position:' . $focus . ';';
-        };
+        }
         $effectClasses = [];
         if ($kenBurns) $effectClasses[] = 'fpi-kenburns';
         if ($hoverZoom) $effectClasses[] = 'fpi-hover-zoom';
