@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace FpiSliderPro\\Site\\Visual\\Renderers;
+namespace FpiSliderPro\Site\Visual\Renderers;
 
 abstract class AbstractRenderer implements RendererInterface
 {
@@ -14,7 +14,7 @@ abstract class AbstractRenderer implements RendererInterface
     {
         $url = trim($url);
 
-        if ($url === '' || preg_match('/[\\x00-\\x20]/', $url) || preg_match('/^(javascript|data|vbscript):/i', $url)) {
+        if ($url === '' || preg_match('/[\x00-\x20]/', $url) || preg_match('/^(javascript|data|vbscript):/i', $url)) {
             return '';
         }
 
@@ -56,7 +56,7 @@ abstract class AbstractRenderer implements RendererInterface
             return '';
         }
 
-        if (!class_exists(\\DOMDocument::class)) {
+        if (!class_exists(\DOMDocument::class)) {
             // Fail closed on hosts without ext-dom rather than retaining
             // potentially executable attributes from user-authored content.
             return htmlspecialchars(strip_tags($html), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -65,7 +65,7 @@ abstract class AbstractRenderer implements RendererInterface
         $previous = libxml_use_internal_errors(true);
 
         try {
-            $document = new \\DOMDocument('1.0', 'UTF-8');
+            $document = new \DOMDocument('1.0', 'UTF-8');
             $document->loadHTML(
                 '<?xml encoding="UTF-8"><div id="fpi-sanitize-root">' . $html . '</div>',
                 LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NONET
@@ -85,7 +85,7 @@ abstract class AbstractRenderer implements RendererInterface
             }
 
             return $result;
-        } catch (\\Throwable $exception) {
+        } catch (\Throwable $exception) {
             return htmlspecialchars(strip_tags($html), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         } finally {
             libxml_clear_errors();
@@ -93,7 +93,7 @@ abstract class AbstractRenderer implements RendererInterface
         }
     }
 
-    private function sanitizeChildren(\\DOMNode $parent): void
+    private function sanitizeChildren(\DOMNode $parent): void
     {
         $allowed = ['p', 'br', 'strong', 'b', 'em', 'i', 'ul', 'ol', 'li', 'span'];
         $removeWithContent = ['script', 'style', 'iframe', 'object', 'embed', 'svg', 'math', 'template'];
@@ -105,12 +105,12 @@ abstract class AbstractRenderer implements RendererInterface
         }
 
         foreach ($children as $child) {
-            if ($child instanceof \\DOMComment || $child instanceof \\DOMProcessingInstruction) {
+            if ($child instanceof \DOMComment || $child instanceof \DOMProcessingInstruction) {
                 $parent->removeChild($child);
                 continue;
             }
 
-            if (!$child instanceof \\DOMElement) {
+            if (!$child instanceof \DOMElement) {
                 continue;
             }
 
