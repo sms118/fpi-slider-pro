@@ -34,7 +34,8 @@ final class EngineRenderer
         if (!in_array($skin, self::COMPATIBILITY[$engine] ?? [], true)) $skin = (self::COMPATIBILITY[$engine][0] ?? 'clean_minimal');
         $motion = preg_match('/^[a-z0-9_-]{1,32}$/', $motion) ? $motion : 'fade';
         $skinTokens = self::tokens($skin);
-        $heightMode = in_array(($options['heightMode'] ?? 'fixed'), ['fixed', 'auto', 'aspect'], true) ? $options['heightMode'] : 'fixed';
+        $requestedHeightMode = $options['heightMode'] ?? 'fixed';
+        $heightMode = in_array($requestedHeightMode, ['fixed', 'auto', 'aspect'], true) ? $requestedHeightMode : 'fixed';
         $height = max(180, min(1600, (int) ($options['height'] ?? 500)));
         $heightTablet = max(160, min(1200, (int) ($options['heightTablet'] ?? 400)));
         $heightMobile = max(140, min(900, (int) ($options['heightMobile'] ?? 300)));
