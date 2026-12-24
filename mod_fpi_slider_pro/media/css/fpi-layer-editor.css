@@ -45,3 +45,11 @@
 .fpi-layer-editor__media-actions button:disabled{opacity:.5;cursor:not-allowed}
 .fpi-layer-editor__media-control input:focus-visible,.fpi-layer-editor__media-actions button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 @media(max-width:600px){.fpi-layer-editor__media-preview{min-height:70px}.fpi-layer-editor__media-preview img,.fpi-layer-editor__media-preview video{max-height:120px}.fpi-layer-editor__media-actions button{flex:1 1 auto}}
+
+
+.fpi-layer-editor__alignment{display:flex;flex-direction:column;gap:6px;margin:8px 0 12px;padding:9px;border:1px solid #dbe3ec;border-radius:7px;background:#f8fafc}
+.fpi-layer-editor__alignment>strong{font-size:12px}
+.fpi-layer-editor__alignment-row{display:flex;flex-wrap:wrap;gap:6px}
+.fpi-layer-editor__alignment-row button{flex:1 1 auto;min-width:88px;font-size:11px}
+.fpi-layer-editor__alignment-row button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+@media(max-width:480px){.fpi-layer-editor__alignment-row button{min-width:calc(50% - 6px)}}
