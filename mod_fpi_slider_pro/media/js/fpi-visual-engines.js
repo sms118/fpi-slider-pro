@@ -82,6 +82,35 @@
       });
     });
 
+    // Keyboard navigation (RTL-aware) and touch/pen swipes for slide-based engines.
+    root.addEventListener('keydown', (event) => {
+      if (isScrollLayout || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const rtl = window.getComputedStyle(root).direction === 'rtl';
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      show(active + (rtl ? -direction : direction));
+      start();
+    });
+
+    let pointerStart = null;
+    root.addEventListener('pointerdown', (event) => {
+      if (isScrollLayout || !['touch', 'pen'].includes(event.pointerType)) return;
+      if (event.target.closest('button, a, input, textarea, select, [data-fpi-thumb]')) return;
+      pointerStart = { x: event.clientX, y: event.clientY };
+    }, { passive: true });
+    root.addEventListener('pointerup', (event) => {
+      if (!pointerStart) return;
+      const deltaX = event.clientX - pointerStart.x;
+      const deltaY = event.clientY - pointerStart.y;
+      pointerStart = null;
+      if (Math.abs(deltaX) < 45 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return;
+      show(active + (deltaX < 0 ? 1 : -1));
+      start();
+    }, { passive: true });
+    root.addEventListener('pointercancel', () => { pointerStart = null; }, { passive: true });
+
     root.querySelector('[data-fpi-prev]')?.addEventListener('click', () => move(-1));
     root.querySelector('[data-fpi-next]')?.addEventListener('click', () => move(1));
 
