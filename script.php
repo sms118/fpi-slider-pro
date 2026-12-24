@@ -17,7 +17,11 @@ return new class () implements InstallerScriptInterface {
 
     public function install(InstallerAdapter $parent): bool { return true; }
     public function update(InstallerAdapter $parent): bool { return true; }
-    public function uninstall(InstallerAdapter $parent): bool { return true; }
+    public function uninstall(InstallerAdapter $parent): bool
+    {
+        self::removeOwnedAdministratorLanguageFiles();
+        return true;
+    }
 
     public function postflight(string $type, InstallerAdapter $parent): bool
     {
@@ -98,6 +102,58 @@ return new class () implements InstallerScriptInterface {
 
 
 
+    private static function languageOwnershipMarker(): string
+    {
+        return JPATH_ADMINISTRATOR . '/cache/fpi-slider-pro-language-files.json';
+    }
+
+    private static function recordOwnedLanguageFile(string $relativePath): void
+    {
+        $marker = self::languageOwnershipMarker();
+        $owned = [];
+        if (is_file($marker) && !is_link($marker)) {
+            $decoded = json_decode((string) file_get_contents($marker), true);
+            if (is_array($decoded) && isset($decoded['files']) && is_array($decoded['files'])) {
+                $owned = array_values(array_filter($decoded['files'], 'is_string'));
+            }
+        }
+        if (!in_array($relativePath, $owned, true)) {
+            $owned[] = $relativePath;
+        }
+        $json = json_encode(['files' => $owned], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+        $temporary = $marker . '.tmp';
+        if (is_link($temporary) || file_put_contents($temporary, $json, LOCK_EX) === false || !@rename($temporary, $marker)) {
+            @unlink($temporary);
+            throw new RuntimeException('Unable to record ownership of administrator language files.');
+        }
+    }
+
+    private static function removeOwnedAdministratorLanguageFiles(): void
+    {
+        $marker = self::languageOwnershipMarker();
+        if (!is_file($marker) || is_link($marker)) {
+            return;
+        }
+        $decoded = json_decode((string) file_get_contents($marker), true);
+        $owned = is_array($decoded) && is_array($decoded['files'] ?? null) ? $decoded['files'] : [];
+        foreach ($owned as $relativePath) {
+            if (!is_string($relativePath) || !preg_match('#^(fa-IR|en-GB)/\1\.(mod_fpi_slider_pro\.ini|mod_fpi_slider_pro\.sys\.ini)$#', $relativePath)) {
+                continue;
+            }
+            $target = JPATH_ADMINISTRATOR . '/language/' . $relativePath;
+            if (is_file($target) && !is_link($target)) {
+                @unlink($target);
+            }
+        }
+        @unlink($marker);
+        foreach (['fa-IR', 'en-GB'] as $tag) {
+            $directory = JPATH_ADMINISTRATOR . '/language/' . $tag;
+            if (is_dir($directory) && !is_link($directory) && array_diff(scandir($directory) ?: [], ['.', '..']) === []) {
+                @rmdir($directory);
+            }
+        }
+    }
+
     private static function ensureAdministratorLanguageFiles(): void
     {
         $languages = ['fa-IR', 'en-GB'];
@@ -124,7 +180,12 @@ return new class () implements InstallerScriptInterface {
                 if (is_link($target)) {
                     throw new RuntimeException('Administrator language file must not be a symbolic link: ' . $target);
                 }
-                if (!is_file($target) || !hash_equals((string) hash_file('sha256', $source), (string) hash_file('sha256', $target))) {
+                if (!is_file($target)) {
+                    if (!@copy($source, $target)) {
+                        throw new RuntimeException('Unable to install administrator language file: ' . $target);
+                    }
+                    self::recordOwnedLanguageFile($tag . '/' . $tag . '.' . $baseName);
+                } elseif (!hash_equals((string) hash_file('sha256', $source), (string) hash_file('sha256', $target))) {
                     if (!@copy($source, $target)) {
                         throw new RuntimeException('Unable to install administrator language file: ' . $target);
                     }
