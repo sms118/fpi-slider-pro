@@ -190,10 +190,11 @@ return new class () implements InstallerScriptInterface {
                         @unlink($target);
                         throw $exception;
                     }
-                } elseif (!hash_equals((string) hash_file('sha256', $source), (string) hash_file('sha256', $target))) {
-                    if (!@copy($source, $target)) {
-                        throw new RuntimeException('Unable to install administrator language file: ' . $target);
-                    }
+                } else {
+                    // Preserve administrator-managed translations. Package updates must
+                    // never overwrite an existing file that the package does not own.
+                    // Only files created by this installer are tracked for uninstall.
+                    continue;
                 }
             }
         }
