@@ -5,7 +5,12 @@ defined('_JEXEC') or die;
 
 $rendererDir = __DIR__ . '/Renderers/';
 foreach (['RendererInterface.php','AbstractRenderer.php','CinematicHeroRenderer.php','EditorialSplitRenderer.php','ProductShowcaseRenderer.php','Coverflow3DRenderer.php','BentoShowcaseRenderer.php','LuxuryMinimalRenderer.php','HorizontalCardsRenderer.php','VerticalStoryRenderer.php','ThumbnailGalleryRenderer.php','FullscreenGalleryRenderer.php','VideoShowcaseRenderer.php','PortfolioSliderRenderer.php','RendererRegistry.php'] as $rendererFile) {
-    require_once $rendererDir . $rendererFile;
+    $rendererPath = $rendererDir . $rendererFile;
+    if (!is_file($rendererPath)) {
+        \Joomla\CMS\Log\Log::add('FPI Slider Pro renderer file is missing: ' . $rendererFile, \Joomla\CMS\Log\Log::ERROR, 'fpi_slider');
+        return;
+    }
+    require_once $rendererPath;
 }
 
 /** Server-side renderer for the new independent visual engines. */

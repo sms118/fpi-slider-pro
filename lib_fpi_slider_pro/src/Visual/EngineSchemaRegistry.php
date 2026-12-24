@@ -48,6 +48,16 @@ final class EngineSchemaRegistry
         'video_fit'=>['type'=>'select','options'=>['cover','contain'],'default'=>'cover'], 'poster_mode'=>['type'=>'select','options'=>['poster','first-frame'],'default'=>'poster'], 'show_controls'=>['type'=>'boolean','default'=>true], 'mute_default'=>['type'=>'boolean','default'=>true],
         'show_category'=>['type'=>'boolean','default'=>true], 'show_project_meta'=>['type'=>'boolean','default'=>true], 'card_style'=>['type'=>'select','options'=>['flat','outlined','elevated'],'default'=>'elevated'],
     ];
+    public static function all(): array
+    {
+        $all = [];
+        foreach (array_keys(self::SCHEMAS) as $engine) {
+            $all[$engine] = self::forEngine($engine);
+        }
+
+        return $all;
+    }
+
     public static function forEngine(string $engine): array
     {
         $keys = self::SCHEMAS[$engine] ?? [];
@@ -69,10 +79,20 @@ final class EngineSchemaRegistry
         $out = [];
         foreach ($schema as $key => $definition) {
             $value = $values[$key] ?? $definition['default'] ?? null;
-            if ($definition['type'] === 'number') $value = is_numeric($value) ? max($definition['min'], min($definition['max'], (float)$value)) : $definition['default'];
-            elseif ($definition['type'] === 'boolean') $value = filter_var($value, FILTER_VALIDATE_BOOL);
-            elseif ($definition['type'] === 'select' && !in_array($value, $definition['options'], true)) $value = $definition['default'];
-            elseif ($definition['type'] === 'color' && (!is_string($value) || !preg_match('/^#[0-9a-f]{6}$/i', $value))) $value = $definition['default'];
+            if ($definition['type'] === 'number') {
+                $value = is_scalar($value) && is_numeric($value)
+                    ? (int) max($definition['min'], min($definition['max'], (float) $value))
+                    : (int) $definition['default'];
+            } elseif ($definition['type'] === 'boolean') {
+                $validBooleans = [true, false, 1, 0, '1', '0', 'true', 'false', 'on', 'off', 'yes', 'no'];
+                $value = in_array($value, $validBooleans, true)
+                    ? filter_var($value, FILTER_VALIDATE_BOOL)
+                    : (bool) $definition['default'];
+            } elseif ($definition['type'] === 'select' && !in_array($value, $definition['options'], true)) {
+                $value = $definition['default'];
+            } elseif ($definition['type'] === 'color' && (!is_string($value) || !preg_match('/^#[0-9a-f]{6}$/i', $value))) {
+                $value = $definition['default'];
+            }
             $out[$key] = $value;
         }
         return $out;
