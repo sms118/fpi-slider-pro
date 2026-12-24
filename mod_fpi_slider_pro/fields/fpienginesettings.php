@@ -20,7 +20,7 @@ class JFormFieldFpienginesettings extends FormField
         }
 
         $schemas = \FpiSliderPro\Library\Visual\EngineSchemaRegistry::all();
-        $encodedSchemas = json_encode($schemas, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
+        $encodedSchemas = json_encode($schemas, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP);
         $value = is_string($this->value) ? $this->value : '';
         if (strlen($value) > 32768 || !is_array(json_decode($value, true))) {
             $value = '{}';
