@@ -89,6 +89,15 @@ final class EngineRenderer
         }
         if (isset($engineSettings['overlay_strength'])) $style .= '--fpi-engine-overlay-opacity:' . (max(0, min(90, (int) $engineSettings['overlay_strength'])) / 100) . ';';
         if (isset($engineSettings['image_ratio'])) $style .= '--fpi-engine-image-ratio:' . self::e((string) $engineSettings['image_ratio']) . ';';
+        if (isset($engineSettings['split_ratio'])) {
+            $ratio = explode('/', (string) $engineSettings['split_ratio']);
+            $style .= '--fpi-engine-split-ratio:' . (int) ($ratio[0] ?? 50) . '%;';
+        }
+        if (isset($engineSettings['background']) && preg_match('/^#[0-9a-f]{6}$/i', (string) $engineSettings['background'])) {
+            $style .= '--fpi-engine-gallery-background:' . strtolower((string) $engineSettings['background']) . ';';
+        }
+        if (isset($engineSettings['stretch'])) $style .= '--fpi-engine-stretch:' . (int) $engineSettings['stretch'] . 'px;';
+        if (isset($engineSettings['modifier'])) $style .= '--fpi-engine-modifier:' . (int) $engineSettings['modifier'] . ';'
         if (isset($engineSettings['image_focus'])) {
             $focus = ['center'=>'center center','top'=>'center top','bottom'=>'center bottom','left'=>'left center','right'=>'right center'][$engineSettings['image_focus']] ?? 'center center';
             $style .= '--fpi-engine-image-position:' . $focus . ';';
@@ -169,14 +178,14 @@ final class EngineRenderer
     {
         $classes = [];
         foreach ([
-            'show_kicker'=>'no-kicker', 'show_progress'=>'no-progress', 'show_price'=>'no-price',
-            'show_discount'=>'no-discount', 'show_labels'=>'no-labels', 'show_counter'=>'no-counter',
+            'show_progress'=>'no-progress', 'show_labels'=>'no-labels', 'show_counter'=>'no-counter',
             'show_caption'=>'no-caption', 'show_controls'=>'no-video-controls',
+            'story_progress'=>'no-story-progress', 'numbering'=>'no-numbering', 'zoom_enabled'=>'no-zoom',
             'show_category'=>'no-category', 'show_project_meta'=>'no-project-meta',
         ] as $key => $class) {
             if (array_key_exists($key, $settings) && !$settings[$key]) $classes[] = 'fpi-setting-' . $class;
         }
-        foreach (['content_alignment','image_side','divider_style','card_elevation','snap_strength','thumb_position','image_fit','video_fit','poster_mode','card_style','featured_span'] as $key) {
+        foreach (['content_alignment','image_side','divider_style','card_elevation','snap_strength','thumb_position','image_fit','video_fit','poster_mode','card_style','featured_span','snap_strength'] as $key) {
             if (isset($settings[$key]) && is_string($settings[$key])) $classes[] = 'fpi-setting-' . $key . '-' . preg_replace('/[^a-z0-9_-]/', '', $settings[$key]);
         }
         return $classes ? ' ' . implode(' ', $classes) : '';
