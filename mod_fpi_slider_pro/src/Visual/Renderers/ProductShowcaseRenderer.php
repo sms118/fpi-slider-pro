@@ -7,8 +7,7 @@ final class ProductShowcaseRenderer extends AbstractRenderer
     {
         $media = $this->media($slide, $index);
         $copy = $this->copy($slide);
-        $body = '<div class="fpi-engine-media-wrap">'.$media.'</div><div class="fpi-product-meta">'.$copy.'</div>';
-        $extra = '' ;
-        return $this->article($body, $index, $total, $extra);
+        $body = '<div class="fpi-product-card"><div class="fpi-engine-media-wrap fpi-product-card-media">'.$media.'</div><div class="fpi-product-meta"><span class="fpi-product-index">'.sprintf('%02d', $index + 1).'</span>'.$copy.'</div></div>';
+        return $this->article($body, $index, $total, 'fpi-product-item');
     }
 }
