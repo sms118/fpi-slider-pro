@@ -274,3 +274,7 @@
 .fpi-visual-engine.fpi-setting-thumb_position-left .fpi-thumbnail-nav,.fpi-visual-engine.fpi-setting-thumb_position-right .fpi-thumbnail-nav{position:absolute;z-index:8;top:50%;bottom:auto;transform:translateY(-50%);flex-direction:column;max-height:85%;overflow-y:auto}
 .fpi-visual-engine.fpi-setting-thumb_position-left .fpi-thumbnail-nav{left:10px}
 .fpi-visual-engine.fpi-setting-thumb_position-right .fpi-thumbnail-nav{right:10px}
+
+.fpi-engine-cinematic_hero .fpi-engine-media-wrap:after,.fpi-engine-bento_showcase .fpi-engine-media-wrap:after,.fpi-engine-video_showcase .fpi-video-overlay{opacity:var(--fpi-engine-overlay-opacity,.76)}
+.fpi-engine-fullscreen_gallery:not(.fpi-setting-no-zoom) .fpi-engine-media{cursor:zoom-in;transition:transform .35s ease}
+.fpi-engine-fullscreen_gallery:not(.fpi-setting-no-zoom) .fpi-engine-media:hover{transform:scale(1.035)}
