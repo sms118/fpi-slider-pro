@@ -42,6 +42,22 @@ final class EngineRenderer
             $html .= self::renderSlide($slide, $engine, (int)$i, count($slides));
         }
         $html .= '</div>';
+        if ($engine === 'thumbnail_gallery' && count($slides) > 1) {
+            $html .= '<nav class="fpi-thumbnail-nav" aria-label="Slide thumbnails">';
+            foreach ($slides as $thumbIndex => $thumbSlide) {
+                if (!is_array($thumbSlide)) { continue; }
+                $thumbImage = self::safeUrl((string) ($thumbSlide['image'] ?? $thumbSlide['video_poster'] ?? ''));
+                $thumbTitle = self::e((string) ($thumbSlide['title'] ?? ('Slide ' . ($thumbIndex + 1))));
+                $html .= '<button type="button" class="fpi-thumbnail-button' . ($thumbIndex === 0 ? ' is-active' : '') . '" data-fpi-thumb="' . (int) $thumbIndex . '" aria-label="' . $thumbTitle . '" aria-pressed="' . ($thumbIndex === 0 ? 'true' : 'false') . '">';
+                if ($thumbImage !== '') {
+                    $html .= '<img src="' . self::e($thumbImage) . '" alt="" loading="lazy">';
+                } else {
+                    $html .= '<span>' . sprintf('%02d', $thumbIndex + 1) . '</span>';
+                }
+                $html .= '</button>';
+            }
+            $html .= '</nav>';
+        }
         if (count($slides) > 1) {
             $html .= '<div class="fpi-engine-controls"><button type="button" data-fpi-prev aria-label="Previous slide">‹</button><span data-fpi-counter>01 / ' . sprintf('%02d', count($slides)) . '</span><button type="button" data-fpi-next aria-label="Next slide">›</button></div>';
         }
