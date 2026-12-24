@@ -16,12 +16,12 @@ final class EngineSchemaRegistry
         'product_showcase' => ['visible_slides','gap','image_ratio','card_elevation','center_mode'],
         'coverflow_3d' => ['visible_slides','depth','rotation','stretch','modifier','center_mode'],
         'bento_showcase' => ['columns','featured_span','card_ratio','gap','show_labels'],
-        'luxury_minimal' => ['height','content_alignment','image_focus','show_kicker','divider_style'],
+        'luxury_minimal' => ['height','content_alignment','image_focus','divider_style'],
         'horizontal_cards' => ['visible_slides','card_width','image_ratio','gap','peek'],
         'vertical_story' => ['story_progress','numbering','snap_strength','content_alignment','height'],
         'thumbnail_gallery' => ['thumb_position','thumb_size','thumb_gap','image_ratio','show_counter'],
         'fullscreen_gallery' => ['image_fit','show_counter','show_caption','zoom_enabled','background'],
-        'video_showcase' => ['video_fit','poster_mode','show_controls','mute_default','show_caption'],
+        'video_showcase' => ['video_fit','show_controls','mute_default','show_caption'],
         'portfolio_slider' => ['visible_slides','image_ratio','show_category','show_project_meta','card_style'],
     ];
     private const DEFINITIONS = [
@@ -29,12 +29,11 @@ final class EngineSchemaRegistry
         'content_alignment'=>['type'=>'select','options'=>['start','center','end'],'default'=>'start'],
         'image_focus'=>['type'=>'select','options'=>['center','top','bottom','left','right'],'default'=>'center'],
         'overlay_strength'=>['type'=>'number','min'=>0,'max'=>90,'default'=>35],
-        'show_kicker'=>['type'=>'boolean','default'=>true], 'show_progress'=>['type'=>'boolean','default'=>true],
+        'show_progress'=>['type'=>'boolean','default'=>true],
         'split_ratio'=>['type'=>'select','options'=>['40/60','50/50','60/40'],'default'=>'50/50'],
         'image_side'=>['type'=>'select','options'=>['start','end'],'default'=>'end'],
         'media_radius'=>['type'=>'number','min'=>0,'max'=>48,'default'=>12],
         'image_ratio'=>['type'=>'select','options'=>['1/1','4/5','3/2','16/9'],'default'=>'4/5'],
-        'show_price'=>['type'=>'boolean','default'=>true], 'show_discount'=>['type'=>'boolean','default'=>true],
         'card_elevation'=>['type'=>'select','options'=>['none','soft','high'],'default'=>'soft'], 'center_mode'=>['type'=>'boolean','default'=>true],
         'depth'=>['type'=>'number','min'=>0,'max'=>500,'default'=>120], 'rotation'=>['type'=>'number','min'=>0,'max'=>60,'default'=>35],
         'stretch'=>['type'=>'number','min'=>-100,'max'=>100,'default'=>0], 'modifier'=>['type'=>'number','min'=>1,'max'=>5,'default'=>2],
@@ -45,7 +44,7 @@ final class EngineSchemaRegistry
         'story_progress'=>['type'=>'boolean','default'=>true], 'numbering'=>['type'=>'boolean','default'=>true], 'snap_strength'=>['type'=>'select','options'=>['mandatory','proximity'],'default'=>'mandatory'],
         'thumb_position'=>['type'=>'select','options'=>['bottom','left','right'],'default'=>'bottom'], 'thumb_size'=>['type'=>'number','min'=>48,'max'=>180,'default'=>88], 'thumb_gap'=>['type'=>'number','min'=>2,'max'=>24,'default'=>8], 'show_counter'=>['type'=>'boolean','default'=>true],
         'image_fit'=>['type'=>'select','options'=>['contain','cover'],'default'=>'contain'], 'show_caption'=>['type'=>'boolean','default'=>true], 'zoom_enabled'=>['type'=>'boolean','default'=>true], 'background'=>['type'=>'color','default'=>'#111111'],
-        'video_fit'=>['type'=>'select','options'=>['cover','contain'],'default'=>'cover'], 'poster_mode'=>['type'=>'select','options'=>['poster','first-frame'],'default'=>'poster'], 'show_controls'=>['type'=>'boolean','default'=>true], 'mute_default'=>['type'=>'boolean','default'=>true],
+        'video_fit'=>['type'=>'select','options'=>['cover','contain'],'default'=>'cover'], 'show_controls'=>['type'=>'boolean','default'=>true], 'mute_default'=>['type'=>'boolean','default'=>true],
         'show_category'=>['type'=>'boolean','default'=>true], 'show_project_meta'=>['type'=>'boolean','default'=>true], 'card_style'=>['type'=>'select','options'=>['flat','outlined','elevated'],'default'=>'elevated'],
     ];
     public static function all(): array
