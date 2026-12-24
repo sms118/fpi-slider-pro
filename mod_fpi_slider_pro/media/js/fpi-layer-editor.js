@@ -111,7 +111,7 @@
   const groupTargets=()=>{const rows=layerRows(findSlide(root));const selected=(root._fpiSelectedRows||[row]).filter(item=>rows.includes(item));return selected.includes(row)?selected:[...selected,row];};
   const groupApply=panel.querySelector('[data-layer-group-apply]');
   if(groupApply)groupApply.addEventListener('click',()=>{
-   const name=String(groupNameInput?.value||'').replace(/[\\u0000-\\u001f\\u007f]/g,'').trim().slice(0,64);
+   const name=String(groupNameInput?.value||'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,64);
    if(!name){if(groupStatus)groupStatus.textContent=isFa?'نام گروه را وارد کنید':'Enter a group name';return;}
    const id='fpi-group-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
    const targets=groupTargets();
