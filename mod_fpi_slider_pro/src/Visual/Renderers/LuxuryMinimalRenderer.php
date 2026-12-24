@@ -7,8 +7,7 @@ final class LuxuryMinimalRenderer extends AbstractRenderer
     {
         $media = $this->media($slide, $index);
         $copy = $this->copy($slide);
-        $body = '<div class="fpi-engine-media-wrap">'.$media.'</div><div class="fpi-luxury-copy">'.$copy.'</div>';
-        $extra = '' ;
-        return $this->article($body, $index, $total, $extra);
+        $body = '<div class="fpi-luxury-composition"><figure class="fpi-engine-media-wrap fpi-luxury-frame">'.$media.'</figure><div class="fpi-luxury-copy"><span class="fpi-luxury-rule" aria-hidden="true"></span>'.$copy.'</div></div>';
+        return $this->article($body, $index, $total, 'fpi-luxury-item');
     }
 }
