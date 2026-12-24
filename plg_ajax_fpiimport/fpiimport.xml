@@ -11,6 +11,5 @@
     <description>FPI Slider Pro Import/Export transport for Joomla com_ajax, backed by the shared FPI Slider Pro library.</description>
     <files>
         <filename plugin="fpiimport">fpiimport.php</filename>
-        <folder>language</folder>
     </files>
 </extension>

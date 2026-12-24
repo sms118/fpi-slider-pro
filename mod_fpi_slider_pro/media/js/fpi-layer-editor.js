@@ -80,7 +80,7 @@
     };
     const choices=Array.isArray(responsiveSchema[key]?.values)?responsiveSchema[key].values:[];
     const options=choices.map(optionValue=>[optionValue,optionLabels[optionValue]||optionValue]);
-    return '<label>'+label+'<select data-responsive-control="'+key+'">'+options.map(([optionValue,text])=>'<option value="'+optionValue+'" '+(String(val)===optionValue?'selected':'')+'>'+text+'</option>').join('')+'</select></label>';
+    return '<label>'+label+'<select data-responsive-control="'+key+'">'+options.map(([optionValue,text])=>'<option value="'+attr(optionValue)+'" '+(String(val)===optionValue?'selected':'')+'>'+attr(text)+'</option>').join('')+'</select></label>';
    }
    const definition=responsiveSchema[key]||{};
    const step=definition.step??1;
@@ -95,7 +95,8 @@
    const label=isFa?({desktop:'دسکتاپ',tablet:'تبلت',mobile:'موبایل'}[deviceName]):deviceName;
    return '<label><input type="checkbox" data-layer-visible="'+deviceName+'" '+(checked?'checked':'')+'> '+label+'</label>';
   }).join('');
-  const layerKind=value(row,'l_type');
+  const rawLayerKind=value(row,'l_type');
+  const layerKind=['text','heading','button','image','video','shape'].includes(rawLayerKind)?rawLayerKind:'text';
   const mediaKey=layerKind==='image'?'l_image':(layerKind==='video'?'l_video':'');
   const mediaValue=mediaKey?legacyFieldValue(row,mediaKey):'';
   const mediaMarkup=mediaKey?'<div class="fpi-layer-editor__media-control" data-layer-media-control data-media-kind="'+layerKind+'"><label>'+(isFa?(layerKind==='image'?'تصویر لایه':'ویدئوی لایه'):(layerKind==='image'?'Layer image':'Layer video'))+'<input type="text" data-layer-media value="'+attr(mediaValue)+'" placeholder="images/example.'+(layerKind==='image'?'jpg':'mp4')+'"></label><div class="fpi-layer-editor__media-preview" data-layer-media-preview>'+(mediaValue?(layerKind==='image'?'<img src="'+attr(resolveMediaUrl(root,mediaValue))+'" alt="">':'<video src="'+attr(resolveMediaUrl(root,mediaValue))+'" muted playsinline preload="metadata" controls></video>'):'<span class="fpi-layer-editor__media-empty">'+(isFa?'هنوز رسانه‌ای انتخاب نشده است':'No media selected')+'</span>')+'</div><div class="fpi-layer-editor__media-actions"><button type="button" class="btn btn-sm btn-outline-primary" data-layer-media-pick>'+(isFa?'انتخاب از رسانه':'Select from Media')+'</button><button type="button" class="btn btn-sm btn-outline-danger" data-layer-media-clear '+(mediaValue?'':'disabled')+'>'+(isFa?'حذف رسانه':'Clear media')+'</button></div></div>':'';
@@ -591,9 +592,15 @@
    const itemNode=root.querySelector('[data-preview-layer][data-layer-index="'+itemIndex+'"]');
    const itemRect=itemNode?itemNode.getBoundingClientRect():null;
    const referenceScale=stage.clientWidth/(Number(stage.dataset.referenceWidth)||1200);
-   return {row:item,x:Number(value(item,'l_x'))||0,y:Number(value(item,'l_y'))||0,width:itemRect?itemRect.width/(referenceScale||1):Math.max(24,Number(value(item,'l_width'))||24),height:itemRect?itemRect.height/(referenceScale||1):Math.max(20,Number(value(item,'l_height'))||20)};
+   const model=modelForRow(item);
+   const deviceState=model.devices[activeDevice(item)]||model.devices.desktop;
+   const configuredWidth=Number(deviceState.width)||0;
+   const configuredHeight=Number(deviceState.height)||0;
+   return {row:item,x:Number(deviceState.x)||0,y:Number(deviceState.y)||0,width:configuredWidth>0?configuredWidth:(itemRect?itemRect.width/(referenceScale||1):24),height:configuredHeight>0?configuredHeight:(itemRect?itemRect.height/(referenceScale||1):20)};
   });
-  action={node,root,row,stage,pointerId:e.pointerId,mode:resizing?'resize':'move',startX:e.clientX,startY:e.clientY,startW:node.getBoundingClientRect().width,startH:node.getBoundingClientRect().height,scale:stage.clientWidth/(Number(stage.dataset.referenceWidth)||1200),groupStart,stageRect:rect,rtl:getComputedStyle(stage).direction==='rtl'};node.classList.add('is-dragging');try{stage.setPointerCapture(e.pointerId);}catch(_error){}refresh(root);e.preventDefault();
+  const referenceScale=stage.clientWidth/(Number(stage.dataset.referenceWidth)||1200);
+  const activeDimensions=groupStart.find(item=>item.row===row);
+  action={node,root,row,stage,pointerId:e.pointerId,mode:resizing?'resize':'move',startX:e.clientX,startY:e.clientY,startW:activeDimensions?activeDimensions.width*referenceScale:node.getBoundingClientRect().width,startH:activeDimensions?activeDimensions.height*referenceScale:node.getBoundingClientRect().height,scale:referenceScale,groupStart,stageRect:rect,rtl:getComputedStyle(stage).direction==='rtl'};node.classList.add('is-dragging');try{stage.setPointerCapture(e.pointerId);}catch(_error){}refresh(root);e.preventDefault();
  });
  document.addEventListener('pointermove',e=>{
   if(!action||e.pointerId!==action.pointerId)return;const rect=action.stage.getBoundingClientRect();

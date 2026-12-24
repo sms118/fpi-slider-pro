@@ -1,0 +1,49 @@
+# FPI Slider Pro — Source Audit Report
+
+**Audit date:** 2026-12-24  
+**Branch:** `audit/security-hardening-2026-12`  
+**Scope:** Joomla module, shared library, AJAX Import/Export plugin, PHP/JavaScript/CSS, manifests and package-install support.
+
+> This is a source-level audit in progress, not a security certification. The Joomla runtime and generated installation packages have not yet been tested.
+
+## Findings addressed in this audit batch
+
+### Security and input handling
+- The layer HTML renderer now uses an explicit element allowlist, strips untrusted attributes, limits input size, and disables network access in DOM parsing with `LIBXML_NONET`.
+- The custom CSS filter decodes CSS escape sequences before checking for `url()`, `@import`, expression-like constructs and other unsafe patterns. This closes common escaped-token bypasses of the existing deny-list.
+- Media URL validation rejects private/reserved IP literals and common local/internal hostnames. Relative Joomla media paths remain supported.
+- Layer responsive data migration no longer casts arbitrary arrays/objects to strings, avoiding PHP warnings and malformed input paths.
+- The layer editor now escapes option values and labels before HTML construction and constrains layer types to the supported set.
+- Backup requests now enforce a same-origin endpoint in the browser. Raw server response bodies and exception details are no longer returned to the admin UI.
+- The AJAX plugin now handles a missing shared library without an uncaught fatal exception and returns generic operation errors; detailed diagnostics remain server-side.
+- Direct-access guards were added to renderer and responsive model PHP files that previously lacked them.
+
+### Data integrity and installation
+- Backup schema version metadata was synchronized with package version 13.1.1.
+- Backup enum and numeric validation now follows the current module field choices rather than several stale guessed values.
+- Backup defaults were rewritten to match the current persisted top-level module fields.
+- The package installer now copies the complete administrator language files from the installed module language directory. It no longer relies on the plugin's older, incomplete duplicate language files.
+- Module output caching is pinned to Joomla's `itemid` mode, and the module installer migrates existing instances away from unsafe/shared cache modes. This keeps cached article output separated by menu item and authorised view levels.
+- Visual engine, skin and motion validation now uses the shared registries instead of a second hard-coded list in the renderer.
+
+### Front-end behavior
+- The new visual engines now receive the existing video controls, mute, loop and autoplay settings.
+- YouTube and Vimeo embed URLs receive the corresponding playback options; external iframe sources are loaded only for the active slide.
+- Navigation visibility, pagination type/style, progress bar, play/pause, fullscreen, loop, drag, mouse wheel, transition speed, Ken Burns, hover zoom and mouse parallax settings are now wired into the visual renderer.
+- The autoplay minimum now matches the module field's 1000 ms minimum; non-looping carousels stop at the ends.
+- Scroll-layout engines can autoplay, while reduced-motion users no longer get invisible animated layers.
+- The random setting is applied to the slide collection.
+- Multi-layer resizing uses the active responsive device's position and dimensions rather than desktop-only legacy values.
+
+## Remaining work — do not treat as completed
+
+1. **Engine-specific settings UI:** `EngineSchemaRegistry` currently defines per-engine settings, but those settings are not yet exposed as a complete administrator control panel and fully applied by every renderer.
+2. **Persistent layer groups:** multi-selection and group movement/resizing are editor-session operations. Named, persisted groups and full group transforms are not implemented.
+3. **Runtime verification:** install and update the package on a clean Joomla 6 site with PHP 8.2/8.3; test site/admin rendering, all 12 engines, all 6 skins, all motion modes, responsive breakpoints, video providers, ACL, CSRF, import/export and uninstall/update behavior.
+4. **Automated syntax checks:** PHP lint, JavaScript syntax checks, XML parsing and browser tests have not been run in this environment. No claim of passing those checks is made.
+5. **Provider-specific playback:** local video, YouTube and Vimeo settings are wired. Other providers may ignore some playback query options and need provider-by-provider browser verification.
+6. **Final packages:** no final ZIP has been assembled or verified in this audit batch.
+
+## Verification statement
+
+Changes are being written to the dedicated audit branch and read back from GitHub. Source-level presence and consistency checks are not equivalent to executing PHP, JavaScript, the Joomla installer, or a browser. The remaining items above must be closed before declaring the product release-ready.

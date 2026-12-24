@@ -3,8 +3,23 @@ declare(strict_types=1);
 
 namespace FpiSliderPro\Site\Visual\Renderers;
 
+defined('_JEXEC') or die;
+
 abstract class AbstractRenderer implements RendererInterface
 {
+    private bool $videoAutoplay = false;
+    private bool $videoControls = true;
+    private bool $videoMuted = true;
+    private bool $videoLoop = true;
+
+    public function setMediaOptions(array $options): void
+    {
+        $this->videoAutoplay = filter_var($options['videoAutoplay'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $this->videoControls = filter_var($options['videoControls'] ?? true, FILTER_VALIDATE_BOOLEAN);
+        $this->videoMuted = filter_var($options['videoMuted'] ?? true, FILTER_VALIDATE_BOOLEAN);
+        $this->videoLoop = filter_var($options['videoLoop'] ?? true, FILTER_VALIDATE_BOOLEAN);
+    }
+
     protected function e(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
@@ -28,12 +43,13 @@ abstract class AbstractRenderer implements RendererInterface
 
         if (($s['type'] ?? '') === 'video') {
             if ($video !== '') {
-                return '<video class="fpi-engine-media" playsinline preload="metadata" poster="' . $this->e($poster) . '" muted controls><source src="' . $this->e($video) . '"></video>';
+                $attributes = ($this->videoControls ? ' controls' : '') . ($this->videoMuted ? ' muted' : '') . ($this->videoLoop ? ' loop' : '');
+                return '<video class="fpi-engine-media" playsinline preload="metadata" poster="' . $this->e($poster) . '"' . $attributes . '><source src="' . $this->e($video) . '"></video>';
             }
 
             $embed = $this->embedUrl((string) ($s['video_url'] ?? ''));
             if ($embed !== '') {
-                return '<iframe class="fpi-engine-media fpi-engine-video-embed" src="' . $this->e($embed) . '" title="' . $this->e((string) ($s['title'] ?? 'Video')) . '" loading="lazy" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+                return '<iframe class="fpi-engine-media fpi-engine-video-embed" data-fpi-embed-src="' . $this->e($embed) . '" title="' . $this->e((string) ($s['title'] ?? 'Video')) . '" loading="lazy" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
             }
         }
 
@@ -71,7 +87,9 @@ abstract class AbstractRenderer implements RendererInterface
             }
 
             if (preg_match('/^[A-Za-z0-9_-]{6,20}$/', $id)) {
-                return 'https://www.youtube-nocookie.com/embed/' . $id . '?playsinline=1&rel=0';
+                $params = ['autoplay' => '0', 'controls' => $this->videoControls ? '1' : '0', 'mute' => $this->videoMuted ? '1' : '0', 'playsinline' => '1', 'rel' => '0'];
+                if ($this->videoLoop) { $params['loop'] = '1'; $params['playlist'] = $id; }
+                return 'https://www.youtube-nocookie.com/embed/' . $id . '?' . http_build_query($params, '', '&', PHP_QUERY_RFC3986);
             }
         }
 
@@ -86,7 +104,8 @@ abstract class AbstractRenderer implements RendererInterface
             if ($privateHash !== '' && preg_match('/^[A-Za-z0-9]{4,64}$/', $privateHash)) {
                 $params['h'] = $privateHash;
             }
-            return 'https://player.vimeo.com/video/' . $match[1] . ($params ? '?' . http_build_query($params, '', '&', PHP_QUERY_RFC3986) : '');
+            $params = array_merge(['autoplay' => '0', 'controls' => $this->videoControls ? '1' : '0', 'muted' => $this->videoMuted ? '1' : '0', 'playsinline' => '1', 'loop' => $this->videoLoop ? '1' : '0'], $params);
+            return 'https://player.vimeo.com/video/' . $match[1] . '?' . http_build_query($params, '', '&', PHP_QUERY_RFC3986);
         }
 
         if (in_array($host, ['aparat.com', 'www.aparat.com'], true)

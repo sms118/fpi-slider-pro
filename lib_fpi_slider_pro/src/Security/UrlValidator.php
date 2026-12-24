@@ -95,6 +95,20 @@ final class UrlValidator
             return '';
         }
 
+        $host = strtolower(trim((string) $parsed['host'], '[]'));
+        if (
+            in_array($host, ['localhost', 'localhost.', 'localdomain'], true)
+            || strpos($host, '.') === false
+            || preg_match('/\\.(?:localhost|local|localdomain|internal|intranet|lan|home|test|invalid|example|home\\.arpa)$/i', $host)
+        ) {
+            return '';
+        }
+
+        if (filter_var($host, FILTER_VALIDATE_IP) !== false
+            && filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
+            return '';
+        }
+
         return self::hasUnsafePath((string)($parsed['path'] ?? '')) ? '' : $url;
     }
 

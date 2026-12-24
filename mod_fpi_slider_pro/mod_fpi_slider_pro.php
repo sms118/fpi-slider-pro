@@ -21,8 +21,29 @@ if (!is_file($validatorFile) || !is_file($modelFile)) {
 }
 require_once $validatorFile;
 require_once $modelFile;
+$visualLibraryFiles = [
+    JPATH_LIBRARIES . '/fpi_slider_pro/src/Visual/EngineRegistry.php',
+    JPATH_LIBRARIES . '/fpi_slider_pro/src/Visual/SkinRegistry.php',
+    JPATH_LIBRARIES . '/fpi_slider_pro/src/Visual/MotionRegistry.php',
+    JPATH_LIBRARIES . '/fpi_slider_pro/src/Visual/EngineSchemaRegistry.php',
+    JPATH_LIBRARIES . '/fpi_slider_pro/src/Visual/VisualConfiguration.php',
+];
+$visualLibraryReady = true;
+foreach ($visualLibraryFiles as $visualLibraryFile) {
+    if (!is_file($visualLibraryFile)) {
+        $visualLibraryReady = false;
+        break;
+    }
+}
+if ($visualLibraryReady) {
+    foreach ($visualLibraryFiles as $visualLibraryFile) {
+        require_once $visualLibraryFile;
+    }
+} else {
+    Log::add('FPI Slider Pro visual registry is unavailable; using the legacy renderer.', Log::WARNING, 'fpi_slider');
+}
 if (is_file($helperFile)) { require_once $helperFile; }
-if (is_file($visualRendererFile)) { require_once $visualRendererFile; }
+if ($visualLibraryReady && is_file($visualRendererFile)) { require_once $visualRendererFile; }
 
 $app = Factory::getApplication();
 $canManageModules = $app->getIdentity()->authorise('core.manage', 'com_modules');
@@ -59,7 +80,6 @@ try {
 
     $slides = $helper->getSlides($params);
     
-    if ((bool) $params->get('random', 0) && count($slides) > 1) { shuffle($slides); }
 
     if (count($slides) === 0 && $canManageModules) {
         $src = $params->get('source_type', 'custom');

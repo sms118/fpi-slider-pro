@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 namespace FpiSliderPro\Site\Visual\Renderers;
+
+defined('_JEXEC') or die;
 final class RendererRegistry
 {
     private const MAP = [

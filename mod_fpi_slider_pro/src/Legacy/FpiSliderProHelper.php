@@ -39,10 +39,15 @@ class FpiSliderProHelper
 
     public function getSlides(Registry $params): array {
         try {
-            if ($params->get('source_type', 'custom') === 'articles') {
-                return $this->getArticleSlides($params);
+            $slides = $params->get('source_type', 'custom') === 'articles'
+                ? $this->getArticleSlides($params)
+                : $this->getCustomSlides($params);
+
+            if ((bool) $params->get('random', 0) && count($slides) > 1) {
+                shuffle($slides);
             }
-            return $this->getCustomSlides($params);
+
+            return $slides;
         } catch (\Throwable $e) {
             Log::add('FPI getSlides: ' . $e->getMessage(), Log::ERROR, 'fpi_slider');
             return [];
@@ -942,6 +947,21 @@ class FpiSliderProHelper
         // This field is intended for presentation overrides, not arbitrary browser directives.
         $css = str_replace(['<', '>'], '', $css);
         $css = preg_replace('~/\*.*?\*/~s', '', $css);
+        // Decode CSS escapes before filtering so escaped url(), @import and
+        // legacy script-capable properties cannot bypass the deny-list.
+        $css = preg_replace_callback(
+            '~\\\\([0-9a-f]{1,6})\s?|\\\\(.)~is',
+            static function (array $match): string {
+                if (!empty($match[1])) {
+                    $codepoint = hexdec($match[1]);
+                    return $codepoint > 0 && $codepoint < 128 ? chr($codepoint) : '';
+                }
+
+                return (string) ($match[2] ?? '');
+            },
+            $css
+        ) ?? '';
+        $css = str_replace(['<', '>'], '', $css);
         $css = preg_replace('/@(?:import|charset|namespace|document|font-face)[^{}]*(?:\{[^{}]*\})?/i', '', $css);
         $css = preg_replace('/(?:expression|javascript|vbscript|behavior|-moz-binding)\s*[:(]/i', '', $css);
         $css = preg_replace('/url\s*\([^)]*\)/i', 'none', $css);

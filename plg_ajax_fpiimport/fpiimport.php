@@ -98,7 +98,16 @@ final class PlgAjaxFpiimport extends CMSPlugin implements SubscriberInterface
         $task = '';
         $moduleId = 0;
         try {
-            $rawBody = file_get_contents('php://input');
+            $requestStream = fopen('php://input', 'rb');
+            if (!is_resource($requestStream)) {
+                throw new InvalidArgumentException('Unable to read the request body.');
+            }
+            try {
+                // Read at most one byte beyond the limit; never buffer an unbounded body.
+                $rawBody = stream_get_contents($requestStream, self::MAX_BACKUP_BYTES + 4097);
+            } finally {
+                fclose($requestStream);
+            }
             if (!is_string($rawBody) || $rawBody === '' || strlen($rawBody) > self::MAX_BACKUP_BYTES + 4096) {
                 throw new InvalidArgumentException('Request body is empty or exceeds the allowed size.');
             }
@@ -108,6 +117,10 @@ final class PlgAjaxFpiimport extends CMSPlugin implements SubscriberInterface
             }
             $task = is_string($payload['task'] ?? null) ? $payload['task'] : '';
             $moduleId = is_numeric($payload['id'] ?? null) ? (int) $payload['id'] : 0;
+
+            if (!class_exists(BackupService::class)) {
+                return $this->failure('BACKUP_SERVICE_UNAVAILABLE', Text::_('MOD_FPI_SLIDER_PRO_IMPORT_ERROR'));
+            }
 
             if (!class_exists(BackupService::class)) {
                 return $this->failure('BACKUP_SERVICE_UNAVAILABLE', Text::_('MOD_FPI_SLIDER_PRO_IMPORT_ERROR'));

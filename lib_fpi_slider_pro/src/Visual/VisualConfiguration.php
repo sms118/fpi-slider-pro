@@ -20,12 +20,17 @@ final class VisualConfiguration
         $motion = self::identifier($input['motion'] ?? MotionRegistry::defaultId());
         if (!MotionRegistry::has($motion)) $motion = MotionRegistry::defaultId();
 
+        $rawEngineSettings = is_array($input['engine_settings'] ?? null) ? $input['engine_settings'] : [];
+        if (isset($rawEngineSettings[$engine]) && is_array($rawEngineSettings[$engine])) {
+            $rawEngineSettings = $rawEngineSettings[$engine];
+        }
+
         return [
             'schema_version' => 2,
             'engine' => $engine,
             'skin' => $skin,
             'motion' => $motion,
-            'engine_settings' => EngineSchemaRegistry::normalize($engine, is_array($input['engine_settings'] ?? null) ? $input['engine_settings'] : []),
+            'engine_settings' => EngineSchemaRegistry::normalize($engine, $rawEngineSettings),
             // No motion-specific settings are exposed yet; discard untrusted/unknown keys.
             'motion_settings' => [],
         ];

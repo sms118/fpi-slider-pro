@@ -102,11 +102,11 @@ return new class () implements InstallerScriptInterface {
     {
         $languages = ['fa-IR', 'en-GB'];
         $files = ['mod_fpi_slider_pro.ini', 'mod_fpi_slider_pro.sys.ini'];
-        $pluginLanguageRoot = JPATH_PLUGINS . '/ajax/fpiimport/language';
+        $moduleLanguageRoot = JPATH_SITE . '/modules/mod_fpi_slider_pro/language';
         $adminLanguageRoot = JPATH_ADMINISTRATOR . '/language';
 
         foreach ($languages as $tag) {
-            $sourceDirectory = $pluginLanguageRoot . '/' . $tag;
+            $sourceDirectory = $moduleLanguageRoot . '/' . $tag;
             $targetDirectory = $adminLanguageRoot . '/' . $tag;
             if (is_link($targetDirectory)) {
                 throw new RuntimeException('Administrator language directory must not be a symbolic link: ' . $targetDirectory);

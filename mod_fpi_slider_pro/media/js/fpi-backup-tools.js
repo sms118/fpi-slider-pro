@@ -14,7 +14,12 @@
             payload.backup = backup;
         }
 
-        const response = await fetch(container.dataset.endpoint, {
+        const endpoint = new URL(container.dataset.endpoint, window.location.href);
+        if (endpoint.origin !== window.location.origin) {
+            throw new Error('Invalid backup endpoint.');
+        }
+
+        const response = await fetch(endpoint.toString(), {
             method: 'POST',
             credentials: 'same-origin',
             cache: 'no-store',

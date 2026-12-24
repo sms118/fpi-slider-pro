@@ -8,6 +8,8 @@ declare(strict_types=1);
 
 namespace FpiSliderPro\Library\Responsive;
 
+defined('_JEXEC') or die;
+
 /**
  * Canonical, device-independent layer style model.
  *

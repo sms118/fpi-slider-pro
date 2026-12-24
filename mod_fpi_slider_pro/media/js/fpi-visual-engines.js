@@ -18,6 +18,12 @@
     const isScrollLayout = scrollEngines.includes(root.dataset.fpiEngine);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pauseOnHover = root.dataset.pauseOnHover !== '0';
+    const loop = root.dataset.loop !== '0';
+    const drag = root.dataset.drag !== '0';
+    const progress = root.querySelector('[data-fpi-progress]');
+    const playPauseButton = root.querySelector('[data-fpi-playpause]');
+    let userPaused = false;
+    let userRequestedPlay = false;
 
     const stop = () => {
       if (timer !== null) {
@@ -29,8 +35,8 @@
     const syncActiveState = () => {
       slides.forEach((slide, i) => {
         const current = i === active;
-        const previous = slides.length > 2 && i === (active - 1 + slides.length) % slides.length;
-        const next = i === (active + 1) % slides.length;
+        const previous = loop ? (slides.length > 2 && i === (active - 1 + slides.length) % slides.length) : i === active - 1;
+        const next = loop ? i === (active + 1) % slides.length : i === active + 1;
         slide.classList.toggle('is-active', current);
         slide.classList.toggle('is-prev', previous);
         slide.classList.toggle('is-next', next);
@@ -38,8 +44,10 @@
         slide.setAttribute('aria-hidden', isScrollLayout ? 'false' : (current ? 'false' : 'true'));
 
         slide.querySelectorAll('video').forEach((video) => {
-          if (current && root.dataset.fpiEngine === 'video_showcase' && root.dataset.videoAutoplay === '1') {
-            video.muted = true;
+          video.controls = root.dataset.videoControls !== '0';
+          video.muted = root.dataset.videoMuted !== '0';
+          video.loop = root.dataset.videoLoop === '1';
+          if (current && root.dataset.videoAutoplay === '1') {
             const playPromise = video.play();
             if (playPromise && typeof playPromise.catch === 'function') {
               playPromise.catch(() => {});
@@ -48,16 +56,61 @@
             video.pause();
           }
         });
+
+        slide.querySelectorAll('iframe[data-fpi-embed-src]').forEach((frame) => {
+          if (current) {
+            if (frame.dataset.fpiLoaded !== '1') {
+              try {
+                const embed = new URL(frame.dataset.fpiEmbedSrc, window.location.href);
+                embed.searchParams.set('autoplay', root.dataset.videoAutoplay === '1' ? '1' : '0');
+                frame.src = embed.toString();
+                frame.dataset.fpiLoaded = '1';
+              } catch (_error) {
+                frame.src = frame.dataset.fpiEmbedSrc;
+                frame.dataset.fpiLoaded = '1';
+              }
+            }
+          } else if (frame.dataset.fpiLoaded === '1') {
+            frame.src = 'about:blank';
+            delete frame.dataset.fpiLoaded;
+          }
+        });
       });
 
-      root.querySelectorAll('[data-fpi-thumb]').forEach((button) => {
+      root.querySelectorAll('[data-fpi-dot]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number.parseInt(button.dataset.fpiDot || '-1', 10);
+        if (Number.isInteger(index) && index >= 0 && index < slides.length) show(index);
+        start();
+      });
+    });
+
+    root.querySelectorAll('[data-fpi-thumb]').forEach((button) => {
         const selected = Number.parseInt(button.dataset.fpiThumb || '-1', 10) === active;
+        button.classList.toggle('is-active', selected);
+        button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      });
+
+      root.querySelectorAll('[data-fpi-dot]').forEach((button) => {
+        const selected = Number.parseInt(button.dataset.fpiDot || '-1', 10) === active;
         button.classList.toggle('is-active', selected);
         button.setAttribute('aria-pressed', selected ? 'true' : 'false');
       });
 
       if (counter) {
         counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      }
+      if (progress) {
+        progress.style.width = `${((active + 1) / slides.length) * 100}%`;
+        progress.parentElement?.setAttribute('aria-valuenow', String(active + 1));
+      }
+      root.querySelector('[data-fpi-prev]')?.toggleAttribute('disabled', !loop && active === 0);
+      root.querySelector('[data-fpi-next]')?.toggleAttribute('disabled', !loop && active === slides.length - 1);
+      if (playPauseButton) {
+        const paused = userPaused || (root.dataset.autoplay !== '1' && !userRequestedPlay);
+        playPauseButton.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        playPauseButton.setAttribute('aria-label', paused ? 'Play autoplay' : 'Pause autoplay');
+        playPauseButton.textContent = paused ? '▶' : 'Ⅱ';
       }
     };
 
@@ -92,7 +145,7 @@
     }
 
     const show = (index) => {
-      active = (index + slides.length) % slides.length;
+      active = loop ? (index + slides.length) % slides.length : Math.max(0, Math.min(slides.length - 1, index));
       if (isScrollLayout && slides[active]) {
         slides[active].scrollIntoView({
           behavior: reducedMotion.matches ? 'auto' : 'smooth',
@@ -103,7 +156,11 @@
       syncActiveState();
     };
 
-    const move = (direction) => show(active + direction);
+    const move = (direction) => {
+      const next = active + direction;
+      if (!loop && (next < 0 || next >= slides.length)) { stop(); return; }
+      show(next);
+    };
 
     root.querySelectorAll('[data-fpi-thumb]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -127,7 +184,7 @@
 
     let pointerStart = null;
     root.addEventListener('pointerdown', (event) => {
-      if (isScrollLayout || !['touch', 'pen'].includes(event.pointerType)) return;
+      if (!drag || isScrollLayout || !['touch', 'pen'].includes(event.pointerType)) return;
       if (event.target.closest('button, a, input, textarea, select, [data-fpi-thumb]')) return;
       pointerStart = { x: event.clientX, y: event.clientY };
     }, { passive: true });
@@ -145,15 +202,65 @@
     root.querySelector('[data-fpi-prev]')?.addEventListener('click', () => move(-1));
     root.querySelector('[data-fpi-next]')?.addEventListener('click', () => move(1));
 
-    const canRun = () => (
+    playPauseButton?.addEventListener('click', () => {
+      if (userPaused || (root.dataset.autoplay !== '1' && !userRequestedPlay)) {
+        userPaused = false;
+        userRequestedPlay = true;
+        start();
+      } else {
+        userPaused = true;
+        stop();
+      }
+      syncActiveState();
+    });
+
+    root.querySelector('[data-fpi-fullscreen]')?.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (root.requestFullscreen) await root.requestFullscreen();
+      } catch (_error) {}
+    });
+
+    let lastWheelAt = 0;
+    root.addEventListener('wheel', (event) => {
+      if (root.dataset.mousewheel !== '1' || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (event.target.closest('button, a, input, textarea, select')) return;
+      const now = Date.now();
+      if (now - lastWheelAt < 350) return;
+      lastWheelAt = now;
+      event.preventDefault();
+      move(event.deltaY > 0 ? 1 : -1);
+      start();
+    }, { passive: false });
+
+    if (root.classList.contains('fpi-mouse-parallax')) {
+      root.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        const rect = root.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * -10;
+        const y = ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * -8;
+        root.style.setProperty('--fpi-mouse-x', `${x.toFixed(1)}px`);
+        root.style.setProperty('--fpi-mouse-y', `${y.toFixed(1)}px`);
+      });
+      root.addEventListener('pointerleave', () => {
+        root.style.setProperty('--fpi-mouse-x', '0px');
+        root.style.setProperty('--fpi-mouse-y', '0px');
+      });
+    }
+
+    const canRun = () => {
+      const playControlFocused = document.activeElement && document.activeElement.closest('[data-fpi-playpause]');
+      const focusPaused = root.contains(document.activeElement) && !playControlFocused;
+      return (
       slides.length > 1
-      && !isScrollLayout
-      && root.dataset.autoplay === '1'
+      && (root.dataset.autoplay === '1' || userRequestedPlay)
+      && !userPaused
       && !reducedMotion.matches
       && !document.hidden
-      && !(pauseOnHover && root.matches(':hover'))
-      && !root.contains(document.activeElement)
+      && !(pauseOnHover && root.matches(':hover') && !playControlFocused)
+      && !focusPaused
     );
+    };
 
     const start = () => {
       // Always clear the previous interval first. Repeated mouseleave,
@@ -163,8 +270,8 @@
       if (!canRun()) return;
 
       const configuredSpeed = Number.parseInt(root.dataset.speed || '5000', 10);
-      const delay = Number.isFinite(configuredSpeed) ? Math.min(30000, Math.max(1500, configuredSpeed)) : 5000;
-      timer = window.setInterval(() => show(active + 1), delay);
+      const delay = Number.isFinite(configuredSpeed) ? Math.min(30000, Math.max(1000, configuredSpeed)) : 5000;
+      timer = window.setInterval(() => move(1), delay);
     };
 
     if (pauseOnHover) {

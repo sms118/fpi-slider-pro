@@ -227,7 +227,7 @@ final class BackupService
             'text_color', 'muted_color', 'title_size', 'description_size', 'content_max_width',
             'title_weight', 'object_fit', 'overlay_color', 'overlay_opacity', 'content_position',
             'text_align', 'button_style', 'radius', 'shadow', 'amp_support', 'seo_jsonld', 'seo_og', 'moduleclass_sfx',
-            'layout', 'cache', 'cache_time',
+            'layout', 'cache', 'cache_time', 'cachemode',
         ];
 
         $booleanKeys = [
@@ -283,17 +283,12 @@ final class BackupService
                 'media_edge' => ['none', 'wave'],
                 'height_mode' => ['fixed', 'auto', 'aspect'],
                 'object_fit' => ['cover', 'contain'],
-                'layout_mode' => ['slider', 'carousel', 'coverflow', 'vertical', 'stack', 'showcase'],
-                'animation' => ['fade', 'slide', 'zoom', 'clip', 'curtain', 'flip'],
                 'article_ordering' => ['latest', 'oldest', 'title', 'hits', 'random'],
-                'divider' => ['none', 'wave', 'slant', 'curve'],
+                'animation' => ['fade', 'slide', 'zoom', 'clip', 'curtain', 'flip'],
                 'pagination_type' => ['dots', 'fraction', 'thumbnails'],
-                'dark_mode' => ['auto', 'on', 'off'],
-                'font_mode' => ['inherit', 'system', 'custom'],
-                'title_weight' => ['400', '500', '600', '700', '800', '900'],
-                'text_align' => ['start', 'center', 'end'],
-                'content_position' => ['top-start', 'top-center', 'top-end', 'middle-start', 'middle-center', 'middle-end', 'bottom-start', 'bottom-center', 'bottom-end'],
-                'button_style' => ['solid', 'outline', 'rounded'],
+                'nav_style' => ['glass', 'solid', 'minimal', 'square'],
+                'pagination_style' => ['dots', 'pill', 'line', 'numbers'],
+                'cachemode' => ['itemid'],
             ];
             if (isset($enumValues[$key])) {
                 if (is_scalar($value)) {
@@ -307,15 +302,14 @@ final class BackupService
             }
 
             $numericBounds = [
-                'article_count' => [1, 20], 'article_text_length' => [20, 500],
-                'engine_max_width' => [0, 2400], 'speed' => [1000, 30000],
-                'transition_speed' => [100, 3000], 'height' => [180, 1600],
-                'height_tablet' => [160, 1200], 'height_mobile' => [140, 900],
-                'slides_per_view' => [1, 5], 'slides_per_view_tablet' => [1, 4],
-                'slides_per_view_mobile' => [1, 2], 'space_between' => [0, 80],
-                'space_between_tablet' => [0, 60], 'space_between_mobile' => [0, 40],
-                'overlay_opacity' => [0, 90], 'content_max_width' => [200, 1400],
-                'radius' => [0, 100],
+                'article_count' => [1, 20],
+                'article_text_length' => [20, 500],
+                'engine_max_width' => [0, 2400],
+                'speed' => [1000, 30000],
+                'transition_speed' => [100, 3000],
+                'height' => [180, 1600],
+                'height_tablet' => [160, 1200],
+                'height_mobile' => [140, 900],
             ];
             if (isset($numericBounds[$key])) {
                 if (is_scalar($value) && is_numeric($value)) {
