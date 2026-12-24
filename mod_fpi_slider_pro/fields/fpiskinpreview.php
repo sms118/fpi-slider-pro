@@ -7,14 +7,14 @@ class JFormFieldFpiskinpreview extends FormField
     protected function getInput()
     {
         $items = [
-            'dark_luxury'=>['Dark Luxury','لوکس، تیره و طلایی','#111111','#c9a96e','#f8f4eb'],
-            'clean_minimal'=>['Clean Minimal','روشن، ساده و مینیمال','#ffffff','#2563eb','#20242b'],
-            'glass_modern'=>['Glass Modern','شیشه‌ای و مدرن','#26334d','#9b8cff','#ffffff'],
-            'bold_editorial'=>['Bold Editorial','تحریریه‌ای و جسور','#f2efe8','#e34b32','#171512'],
-            'corporate_premium'=>['Corporate Premium','سازمانی و حرفه‌ای','#101d35','#68a5ff','#f7f9fc'],
-            'neon_creative'=>['Neon Creative','خلاقانه با درخشش نئون','#090b18','#b65cff','#f6f3ff'],
+            'dark_luxury'=>['Dark Luxury','مشکی گرم، طلایی شامپاینی و تایپوگرافی لوکس','#11100e','#c9a96e','#f8f1e5'],
+            'clean_minimal'=>['Clean Minimal','سطوح روشن، آبی دقیق و طراحی مینیمال','#ffffff','#2563eb','#171b24'],
+            'glass_modern'=>['Glass Modern','لایه‌های شفاف، محوشدگی و بنفش نورانی','rgba(20,25,40,.58)','#9b8cff','#ffffff'],
+            'bold_editorial'=>['Bold Editorial','کاغذ گرم، تیترهای درشت و قرمز جسور','#f2efe8','#e34b32','#171512'],
+            'corporate_premium'=>['Corporate Premium','سرمه‌ای عمیق و آبی سازمانی','#101d35','#68a5ff','#f7f9fc'],
+            'neon_creative'=>['Neon Creative','زمینه شبانه و بنفش نئونی درخشان','#090b18','#b65cff','#f6f3ff'],
         ];
-        $value = (string) ($this->value ?: 'clean_minimal');
+        $value = (string) ($this->value ?: 'dark_luxury');
         $id = 'fpi-skins-' . preg_replace('/[^a-z0-9_-]/i', '', $this->id);
         $html = '<div class="fpi-visual-picker fpi-skin-picker" id="'.htmlspecialchars($id, ENT_QUOTES, 'UTF-8').'">';
         $html .= '<input type="hidden" name="'.htmlspecialchars($this->name, ENT_QUOTES, 'UTF-8').'" id="'.htmlspecialchars($this->id, ENT_QUOTES, 'UTF-8').'" value="'.htmlspecialchars($value, ENT_QUOTES, 'UTF-8').'">';
