@@ -7,8 +7,7 @@ final class HorizontalCardsRenderer extends AbstractRenderer
     {
         $media = $this->media($slide, $index);
         $copy = $this->copy($slide);
-        $body = '<div class="fpi-engine-media-wrap">'.$media.'</div>'.$copy;
-        $extra = '' ;
-        return $this->article($body, $index, $total, $extra);
+        $body = '<div class="fpi-horizontal-card"><div class="fpi-engine-media-wrap fpi-horizontal-card-media">'.$media.'</div><div class="fpi-horizontal-card-content">'.$copy.'</div></div>';
+        return $this->article($body, $index, $total, 'fpi-horizontal-card-item');
     }
 }
