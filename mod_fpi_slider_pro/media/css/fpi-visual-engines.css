@@ -78,3 +78,10 @@
  .fpi-engine-vertical_story .fpi-story-rail{display:none}
  .fpi-engine-vertical_story .fpi-story-artwork{height:250px;min-height:250px}
 }
+
+/* Interaction and nested-layout corrections for semantic engine markup */
+.fpi-engine-thumbnail_gallery .fpi-engine-slide{padding:0}
+.fpi-engine-video_showcase .fpi-video-overlay{pointer-events:none}
+.fpi-engine-video_showcase .fpi-video-overlay .fpi-engine-copy{pointer-events:auto}
+.fpi-engine-fullscreen_gallery .fpi-fullscreen-frame{width:100%;height:100%}
+.fpi-engine-coverflow_3d .fpi-coverflow-card{overflow:hidden;border-radius:inherit}
