@@ -273,6 +273,7 @@
 <field name="height_mobile" type="number" label="MOD_FPI_SLIDER_PRO_HEIGHT_MOBILE" default="300" min="140" max="900" step="10" showon="height_mode:fixed,auto"/>
 <field name="engine_max_width" type="number" label="MOD_FPI_SLIDER_PRO_ENGINE_MAX_WIDTH" description="MOD_FPI_SLIDER_PRO_ENGINE_MAX_WIDTH_DESC" default="0" min="0" max="2400" step="20"/>
 <field name="object_fit" type="list" label="MOD_FPI_SLIDER_PRO_OBJECT_FIT" default="cover"><option value="cover">MOD_FPI_SLIDER_PRO_FIT_COVER</option><option value="contain">MOD_FPI_SLIDER_PRO_FIT_CONTAIN</option></field>
+<field name="media_edge" type="list" label="MOD_FPI_SLIDER_PRO_MEDIA_EDGE" default="none"><option value="none">JNONE</option><option value="wave">MOD_FPI_SLIDER_PRO_MEDIA_EDGE_WAVE</option></field>
 </fieldset>
 
 <fieldset name="behavior" label="MOD_FPI_SLIDER_PRO_BEHAVIOR_TAB">
