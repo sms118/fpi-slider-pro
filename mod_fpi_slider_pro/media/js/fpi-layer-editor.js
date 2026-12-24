@@ -391,8 +391,8 @@
   if(control.matches('[data-text-color]')||control.matches('[data-quick-text-color]')||!root._fpiTextSelection)rememberTextSelection(root);
  });
  if(window.tinymce){const bindTinyEditor=editor=>{if(!editor||editor._fpiLayerBound)return;editor._fpiLayerBound=true;editor.on('input change keyup',()=>{const root=editorForControl(editor.getElement());if(root)refresh(root);});};(window.tinymce.editors||[]).forEach(bindTinyEditor);if(typeof window.tinymce.on==='function')window.tinymce.on('AddEditor',event=>bindTinyEditor(event.editor));}
- document.addEventListener('input',e=>{if(e.target.dataset?.fpiLayerMediaSync==='1')return;if(e.target.closest&&e.target.closest('[data-layer-media],[data-responsive-control]'))return;if(e.target.matches&&e.target.matches('.fpi-responsive-model'))return;const root=editorOf(e.target)||editorForControl(e.target);if(root)refresh(root);});
- document.addEventListener('change',e=>{if(e.target.dataset?.fpiLayerMediaSync==='1')return;if(e.target.closest&&e.target.closest('[data-layer-media],[data-responsive-control]'))return;if(e.target.matches&&e.target.matches('.fpi-responsive-model'))return;const root=editorOf(e.target)||editorForControl(e.target);if(root)refresh(root);});
+ document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('[data-fpi-inline-editing="1"]'))return;if(e.target.dataset?.fpiLayerMediaSync==='1')return;if(e.target.closest&&e.target.closest('[data-layer-media],[data-responsive-control]'))return;if(e.target.matches&&e.target.matches('.fpi-responsive-model'))return;const root=editorOf(e.target)||editorForControl(e.target);if(root)refresh(root);});
+ document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('[data-fpi-inline-editing="1"]'))return;if(e.target.dataset?.fpiLayerMediaSync==='1')return;if(e.target.closest&&e.target.closest('[data-layer-media],[data-responsive-control]'))return;if(e.target.matches&&e.target.matches('.fpi-responsive-model'))return;const root=editorOf(e.target)||editorForControl(e.target);if(root)refresh(root);});
  const actionStatus=(root,message)=>{const el=root.querySelector('[data-layer-action-status]');if(el)el.textContent=message||'';};
  const copyLayerValues=(source,target)=>{
   const controls=source.querySelectorAll('input[name],select[name],textarea[name]');
@@ -534,8 +534,10 @@
  });
  let action=null;
  document.addEventListener('pointerdown',e=>{
-  const node=e.target.closest&&e.target.closest('[data-preview-layer]');if(!node)return;const root=editorOf(node);if(!root)return;const rows=layerRows(findSlide(root));const row=rows[Number(node.dataset.layerIndex)];const stage=root.querySelector('.fpi-layer-editor__stage');if(!row||!stage)return;
-  root._activeLayerRow=row;const resizing=!!(e.target.closest&&e.target.closest('[data-resize-handle]'));action={node,root,row,stage,pointerId:e.pointerId,mode:resizing?'resize':'move',startX:e.clientX,startY:e.clientY,startW:node.getBoundingClientRect().width,startH:node.getBoundingClientRect().height,scale:stage.clientWidth/(Number(stage.dataset.referenceWidth)||1200)};node.classList.add('is-dragging');try{stage.setPointerCapture(e.pointerId);}catch(_error){}refresh(root);e.preventDefault();
+  const node=e.target.closest&&e.target.closest('[data-preview-layer]');if(!node)return;const root=editorOf(node);if(!root)return;if(e.target.closest&&e.target.closest('[data-fpi-inline-editing="1"]'))return;const rows=layerRows(findSlide(root));const row=rows[Number(node.dataset.layerIndex)];const stage=root.querySelector('.fpi-layer-editor__stage');if(!row||!stage)return;
+  root._activeLayerRow=row;
+  if(e.detail>=2&&['text','heading','button'].includes(value(row,'l_type'))){const index=Number(node.dataset.layerIndex);refresh(root);const fresh=root.querySelector('[data-preview-layer][data-layer-index="'+index+'"]');const editable=fresh&&fresh.querySelector('.fpi-slider-pro__layer');if(editable){editable.contentEditable='true';editable.dataset.fpiInlineEditing='1';editable.setAttribute('role','textbox');editable.setAttribute('aria-multiline','true');editable.setAttribute('aria-label',(root.dataset.language||'').toLowerCase().startsWith('fa')?'ویرایش مستقیم متن لایه':'Edit layer text directly');editable.spellcheck=true;root._fpiInlineEditing={row,editable};editable.focus();}e.preventDefault();return;}
+  const resizing=!!(e.target.closest&&e.target.closest('[data-resize-handle]'));action={node,root,row,stage,pointerId:e.pointerId,mode:resizing?'resize':'move',startX:e.clientX,startY:e.clientY,startW:node.getBoundingClientRect().width,startH:node.getBoundingClientRect().height,scale:stage.clientWidth/(Number(stage.dataset.referenceWidth)||1200)};node.classList.add('is-dragging');try{stage.setPointerCapture(e.pointerId);}catch(_error){}refresh(root);e.preventDefault();
  });
  document.addEventListener('pointermove',e=>{
   if(!action||e.pointerId!==action.pointerId)return;const rect=action.stage.getBoundingClientRect();
@@ -543,6 +545,28 @@
   else{const w=Math.round(clamp((action.startW+e.clientX-action.startX)/(action.scale||1),24,2000));const h=Math.round(clamp((action.startH+e.clientY-action.startY)/(action.scale||1),20,2000));writeValue(action.row,'width',w);writeValue(action.row,'height',h);}
   refresh(action.root);
  });
+ const commitInlineEdit=(root,editable,row)=>{
+  if(!root||!editable||!row)return;
+  const html=editable.innerHTML;
+  editable.contentEditable='false';delete editable.dataset.fpiInlineEditing;
+  editable.removeAttribute('role');editable.removeAttribute('aria-multiline');
+  const input=field(row,'l_content');
+  if(input){
+   const editor=window.tinymce&&window.tinymce.get(input.id);
+   if(editor){editor.setContent(html);editor.save();}
+   else{input.value=html;}
+   dispatch(input);input.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  root._fpiInlineEditing=null;
+  actionStatus(root,(root.dataset.language||'').toLowerCase().startsWith('fa')?'متن لایه ذخیره شد؛ برای ثبت نهایی، فرم را ذخیره کنید.':'Layer text updated; save the Joomla form to persist it.');
+  refresh(root);
+ };
+ document.addEventListener('focusout',e=>{
+  const editable=e.target.closest&&e.target.closest('[data-fpi-inline-editing="1"]');if(!editable)return;
+  const root=editorOf(editable);if(!root)return;
+  const state=root._fpiInlineEditing;
+  if(state&&state.editable===editable)commitInlineEdit(root,editable,state.row);
+ },true);
  const stop=()=>{if(action){action.node.classList.remove('is-dragging');const root=action.root;action=null;refresh(root);}};
  document.addEventListener('pointerup',stop);document.addEventListener('pointercancel',stop);
  document.addEventListener('keydown',e=>{
