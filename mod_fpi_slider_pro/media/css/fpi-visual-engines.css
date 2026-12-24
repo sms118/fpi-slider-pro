@@ -85,3 +85,42 @@
 .fpi-engine-video_showcase .fpi-video-overlay .fpi-engine-copy{pointer-events:auto}
 .fpi-engine-fullscreen_gallery .fpi-fullscreen-frame{width:100%;height:100%}
 .fpi-engine-coverflow_3d .fpi-coverflow-card{overflow:hidden;border-radius:inherit}
+
+
+/* FPI Pro: six complete, independent visual skin systems */
+.fpi-visual-engine{--fpi-v-font:inherit;--fpi-v-heading-font:inherit;--fpi-v-button-radius:var(--fpi-v-radius);--fpi-v-border:transparent;font-family:var(--fpi-v-font);border:1px solid var(--fpi-v-border)}
+.fpi-visual-engine .fpi-engine-copy h2{font-family:var(--fpi-v-heading-font)}
+.fpi-visual-engine .fpi-engine-button{border-radius:var(--fpi-v-button-radius);letter-spacing:var(--fpi-v-button-tracking,0);box-shadow:var(--fpi-v-button-shadow,none);border:var(--fpi-v-button-border,0);text-transform:var(--fpi-v-button-case,none)}
+.fpi-visual-engine .fpi-engine-controls button{box-shadow:var(--fpi-v-control-shadow,none);backdrop-filter:var(--fpi-v-control-filter,none);border-color:var(--fpi-v-control-border,color-mix(in srgb,var(--fpi-v-text) 22%,transparent))}
+.fpi-visual-engine .fpi-engine-media-wrap{border-radius:var(--fpi-v-media-radius,var(--fpi-v-radius))}
+.fpi-visual-engine .fpi-engine-slide{border-color:var(--fpi-v-border)}
+/* 1 — Dark Luxury: warm black, champagne metal, editorial serif */
+.fpi-skin-dark_luxury{--fpi-v-font:Inter,Arial,sans-serif;--fpi-v-heading-font:Georgia,'Times New Roman',serif;--fpi-v-surface:#11100e;--fpi-v-surface-alt:#211d17;--fpi-v-text:#f8f1e5;--fpi-v-muted:#b8ad9c;--fpi-v-accent:#c9a96e;--fpi-v-radius:3px;--fpi-v-shadow:0 24px 70px rgba(0,0,0,.42);--fpi-v-border:rgba(201,169,110,.22);--fpi-v-button-radius:2px;--fpi-v-button-tracking:.12em;--fpi-v-button-case:uppercase;--fpi-v-button-shadow:0 8px 24px rgba(201,169,110,.18);--fpi-v-control-border:rgba(201,169,110,.48);--fpi-v-media-radius:2px;background:radial-gradient(ellipse at 82% 10%,rgba(201,169,110,.12),transparent 42%),var(--fpi-v-surface)}
+.fpi-skin-dark_luxury .fpi-engine-button{background:linear-gradient(135deg,#e1c58e,#a98243);color:#17120a}
+.fpi-skin-dark_luxury .fpi-engine-controls button{background:rgba(25,22,18,.88);color:#e1c58e}
+/* 2 — Clean Minimal: bright paper, precise blue, restrained geometry */
+.fpi-skin-clean_minimal{--fpi-v-font:Inter,Arial,sans-serif;--fpi-v-heading-font:Inter,Arial,sans-serif;--fpi-v-surface:#fff;--fpi-v-surface-alt:#f3f5f8;--fpi-v-text:#171b24;--fpi-v-muted:#697386;--fpi-v-accent:#2563eb;--fpi-v-radius:12px;--fpi-v-shadow:0 10px 28px rgba(20,30,50,.07);--fpi-v-border:#e7ebf1;--fpi-v-button-radius:7px;--fpi-v-button-tracking:-.01em;--fpi-v-button-shadow:none;--fpi-v-control-border:#dce2eb;--fpi-v-media-radius:8px;background:#fff}
+.fpi-skin-clean_minimal .fpi-engine-copy h2{font-weight:750;letter-spacing:-.055em}
+.fpi-skin-clean_minimal .fpi-engine-button{background:#2563eb;color:#fff}
+.fpi-skin-clean_minimal .fpi-engine-controls button{background:#fff;color:#202938}
+/* 3 — Glass Modern: translucent surfaces, blur and luminous violet */
+.fpi-skin-glass_modern{--fpi-v-font:Inter,Arial,sans-serif;--fpi-v-heading-font:Inter,Arial,sans-serif;--fpi-v-surface:rgba(20,25,40,.58);--fpi-v-surface-alt:rgba(255,255,255,.12);--fpi-v-text:#fff;--fpi-v-muted:#d5d9e3;--fpi-v-accent:#9b8cff;--fpi-v-radius:22px;--fpi-v-shadow:0 18px 55px rgba(0,0,0,.28);--fpi-v-border:rgba(255,255,255,.24);--fpi-v-button-radius:999px;--fpi-v-button-border:1px solid rgba(255,255,255,.42);--fpi-v-control-border:rgba(255,255,255,.35);--fpi-v-control-filter:blur(14px);--fpi-v-media-radius:18px;background:linear-gradient(135deg,rgba(94,77,180,.2),transparent 55%),#111827;backdrop-filter:blur(18px)}
+.fpi-skin-glass_modern .fpi-engine-copy,.fpi-skin-glass_modern .fpi-engine-controls button,.fpi-skin-glass_modern .fpi-engine-button{backdrop-filter:blur(16px)}
+.fpi-skin-glass_modern .fpi-engine-button{background:rgba(155,140,255,.3);color:#fff;border:1px solid rgba(255,255,255,.38)}
+.fpi-skin-glass_modern .fpi-engine-controls button{background:rgba(255,255,255,.12);color:#fff}
+/* 4 — Bold Editorial: warm paper, oversized type and vermilion blocks */
+.fpi-skin-bold_editorial{--fpi-v-font:Arial,sans-serif;--fpi-v-heading-font:Georgia,'Times New Roman',serif;--fpi-v-surface:#f2efe8;--fpi-v-surface-alt:#e5dfd2;--fpi-v-text:#171512;--fpi-v-muted:#5f5a51;--fpi-v-accent:#e34b32;--fpi-v-radius:0px;--fpi-v-shadow:none;--fpi-v-border:#c9c1b4;--fpi-v-button-radius:0;--fpi-v-button-tracking:.08em;--fpi-v-button-case:uppercase;--fpi-v-button-shadow:5px 5px 0 #171512;--fpi-v-control-border:#171512;--fpi-v-media-radius:0;background:#f2efe8}
+.fpi-skin-bold_editorial .fpi-engine-copy h2{font-weight:900;letter-spacing:-.065em;line-height:.96}
+.fpi-skin-bold_editorial .fpi-engine-button{background:#e34b32;color:#fff}
+.fpi-skin-bold_editorial .fpi-engine-controls button{background:#171512;color:#f2efe8;border-radius:0}
+/* 5 — Corporate Premium: deep navy, cool blue, disciplined spacing */
+.fpi-skin-corporate_premium{--fpi-v-font:Inter,Arial,sans-serif;--fpi-v-heading-font:Inter,Arial,sans-serif;--fpi-v-surface:#101d35;--fpi-v-surface-alt:#1a2d4c;--fpi-v-text:#f7f9fc;--fpi-v-muted:#b8c4d6;--fpi-v-accent:#68a5ff;--fpi-v-radius:12px;--fpi-v-shadow:0 18px 48px rgba(4,14,32,.3);--fpi-v-border:rgba(126,169,224,.2);--fpi-v-button-radius:7px;--fpi-v-button-tracking:.035em;--fpi-v-button-shadow:0 8px 22px rgba(35,104,190,.22);--fpi-v-control-border:rgba(180,205,238,.32);--fpi-v-media-radius:9px;background:linear-gradient(115deg,#101d35 0%,#172b4b 100%)}
+.fpi-skin-corporate_premium .fpi-engine-copy h2{font-weight:760;letter-spacing:-.04em}
+.fpi-skin-corporate_premium .fpi-engine-button{background:linear-gradient(110deg,#68a5ff,#3479d5);color:#07172c}
+.fpi-skin-corporate_premium .fpi-engine-controls button{background:#1a2d4c;color:#eaf3ff}
+/* 6 — Neon Creative: midnight canvas, electric violet and glow */
+.fpi-skin-neon_creative{--fpi-v-font:Inter,Arial,sans-serif;--fpi-v-heading-font:Inter,Arial,sans-serif;--fpi-v-surface:#090b18;--fpi-v-surface-alt:#15152b;--fpi-v-text:#f6f3ff;--fpi-v-muted:#b7b2d3;--fpi-v-accent:#b65cff;--fpi-v-radius:16px;--fpi-v-shadow:0 0 34px rgba(182,92,255,.24);--fpi-v-border:rgba(182,92,255,.3);--fpi-v-button-radius:8px;--fpi-v-button-tracking:.06em;--fpi-v-button-case:uppercase;--fpi-v-button-shadow:0 0 22px rgba(182,92,255,.38);--fpi-v-control-border:rgba(182,92,255,.6);--fpi-v-media-radius:12px;background:radial-gradient(ellipse at 80% 0%,rgba(182,92,255,.18),transparent 45%),#090b18}
+.fpi-skin-neon_creative .fpi-engine-copy h2{text-shadow:0 0 22px rgba(182,92,255,.24);letter-spacing:-.045em}
+.fpi-skin-neon_creative .fpi-engine-button{background:linear-gradient(110deg,#b65cff,#6d4aff);color:#fff}
+.fpi-skin-neon_creative .fpi-engine-controls button{background:#15152b;color:#e8d5ff;box-shadow:0 0 16px rgba(182,92,255,.2)}
+@media(max-width:767px){.fpi-visual-engine{border-radius:var(--fpi-v-radius)}.fpi-skin-glass_modern .fpi-engine-copy{backdrop-filter:blur(8px)}}
