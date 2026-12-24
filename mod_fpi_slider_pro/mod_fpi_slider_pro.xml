@@ -5,8 +5,8 @@
 <creationDate>2026-11-27</creationDate>
 <copyright>(C) 2026 Fasle Paeiz Iranian. All rights reserved.</copyright>
 <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-<php_minimum>8.1.0</php_minimum>
-<targetplatform name="joomla" version="5.3.4" />
+<php_minimum>8.2.0</php_minimum>
+<targetplatform name="joomla" version="6.0" />
 <authorEmail>dev@fpi7.ir</authorEmail>
 <authorUrl>https://fpi7.ir</authorUrl>
 <version>13.1.1</version>
@@ -15,14 +15,14 @@
 <div style="display:flex;align-items:center;gap:20px;padding:20px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:12px;color:#fff;margin-bottom:20px;">
     <div>
         <h2 style="margin:0 0 8px 0;font-size:24px;font-weight:bold;">FPI Slider Pro</h2>
-        <p style="margin:0;font-size:14px;opacity:0.9;">Advanced Slider Module for Joomla 5 and 6</p>
+        <p style="margin:0;font-size:14px;opacity:0.9;">Advanced Slider Module for Joomla 6</p>
     </div>
 </div>
 
 <div style="padding:20px;background:#f8f9fa;border-radius:8px;border-left:4px solid #667eea;">
     <h3 style="margin:0 0 15px 0;color:#333;font-size:18px;"> About This Module</h3>
     <p style="margin:0 0 15px 0;line-height:1.8;color:#555;">
-        <strong>FPI Slider Pro</strong> is a professional, feature-rich slider module designed for Joomla 5 and 6. 
+        <strong>FPI Slider Pro</strong> is a professional, feature-rich slider module designed for Joomla 6. 
         Built with modern web standards, it offers stunning visual effects, seamless performance, and complete RTL/LTR support.
     </p>
     
@@ -43,7 +43,7 @@
     
     <h4 style="margin:20px 0 10px 0;color:#667eea;font-size:16px;">🔧 Technical Highlights</h4>
     <ul style="margin:0;padding-left:20px;line-height:2;color:#555;">
-        <li>Built for Joomla 5 (PHP 8.1+) and Joomla 6 (PHP 8.3+)</li>
+        <li>Built for Joomla 6 and PHP 8.2+</li>
         <li>Shared library and dedicated Ajax plugin installed with the complete package</li>
         <li>Secure URL validation and CSS sanitization</li>
         <li>Import/Export through a dedicated Joomla Ajax plugin and shared backup service</li>
@@ -76,10 +76,10 @@
     <div style="padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
         <h4 style="margin:0 0 10px 0;color:#667eea;font-size:16px;">📦 Version Info</h4>
         <p style="margin:0;line-height:1.8;color:#555;">
-            <strong>Version:</strong> 13.0.3<br/>
+            <strong>Version:</strong> 13.1.1<br/>
             <strong>Release Date:</strong> November 29, 2026<br/>
             <strong>Joomla:</strong> 6.x<br/>
-            <strong>PHP:</strong> Joomla 5: 8.1+ / Joomla 6: 8.3+<br/>
+            <strong>PHP:</strong> 8.2+<br/>
             <strong>License:</strong> GNU GPL v2+
         </p>
     </div>
