@@ -26,9 +26,7 @@
       }
     };
 
-    const show = (index) => {
-      active = (index + slides.length) % slides.length;
-
+    const syncActiveState = () => {
       slides.forEach((slide, i) => {
         const current = i === active;
         const previous = slides.length > 2 && i === (active - 1 + slides.length) % slides.length;
@@ -37,7 +35,7 @@
         slide.classList.toggle('is-prev', previous);
         slide.classList.toggle('is-next', next);
         slide.classList.toggle('is-far', !current && !previous && !next);
-        slide.setAttribute('aria-hidden', current ? 'false' : 'true');
+        slide.setAttribute('aria-hidden', isScrollLayout ? 'false' : (current ? 'false' : 'true'));
 
         slide.querySelectorAll('video').forEach((video) => {
           if (current && root.dataset.fpiEngine === 'video_showcase' && root.dataset.videoAutoplay === '1') {
@@ -63,16 +61,49 @@
       }
     };
 
-    const move = (direction) => {
-      if (isScrollLayout && track) {
-        const first = track.querySelector('[data-fpi-slide]');
-        const step = first ? first.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
-        track.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-        return;
-      }
-
-      show(active + direction);
+    const syncScrollPosition = () => {
+      if (!isScrollLayout || !track) return;
+      const trackRect = track.getBoundingClientRect();
+      const rtl = window.getComputedStyle(track).direction === 'rtl';
+      const edge = rtl ? trackRect.right : trackRect.left;
+      let nearest = 0;
+      let distance = Number.POSITIVE_INFINITY;
+      slides.forEach((slide, index) => {
+        const rect = slide.getBoundingClientRect();
+        const currentDistance = Math.abs((rtl ? rect.right : rect.left) - edge);
+        if (currentDistance < distance) {
+          distance = currentDistance;
+          nearest = index;
+        }
+      });
+      active = nearest;
+      syncActiveState();
     };
+
+    let scrollFrame = 0;
+    if (isScrollLayout && track) {
+      track.addEventListener('scroll', () => {
+        if (scrollFrame) return;
+        scrollFrame = window.requestAnimationFrame(() => {
+          scrollFrame = 0;
+          syncScrollPosition();
+        });
+      }, { passive: true });
+    }
+
+    const show = (index) => {
+      active = (index + slides.length) % slides.length;
+      if (isScrollLayout && slides[active]) {
+        slides[active].scrollIntoView({
+          behavior: reducedMotion.matches ? 'auto' : 'smooth',
+          block: 'nearest',
+          inline: 'start'
+        });
+      }
+      syncActiveState();
+    };
+
+    const move = (direction) => show(active + direction);
 
     root.querySelectorAll('[data-fpi-thumb]').forEach((button) => {
       button.addEventListener('click', () => {
@@ -84,7 +115,7 @@
 
     // Keyboard navigation (RTL-aware) and touch/pen swipes for slide-based engines.
     root.addEventListener('keydown', (event) => {
-      if (isScrollLayout || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       event.preventDefault();

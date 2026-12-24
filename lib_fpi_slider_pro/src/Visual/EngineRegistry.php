@@ -8,17 +8,17 @@ final class EngineRegistry
 {
     private const ENGINES = [
         'cinematic_hero' => ['Cinematic Hero', 'hero', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
-        'editorial_split' => ['Editorial Split', 'split', ['clean_minimal', 'bold_editorial', 'corporate_premium', 'dark_luxury']],
-        'product_showcase' => ['Product Showcase', 'products', ['clean_minimal', 'glass_modern', 'corporate_premium', 'dark_luxury', 'neon_creative']],
-        'coverflow_3d' => ['3D Coverflow', 'coverflow', ['dark_luxury', 'glass_modern', 'neon_creative']],
-        'bento_showcase' => ['Bento Showcase', 'bento', ['clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
-        'luxury_minimal' => ['Luxury Minimal', 'minimal', ['dark_luxury', 'clean_minimal', 'corporate_premium']],
-        'horizontal_cards' => ['Horizontal Cards', 'cards', ['clean_minimal', 'glass_modern', 'corporate_premium', 'bold_editorial']],
-        'vertical_story' => ['Vertical Story', 'story', ['dark_luxury', 'clean_minimal', 'bold_editorial', 'neon_creative']],
-        'thumbnail_gallery' => ['Thumbnail Gallery', 'thumbnails', ['clean_minimal', 'dark_luxury', 'corporate_premium']],
-        'fullscreen_gallery' => ['Fullscreen Gallery', 'gallery', ['dark_luxury', 'clean_minimal', 'glass_modern']],
-        'video_showcase' => ['Video Showcase', 'video', ['dark_luxury', 'glass_modern', 'corporate_premium', 'neon_creative']],
-        'portfolio_slider' => ['Portfolio Slider', 'portfolio', ['dark_luxury', 'clean_minimal', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'editorial_split' => ['Editorial Split', 'split', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'product_showcase' => ['Product Showcase', 'products', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'coverflow_3d' => ['3D Coverflow', 'coverflow', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'bento_showcase' => ['Bento Showcase', 'bento', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'luxury_minimal' => ['Luxury Minimal', 'minimal', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'horizontal_cards' => ['Horizontal Cards', 'cards', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'vertical_story' => ['Vertical Story', 'story', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'thumbnail_gallery' => ['Thumbnail Gallery', 'thumbnails', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'fullscreen_gallery' => ['Fullscreen Gallery', 'gallery', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'video_showcase' => ['Video Showcase', 'video', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
+        'portfolio_slider' => ['Portfolio Slider', 'portfolio', ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative']],
     ];
 
     public static function all(): array

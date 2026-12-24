@@ -62,7 +62,7 @@ final class BackupService
                 'format' => 'fpi-slider-pro-backup',
                 'schema_version' => self::SCHEMA_VERSION,
                 'extension' => self::EXTENSION,
-                'version' => '13.0.4',
+                'version' => '13.1.1',
                 'exported_at' => Factory::getDate()->toISO8601(),
                 'module' => ['id' => $moduleId],
                 'params' => $params,
@@ -214,7 +214,7 @@ final class BackupService
     private function sanitizeParams(array $params): array
     {
         $allowed = [
-            'source_type', 'slides', 'category', 'article_count', 'article_ordering', 'video_autoplay', 'video_controls', 'video_muted', 'video_loop',
+            'source_type', 'visual_engine', 'visual_skin', 'visual_motion', 'engine_max_width', 'media_edge', 'slides', 'category', 'article_count', 'article_ordering', 'video_autoplay', 'video_controls', 'video_muted', 'video_loop',
             'article_show_text', 'article_show_link', 'article_text_length',
             'layout_mode', 'animation', 'autoplay', 'speed', 'transition_speed', 'loop', 'random',
             'pause_on_hover', 'drag', 'mouse_parallax', 'split_text', 'kenburns', 'hover_zoom',
@@ -271,6 +271,96 @@ final class BackupService
                     if (preg_match('/^[a-zA-Z0-9_-]{1,64}:[a-zA-Z0-9_-]{1,64}$/', $layout)) {
                         $clean[$key] = $layout;
                     }
+                }
+                continue;
+            }
+
+            $enumValues = [
+                'source_type' => ['custom', 'articles'],
+                'visual_engine' => ['legacy', 'cinematic_hero', 'editorial_split', 'product_showcase', 'coverflow_3d', 'bento_showcase', 'luxury_minimal', 'horizontal_cards', 'vertical_story', 'thumbnail_gallery', 'fullscreen_gallery', 'video_showcase', 'portfolio_slider'],
+                'visual_skin' => ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative'],
+                'visual_motion' => ['fade', 'slide', 'zoom', 'parallax', 'morph', 'three_d'],
+                'media_edge' => ['none', 'wave'],
+                'height_mode' => ['fixed', 'auto', 'aspect'],
+                'object_fit' => ['cover', 'contain'],
+                'layout_mode' => ['slider', 'carousel', 'coverflow', 'vertical', 'stack', 'showcase'],
+                'animation' => ['fade', 'slide', 'zoom', 'clip', 'curtain', 'flip'],
+                'article_ordering' => ['latest', 'oldest', 'title', 'hits', 'random'],
+                'divider' => ['none', 'wave', 'slant', 'curve'],
+                'pagination_type' => ['dots', 'fraction', 'thumbnails'],
+                'dark_mode' => ['auto', 'on', 'off'],
+                'font_mode' => ['inherit', 'system', 'custom'],
+                'title_weight' => ['400', '500', '600', '700', '800', '900'],
+                'text_align' => ['start', 'center', 'end'],
+                'content_position' => ['top-start', 'top-center', 'top-end', 'middle-start', 'middle-center', 'middle-end', 'bottom-start', 'bottom-center', 'bottom-end'],
+                'button_style' => ['solid', 'outline', 'rounded'],
+            ];
+            if (isset($enumValues[$key])) {
+                if (is_scalar($value)) {
+                    $candidate = trim((string) $value);
+                    $defaults = ConfigDefaults::all();
+                    $clean[$key] = in_array($candidate, $enumValues[$key], true)
+                        ? $candidate
+                        : (string) ($defaults[$key] ?? $enumValues[$key][0]);
+                }
+                continue;
+            }
+
+            $numericBounds = [
+                'article_count' => [1, 20], 'article_text_length' => [20, 500],
+                'engine_max_width' => [0, 2400], 'speed' => [1000, 30000],
+                'transition_speed' => [100, 3000], 'height' => [180, 1600],
+                'height_tablet' => [160, 1200], 'height_mobile' => [140, 900],
+                'slides_per_view' => [1, 5], 'slides_per_view_tablet' => [1, 4],
+                'slides_per_view_mobile' => [1, 2], 'space_between' => [0, 80],
+                'space_between_tablet' => [0, 60], 'space_between_mobile' => [0, 40],
+                'overlay_opacity' => [0, 90], 'content_max_width' => [200, 1400],
+                'radius' => [0, 100],
+            ];
+            if (isset($numericBounds[$key])) {
+                if (is_scalar($value) && is_numeric($value)) {
+                    [$minimum, $maximum] = $numericBounds[$key];
+                    $number = max($minimum, min($maximum, (float) $value));
+                    $clean[$key] = (string) (in_array($key, ['slides_per_view', 'slides_per_view_tablet', 'slides_per_view_mobile'], true)
+                        ? round($number, 2)
+                        : (int) round($number));
+                }
+                continue;
+            }
+
+            if (in_array($key, ['accent_color', 'accent_color_2', 'text_color', 'muted_color', 'overlay_color'], true)) {
+                if (is_scalar($value) && preg_match('/^#[0-9a-f]{6}$/i', (string) $value)) {
+                    $clean[$key] = strtolower((string) $value);
+                }
+                continue;
+            }
+
+            if ($key === 'font_family') {
+                if (is_scalar($value)) {
+                    $candidate = trim((string) $value);
+                    if (strlen($candidate) <= 120 && preg_match('/^[a-zA-Z0-9 ,_-]*$/', $candidate)) {
+                        $clean[$key] = $candidate;
+                    }
+                }
+                continue;
+            }
+
+            if (in_array($key, ['custom_class', 'moduleclass_sfx'], true)) {
+                if (is_scalar($value)) {
+                    $clean[$key] = substr(preg_replace('/[^a-zA-Z0-9 _-]/', '', (string) $value) ?? '', 0, 128);
+                }
+                continue;
+            }
+
+            if ($key === 'custom_css') {
+                if (is_scalar($value)) {
+                    $css = substr((string) $value, 0, 2000);
+                    $css = str_replace(['<', '>'], '', $css);
+                    $css = preg_replace('~/\\*.*?\\*/~s', '', $css) ?? '';
+                    $css = preg_replace('/@(?:import|charset|namespace|document|font-face)\\b[^;{}]*(?:;)?/i', '', $css) ?? '';
+                    $css = preg_replace('/(?:expression|javascript|vbscript|behavior|-moz-binding)\\s*[:(]/i', '', $css) ?? '';
+                    $css = preg_replace('/url\\s*\\([^)]*\\)/i', 'none', $css) ?? '';
+                    $clean[$key] = substr_count($css, '{') === substr_count($css, '}') ? trim($css) : '';
                 }
                 continue;
             }

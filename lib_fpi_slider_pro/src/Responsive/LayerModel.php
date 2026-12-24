@@ -112,8 +112,13 @@ final class LayerModel
      */
     public static function migrateLegacyLayer(array $legacy): array
     {
-        if (isset($legacy['l_responsive']) && trim((string) $legacy['l_responsive']) !== '') {
-            $canonical = self::toArray($legacy['l_responsive']);
+        $responsiveRaw = $legacy['l_responsive'] ?? null;
+        $hasResponsiveData = (is_string($responsiveRaw) && trim($responsiveRaw) !== '')
+            || is_array($responsiveRaw)
+            || is_object($responsiveRaw);
+
+        if ($hasResponsiveData) {
+            $canonical = self::toArray($responsiveRaw);
             if (($canonical['schema'] ?? null) === self::SCHEMA && is_array($canonical['devices'] ?? null)) {
                 return self::normalize($canonical);
             }
@@ -129,7 +134,7 @@ final class LayerModel
                 }
 
                 $raw = $legacy[$field] ?? null;
-                if ($device !== 'desktop' && ($raw === null || trim((string) $raw) === '')) {
+                if ($device !== 'desktop' && ($raw === null || (is_string($raw) && trim($raw) === ''))) {
                     $desktopRaw = $legacy['l_' . $property] ?? $definition['default'];
                     $raw = $desktopRaw;
                 }

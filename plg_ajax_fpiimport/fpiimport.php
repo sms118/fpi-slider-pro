@@ -27,10 +27,11 @@ use Joomla\Event\Event;
 use Joomla\Event\SubscriberInterface;
 
 $libraryFile = JPATH_LIBRARIES . '/fpi_slider_pro/src/Backup/BackupService.php';
-if (!is_file($libraryFile)) {
-    throw new RuntimeException('FPI Slider Pro shared backup service is not installed.');
+if (is_file($libraryFile)) {
+    require_once $libraryFile;
+} else {
+    Log::add('FPI Slider Pro shared backup service is not installed.', Log::ERROR, 'fpi_slider');
 }
-require_once $libraryFile;
 
 /** Ajax transport for FPI Slider Pro backups. */
 final class PlgAjaxFpiimport extends CMSPlugin implements SubscriberInterface
@@ -108,6 +109,10 @@ final class PlgAjaxFpiimport extends CMSPlugin implements SubscriberInterface
             $task = is_string($payload['task'] ?? null) ? $payload['task'] : '';
             $moduleId = is_numeric($payload['id'] ?? null) ? (int) $payload['id'] : 0;
 
+            if (!class_exists(BackupService::class)) {
+                return $this->failure('BACKUP_SERVICE_UNAVAILABLE', Text::_('MOD_FPI_SLIDER_PRO_IMPORT_ERROR'));
+            }
+
             $container = Factory::getContainer();
             $service = new BackupService(
                 $app,
@@ -154,7 +159,7 @@ final class PlgAjaxFpiimport extends CMSPlugin implements SubscriberInterface
 
             // Keep the diagnostic visible to authenticated administrators;
             // detailed stack traces remain in Joomla's fpi_slider log.
-            return $this->failure('BACKUP_OPERATION_FAILED', $message . ' — ' . $exception->getMessage());
+            return $this->failure('BACKUP_OPERATION_FAILED', $message);
         }
     }
 

@@ -586,7 +586,13 @@
   const resizing=!!(e.target.closest&&e.target.closest('[data-resize-handle]'));
   const selected=(root._fpiSelectedRows||[row]).filter(item=>rows.includes(item));
   const rect=stage.getBoundingClientRect();
-  const groupStart=selected.map(item=>({row:item,x:Number(value(item,'l_x'))||0,y:Number(value(item,'l_y'))||0}));
+  const groupStart=selected.map(item=>{
+   const itemIndex=rows.indexOf(item);
+   const itemNode=root.querySelector('[data-preview-layer][data-layer-index="'+itemIndex+'"]');
+   const itemRect=itemNode?itemNode.getBoundingClientRect():null;
+   const referenceScale=stage.clientWidth/(Number(stage.dataset.referenceWidth)||1200);
+   return {row:item,x:Number(value(item,'l_x'))||0,y:Number(value(item,'l_y'))||0,width:itemRect?itemRect.width/(referenceScale||1):Math.max(24,Number(value(item,'l_width'))||24),height:itemRect?itemRect.height/(referenceScale||1):Math.max(20,Number(value(item,'l_height'))||20)};
+  });
   action={node,root,row,stage,pointerId:e.pointerId,mode:resizing?'resize':'move',startX:e.clientX,startY:e.clientY,startW:node.getBoundingClientRect().width,startH:node.getBoundingClientRect().height,scale:stage.clientWidth/(Number(stage.dataset.referenceWidth)||1200),groupStart,stageRect:rect,rtl:getComputedStyle(stage).direction==='rtl'};node.classList.add('is-dragging');try{stage.setPointerCapture(e.pointerId);}catch(_error){}refresh(root);e.preventDefault();
  });
  document.addEventListener('pointermove',e=>{
@@ -595,7 +601,18 @@
    const dx=(action.rtl?action.startX-e.clientX:e.clientX-action.startX)/rect.width*100;
    const dy=(e.clientY-action.startY)/rect.height*100;
    (action.groupStart||[{row:action.row,x:Number(value(action.row,'l_x'))||0,y:Number(value(action.row,'l_y'))||0}]).forEach(item=>{writeValue(item.row,'x',clamp(item.x+dx,0,100));writeValue(item.row,'y',clamp(item.y+dy,0,100));});
-  }else{const w=Math.round(clamp((action.startW+e.clientX-action.startX)/(action.scale||1),24,2000));const h=Math.round(clamp((action.startH+e.clientY-action.startY)/(action.scale||1),20,2000));writeValue(action.row,'width',w);writeValue(action.row,'height',h);}
+  }else{
+   const w=Math.round(clamp((action.startW+e.clientX-action.startX)/(action.scale||1),24,2000));
+   const h=Math.round(clamp((action.startH+e.clientY-action.startY)/(action.scale||1),20,2000));
+   if(action.groupStart&&action.groupStart.length>1){
+    const scaleX=clamp(w/Math.max(24,action.startW/(action.scale||1)),0.2,5);
+    const scaleY=clamp(h/Math.max(20,action.startH/(action.scale||1)),0.2,5);
+    action.groupStart.forEach(item=>{
+     writeValue(item.row,'width',Math.round(clamp(item.width*scaleX,24,2000)));
+     writeValue(item.row,'height',Math.round(clamp(item.height*scaleY,20,2000)));
+    });
+   }else{writeValue(action.row,'width',w);writeValue(action.row,'height',h);}
+  }
   refresh(action.root);
  });
  const commitInlineEdit=(root,editable,row)=>{

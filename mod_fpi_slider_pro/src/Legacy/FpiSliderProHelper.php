@@ -584,7 +584,7 @@ class FpiSliderProHelper
         }
         $dom = new \DOMDocument('1.0', 'UTF-8');
         $previous = libxml_use_internal_errors(true);
-        $dom->loadHTML('<?xml encoding="utf-8" ?><div id="fpi-root">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        $dom->loadHTML('<?xml encoding="utf-8" ?><div id="fpi-root">' . $html . '</div>', LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD | LIBXML_NONET);
         libxml_clear_errors(); libxml_use_internal_errors($previous);
         $root = $dom->getElementsByTagName('div')->item(0);
         if (!$root) { return htmlspecialchars(strip_tags($html), ENT_QUOTES, 'UTF-8'); }

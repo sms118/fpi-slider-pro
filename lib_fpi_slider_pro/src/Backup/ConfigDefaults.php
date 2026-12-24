@@ -14,6 +14,11 @@ final class ConfigDefaults
     {
         return [
         'source_type' => 'custom',
+        'visual_engine' => 'cinematic_hero',
+        'visual_skin' => 'dark_luxury',
+        'visual_motion' => 'fade',
+        'engine_max_width' => '0',
+        'media_edge' => 'none',
         'category' => [],
         'article_count' => '5',
         'article_ordering' => 'latest',

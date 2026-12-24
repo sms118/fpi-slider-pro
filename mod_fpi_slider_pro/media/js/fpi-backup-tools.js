@@ -31,7 +31,7 @@
         try {
             envelope = JSON.parse(raw);
         } catch (error) {
-            throw new Error('Invalid server response (HTTP ' + response.status + '): ' + raw.slice(0, 400));
+            throw new Error('Invalid server response (HTTP ' + response.status + ').');
         }
 
         if (!response.ok || !envelope || envelope.success !== true) {
@@ -53,7 +53,7 @@
     const showError = function (key, error) {
         console.error('FPI Slider backup operation failed:', error);
         Joomla.renderMessages({
-            error: [Joomla.Text._(key) + (error && error.message ? ' (' + error.message + ')' : '')]
+            error: [Joomla.Text._(key)]
         });
     };
 

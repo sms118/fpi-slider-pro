@@ -77,7 +77,7 @@ $mid = 'fpi-slider-pro-' . (int) $module->id . '-' . (int) $GLOBALS['__fpi_slide
 // only while the administrator explicitly selects the legacy compatibility mode.
 $visualEngine = (string) $params->get('visual_engine', 'cinematic_hero');
 if ($visualEngine !== 'legacy' && class_exists('\\FpiSliderPro\\Site\\Visual\\EngineRenderer')) {
-    $visualSkin = (string) $params->get('visual_skin', 'clean_minimal');
+    $visualSkin = (string) $params->get('visual_skin', 'dark_luxury');
     $visualMotion = (string) $params->get('visual_motion', 'fade');
     echo \FpiSliderPro\Site\Visual\EngineRenderer::render(
         $slides,

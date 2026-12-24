@@ -256,9 +256,9 @@
 
 <fieldset name="visual_design" label="MOD_FPI_SLIDER_PRO_VISUAL_DESIGN" addfieldpath="/modules/mod_fpi_slider_pro/fields">
 <field name="visual_engine" type="fpienginepreview" label="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE" default="cinematic_hero" description="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE_DESC"/>
-<field name="visual_skin" type="fpiskinpreview" label="MOD_FPI_SLIDER_PRO_VISUAL_SKIN" default="clean_minimal" showon="visual_engine!:legacy"/>
+<field name="visual_skin" type="fpiskinpreview" label="MOD_FPI_SLIDER_PRO_VISUAL_SKIN" default="dark_luxury" showon="visual_engine!:legacy"/>
 <field name="visual_motion" type="list" label="MOD_FPI_SLIDER_PRO_VISUAL_MOTION" default="fade" showon="visual_engine!:legacy">
-<option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="parallax">Parallax</option><option value="morph">Morph</option><option value="3d">3D Motion</option>
+<option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="parallax">Parallax</option><option value="morph">Morph</option><option value="three_d">3D Motion</option>
 </field>
 <field name="visual_engine_note" type="note" label="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE_NOTE" description="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE_NOTE_DESC" class="alert alert-info" showon="visual_engine!:legacy"/>
 </fieldset>

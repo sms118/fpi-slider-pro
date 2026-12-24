@@ -124,3 +124,36 @@
 .fpi-skin-neon_creative .fpi-engine-button{background:linear-gradient(110deg,#b65cff,#6d4aff);color:#fff}
 .fpi-skin-neon_creative .fpi-engine-controls button{background:#15152b;color:#e8d5ff;box-shadow:0 0 16px rgba(182,92,255,.2)}
 @media(max-width:767px){.fpi-visual-engine{border-radius:var(--fpi-v-radius)}.fpi-skin-glass_modern .fpi-engine-copy{backdrop-filter:blur(8px)}}
+
+/* Security/accessibility: render the existing responsive layer model in every visual engine. */
+.fpi-visual-engine .fpi-engine-slide{position:relative}
+.fpi-visual-engine .fpi-slider-pro__layers{position:absolute;inset:0;z-index:5;pointer-events:none}
+.fpi-visual-engine .fpi-slider-pro__layer{position:absolute;pointer-events:auto;max-width:90%;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.fpi-visual-engine .fpi-engine-slide.is-active .fpi-anim-none{opacity:1}
+.fpi-visual-engine .fpi-engine-slide.is-active .fpi-anim-fade{animation:fpiFade .7s both}
+.fpi-visual-engine .fpi-engine-slide.is-active .fpi-anim-up{animation:fpiUp .7s both}
+.fpi-visual-engine .fpi-engine-slide.is-active .fpi-anim-down{animation:fpiDown .7s both}
+.fpi-visual-engine .fpi-engine-slide.is-active .fpi-anim-start{animation:fpiStart .7s both}
+.fpi-visual-engine .fpi-engine-slide.is-active .fpi-anim-end{animation:fpiEnd .7s both}
+.fpi-visual-engine .fpi-engine-slide.is-active .fpi-anim-zoom{animation:fpiZoom .7s both}
+@media(min-width:993px){.fpi-visual-engine .fpi-layer-hide-desktop{display:none!important}}
+@media(min-width:577px) and (max-width:992px){
+ .fpi-visual-engine .fpi-slider-pro__layer{inset-inline-start:var(--fpi-tablet-x)!important;top:var(--fpi-tablet-y)!important;font-size:var(--fpi-tablet-size)!important;z-index:var(--fpi-tablet-z-index)!important;font-weight:var(--fpi-tablet-weight)!important;line-height:var(--fpi-tablet-line-height)!important;color:var(--fpi-tablet-color)!important;width:var(--fpi-tablet-width)!important;height:var(--fpi-tablet-height)!important;opacity:var(--fpi-tablet-opacity)!important;rotate:var(--fpi-tablet-rotate)!important;padding:var(--fpi-tablet-padding)!important;border-radius:var(--fpi-tablet-radius)!important;background-color:var(--fpi-tablet-background)!important;border-width:var(--fpi-tablet-border-width)!important;border-color:var(--fpi-tablet-border-color)!important;border-style:var(--fpi-tablet-border-style)!important;animation-delay:var(--fpi-tablet-delay)!important;box-shadow:var(--fpi-tablet-shadow)!important}
+ .fpi-visual-engine .fpi-engine-slide.is-active .fpi-slider-pro__layer{animation-name:var(--fpi-tablet-animation-name)!important;animation-duration:.7s!important;animation-fill-mode:both!important}
+ .fpi-visual-engine .fpi-layer-tablet-anim-none{animation:none!important;opacity:1!important}
+ .fpi-visual-engine .fpi-layer-hide-tablet{display:none!important}
+}
+@media(max-width:576px){
+ .fpi-visual-engine .fpi-slider-pro__layer{inset-inline-start:var(--fpi-mobile-x)!important;top:var(--fpi-mobile-y)!important;font-size:var(--fpi-mobile-size)!important;z-index:var(--fpi-mobile-z-index)!important;font-weight:var(--fpi-mobile-weight)!important;line-height:var(--fpi-mobile-line-height)!important;color:var(--fpi-mobile-color)!important;width:var(--fpi-mobile-width)!important;height:var(--fpi-mobile-height)!important;opacity:var(--fpi-mobile-opacity)!important;rotate:var(--fpi-mobile-rotate)!important;padding:var(--fpi-mobile-padding)!important;border-radius:var(--fpi-mobile-radius)!important;background-color:var(--fpi-mobile-background)!important;border-width:var(--fpi-mobile-border-width)!important;border-color:var(--fpi-mobile-border-color)!important;border-style:var(--fpi-mobile-border-style)!important;animation-delay:var(--fpi-mobile-delay)!important;box-shadow:var(--fpi-mobile-shadow)!important}
+ .fpi-visual-engine .fpi-engine-slide.is-active .fpi-slider-pro__layer{animation-name:var(--fpi-mobile-animation-name)!important;animation-duration:.7s!important;animation-fill-mode:both!important}
+ .fpi-visual-engine .fpi-layer-mobile-anim-none{animation:none!important;opacity:1!important}
+ .fpi-visual-engine .fpi-layer-hide-mobile{display:none!important}
+}
+.fpi-engine-video-embed{border:0;width:100%;height:100%;min-height:220px}
+.fpi-motion-parallax .fpi-engine-media{transform:scale(1.04);transition:transform 1.1s ease}
+.fpi-motion-parallax .fpi-engine-slide.is-active .fpi-engine-media{transform:translateY(-1.5%) scale(1.1)}
+.fpi-motion-morph .fpi-engine-media-wrap{clip-path:inset(7% 7% round 28px);transition:clip-path .9s ease,transform .9s ease}
+.fpi-motion-morph .fpi-engine-slide.is-active .fpi-engine-media-wrap{clip-path:inset(0 round var(--fpi-v-media-radius));transform:scale(1)}
+.fpi-motion-three_d .fpi-engine-slide{transform:perspective(1200px) rotateY(12deg) scale(.96);opacity:.62;transition:transform .75s ease,opacity .75s ease}
+.fpi-motion-three_d .fpi-engine-slide.is-active{transform:perspective(1200px) rotateY(0) scale(1);opacity:1}
+@media(prefers-reduced-motion:reduce){.fpi-visual-engine .fpi-slider-pro__layer,.fpi-motion-parallax .fpi-engine-media,.fpi-motion-morph .fpi-engine-media-wrap,.fpi-motion-three_d .fpi-engine-slide{animation:none!important;transition:none!important;transform:none!important;clip-path:none!important}}

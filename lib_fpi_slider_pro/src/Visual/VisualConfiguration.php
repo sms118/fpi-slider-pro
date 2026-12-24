@@ -25,8 +25,9 @@ final class VisualConfiguration
             'engine' => $engine,
             'skin' => $skin,
             'motion' => $motion,
-            'engine_settings' => is_array($input['engine_settings'] ?? null) ? $input['engine_settings'] : [],
-            'motion_settings' => is_array($input['motion_settings'] ?? null) ? $input['motion_settings'] : [],
+            'engine_settings' => EngineSchemaRegistry::normalize($engine, is_array($input['engine_settings'] ?? null) ? $input['engine_settings'] : []),
+            // No motion-specific settings are exposed yet; discard untrusted/unknown keys.
+            'motion_settings' => [],
         ];
     }
 

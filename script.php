@@ -117,7 +117,7 @@ return new class () implements InstallerScriptInterface {
 
             foreach ($files as $baseName) {
                 $source = $sourceDirectory . '/' . $tag . '.' . $baseName;
-                $target = $targetDirectory . '/' . $baseName;
+                $target = $targetDirectory . '/' . $tag . '.' . $baseName;
                 if (!is_file($source) || is_link($source)) {
                     throw new RuntimeException('Required FPI Slider language source is missing: ' . $source);
                 }

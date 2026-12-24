@@ -13,16 +13,22 @@ final class EngineRenderer
 {
     private const ENGINES = ['cinematic_hero','editorial_split','product_showcase','coverflow_3d','bento_showcase','luxury_minimal','horizontal_cards','vertical_story','thumbnail_gallery','fullscreen_gallery','video_showcase','portfolio_slider'];
     private const SKINS = ['dark_luxury','clean_minimal','glass_modern','bold_editorial','corporate_premium','neon_creative'];
+    private const MOTIONS = ['slide','fade','parallax','zoom','morph','three_d'];
     public static function render(array $slides, string $engine, string $skin, string $motion, string $id, array $options = []): string
     {
         if (!in_array($engine, self::ENGINES, true)) $engine = 'cinematic_hero';
-        $motion = preg_match('/^[a-z0-9_-]{1,32}$/', $motion) ? $motion : 'fade';
+        if (!in_array($skin, self::SKINS, true)) $skin = 'dark_luxury';
+        if (!in_array($motion, self::MOTIONS, true)) $motion = 'fade';
         $requestedHeightMode = $options['heightMode'] ?? 'fixed';
         $heightMode = in_array($requestedHeightMode, ['fixed', 'auto', 'aspect'], true) ? $requestedHeightMode : 'fixed';
         $height = max(180, min(1600, (int) ($options['height'] ?? 500)));
         $heightTablet = max(160, min(1200, (int) ($options['heightTablet'] ?? 400)));
         $heightMobile = max(140, min(900, (int) ($options['heightMobile'] ?? 300)));
         $maxWidth = max(0, min(2400, (int) ($options['maxWidth'] ?? 0)));
+        $speed = max(1500, min(30000, (int) ($options['speed'] ?? 5000)));
+        $autoplay = filter_var($options['autoplay'] ?? false, FILTER_VALIDATE_BOOLEAN);
+        $pauseOnHover = filter_var($options['pauseOnHover'] ?? true, FILTER_VALIDATE_BOOLEAN);
+        $videoAutoplay = filter_var($options['videoAutoplay'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $objectFit = in_array(($options['objectFit'] ?? 'cover'), ['cover', 'contain'], true) ? $options['objectFit'] : 'cover';
         $mediaEdge = in_array(($options['mediaEdge'] ?? 'none'), ['none', 'wave'], true) ? $options['mediaEdge'] : 'none';
         // Skin tokens are controlled by the selected skin class, not inline overrides.
@@ -60,16 +66,26 @@ final class EngineRenderer
     private static function renderSlide(array $s, string $engine, int $index, int $total): string
     {
         $renderer = \FpiSliderPro\Site\Visual\Renderers\RendererRegistry::get($engine);
-        return $renderer ? $renderer->render($s, $index, $total) : '';
+        if (!$renderer) {
+            return '';
+        }
+
+        $html = $renderer->render($s, $index, $total);
+        $layers = $renderer->renderLayers($s);
+        if ($layers !== '') {
+            $closingTag = strrpos($html, '</article>');
+            if ($closingTag !== false) {
+                $html = substr($html, 0, $closingTag) . $layers . substr($html, $closingTag);
+            }
+        }
+
+        return $html;
     }
 
     private static function safeMedia(string $url): string { return self::safeUrl($url); }
     private static function safeUrl(string $url): string
     {
-        $url = trim($url);
-        if ($url === '' || preg_match('/[\x00-\x20]/', $url) || preg_match('/^(javascript|data|vbscript):/i', $url)) return '';
-        if (str_starts_with($url, '/') || str_starts_with($url, '#') || str_starts_with($url, './') || str_starts_with($url, '../')) return $url;
-        return filter_var($url, FILTER_VALIDATE_URL) && in_array(strtolower((string)parse_url($url, PHP_URL_SCHEME)), ['http','https'], true) ? $url : '';
+        return \FpiSliderPro\Library\Security\UrlValidator::validateMedia($url);
     }
     private static function e(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 }
