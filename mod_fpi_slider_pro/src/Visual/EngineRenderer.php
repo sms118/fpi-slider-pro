@@ -34,8 +34,14 @@ final class EngineRenderer
         if (!in_array($skin, self::COMPATIBILITY[$engine] ?? [], true)) $skin = (self::COMPATIBILITY[$engine][0] ?? 'clean_minimal');
         $motion = preg_match('/^[a-z0-9_-]{1,32}$/', $motion) ? $motion : 'fade';
         $skinTokens = self::tokens($skin);
-        $style = '--fpi-v-surface:' . $skinTokens[0] . ';--fpi-v-surface-alt:' . $skinTokens[1] . ';--fpi-v-text:' . $skinTokens[2] . ';--fpi-v-muted:' . $skinTokens[3] . ';--fpi-v-accent:' . $skinTokens[4] . ';--fpi-v-radius:' . $skinTokens[5] . ';--fpi-v-shadow:' . $skinTokens[6] . ';';
-        $html = '<section id="' . self::e($id) . '" class="fpi-visual-engine fpi-engine-' . self::e($engine) . ' fpi-skin-' . self::e($skin) . ' fpi-motion-' . self::e($motion) . '" style="' . self::e($style) . '" data-fpi-engine="' . self::e($engine) . '" data-autoplay="' . (!empty($options['autoplay']) ? '1' : '0') . '" data-speed="' . (int)($options['speed'] ?? 5000) . '" data-pause-on-hover="' . (!empty($options['pauseOnHover']) ? '1' : '0') . '" data-video-autoplay="' . (!empty($options['videoAutoplay']) ? '1' : '0') . '" aria-roledescription="carousel">';
+        $heightMode = in_array(($options['heightMode'] ?? 'fixed'), ['fixed', 'auto', 'aspect'], true) ? $options['heightMode'] : 'fixed';
+        $height = max(180, min(1600, (int) ($options['height'] ?? 500)));
+        $heightTablet = max(160, min(1200, (int) ($options['heightTablet'] ?? 400)));
+        $heightMobile = max(140, min(900, (int) ($options['heightMobile'] ?? 300)));
+        $maxWidth = max(0, min(2400, (int) ($options['maxWidth'] ?? 0)));
+        $objectFit = in_array(($options['objectFit'] ?? 'cover'), ['cover', 'contain'], true) ? $options['objectFit'] : 'cover';
+        $style = '--fpi-v-surface:' . $skinTokens[0] . ';--fpi-v-surface-alt:' . $skinTokens[1] . ';--fpi-v-text:' . $skinTokens[2] . ';--fpi-v-muted:' . $skinTokens[3] . ';--fpi-v-accent:' . $skinTokens[4] . ';--fpi-v-radius:' . $skinTokens[5] . ';--fpi-v-shadow:' . $skinTokens[6] . ';--fpi-engine-height:' . $height . 'px;--fpi-engine-height-tablet:' . $heightTablet . 'px;--fpi-engine-height-mobile:' . $heightMobile . 'px;--fpi-engine-max-width:' . ($maxWidth > 0 ? $maxWidth . 'px' : 'none') . ';--fpi-engine-object-fit:' . $objectFit . ';';
+        $html = '<section id="' . self::e($id) . '" class="fpi-visual-engine fpi-engine-height-' . self::e($heightMode) . ' fpi-engine-' . self::e($engine) . ' fpi-skin-' . self::e($skin) . ' fpi-motion-' . self::e($motion) . '" style="' . self::e($style) . '" data-fpi-engine="' . self::e($engine) . '" data-autoplay="' . (!empty($options['autoplay']) ? '1' : '0') . '" data-speed="' . (int)($options['speed'] ?? 5000) . '" data-pause-on-hover="' . (!empty($options['pauseOnHover']) ? '1' : '0') . '" data-video-autoplay="' . (!empty($options['videoAutoplay']) ? '1' : '0') . '" aria-roledescription="carousel">';
         $html .= '<div class="fpi-engine-track" data-fpi-track>';
         foreach ($slides as $i => $slide) {
             if (!is_array($slide)) continue;
