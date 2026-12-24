@@ -220,3 +220,48 @@
  .fpi-visual-engine.fpi-mouse-parallax .fpi-engine-slide.is-active .fpi-engine-media{translate:0 0!important}
  .fpi-visual-engine .fpi-slider-pro__layer,.fpi-motion-parallax .fpi-engine-media,.fpi-motion-morph .fpi-engine-media-wrap,.fpi-motion-three_d .fpi-engine-slide{animation:none!important;transition:none!important;transform:none!important;clip-path:none!important}
 }
+
+
+/* Per-engine settings: normalized values from EngineSchemaRegistry */
+.fpi-visual-engine .fpi-engine-track{gap:var(--fpi-engine-gap,20px)}
+.fpi-visual-engine .fpi-engine-media{object-position:var(--fpi-engine-image-position,center center)}
+.fpi-visual-engine .fpi-engine-media-wrap{border-radius:var(--fpi-v-radius,12px)}
+.fpi-visual-engine .fpi-engine-media-wrap:has(.fpi-engine-media){aspect-ratio:var(--fpi-engine-image-ratio,auto)}
+.fpi-engine-product_showcase .fpi-engine-slide{flex-basis:calc((100% - (var(--fpi-engine-visible-slides,3) - 1)*var(--fpi-engine-gap,20px))/var(--fpi-engine-visible-slides,3))}
+.fpi-engine-horizontal_cards .fpi-engine-slide{flex-basis:var(--fpi-engine-card-width,min(38%,420px))}
+.fpi-engine-portfolio_slider .fpi-engine-slide{flex-basis:calc((100% - (var(--fpi-engine-visible-slides,2) - 1)*var(--fpi-engine-gap,20px))/var(--fpi-engine-visible-slides,2))}
+.fpi-engine-bento_showcase .fpi-engine-track{grid-template-columns:repeat(var(--fpi-engine-columns,3),minmax(0,1fr))}
+.fpi-engine-coverflow_3d .fpi-engine-track{perspective:var(--fpi-engine-depth,1200px)}
+.fpi-engine-coverflow_3d .fpi-engine-slide.is-prev{transform:translateX(-65%) rotateY(var(--fpi-engine-rotation,32deg)) scale(.78)}
+.fpi-engine-coverflow_3d .fpi-engine-slide.is-next{transform:translateX(65%) rotateY(calc(-1 * var(--fpi-engine-rotation,32deg))) scale(.78)}
+.fpi-engine-editorial_split .fpi-engine-slide{grid-template-columns:var(--fpi-engine-split-ratio,50%) 1fr}
+.fpi-engine-editorial_split.fpi-setting-image_side-start .fpi-engine-media-wrap{grid-column:1;grid-row:1}
+.fpi-engine-editorial_split.fpi-setting-image_side-start .fpi-engine-copy{grid-column:2;grid-row:1}
+.fpi-engine-editorial_split.fpi-setting-image_side-end .fpi-engine-media-wrap{grid-column:2;grid-row:1}
+.fpi-engine-editorial_split.fpi-setting-image_side-end .fpi-engine-copy{grid-column:1;grid-row:1}
+.fpi-visual-engine.fpi-setting-content_alignment-center .fpi-engine-copy{text-align:center;align-items:center}
+.fpi-visual-engine.fpi-setting-content_alignment-end .fpi-engine-copy{text-align:end;align-items:flex-end}
+.fpi-visual-engine.fpi-setting-content_alignment-start .fpi-engine-copy{text-align:start;align-items:flex-start}
+.fpi-visual-engine.fpi-setting-no-progress .fpi-engine-progress{display:none}
+.fpi-visual-engine.fpi-setting-no-labels .fpi-engine-copy h2{display:none}
+.fpi-visual-engine.fpi-setting-no-caption .fpi-engine-copy,.fpi-visual-engine.fpi-setting-no-caption .fpi-thumbnail-caption,.fpi-visual-engine.fpi-setting-no-caption .fpi-gallery-caption,.fpi-visual-engine.fpi-setting-no-caption .fpi-video-overlay{display:none}
+.fpi-visual-engine.fpi-setting-no-counter [data-fpi-counter]{display:none}
+.fpi-visual-engine.fpi-setting-no-story-progress .fpi-story-rail,.fpi-visual-engine.fpi-setting-no-numbering .fpi-story-number{display:none}
+.fpi-visual-engine.fpi-setting-image_fit-contain .fpi-engine-media,.fpi-visual-engine.fpi-setting-video_fit-contain .fpi-engine-media{object-fit:contain}
+.fpi-visual-engine.fpi-setting-image_fit-cover .fpi-engine-media,.fpi-visual-engine.fpi-setting-video_fit-cover .fpi-engine-media{object-fit:cover}
+.fpi-engine-fullscreen_gallery{background:var(--fpi-engine-gallery-background,#080808)}
+.fpi-engine-thumbnail_gallery .fpi-thumbnail-button{flex-basis:var(--fpi-engine-thumb-size,76px);width:var(--fpi-engine-thumb-size,76px);gap:var(--fpi-engine-thumb-gap,8px)}
+.fpi-visual-engine.fpi-setting-snap_strength-proximity .fpi-engine-track{scroll-snap-type:x proximity}
+.fpi-visual-engine.fpi-setting-snap_strength-mandatory .fpi-engine-track{scroll-snap-type:x mandatory}
+.fpi-visual-engine.fpi-setting-zoom_enabled-false .fpi-engine-media{animation:none}
+.fpi-visual-engine.fpi-setting-card_elevation-none .fpi-engine-slide{box-shadow:none}
+.fpi-visual-engine.fpi-setting-card_elevation-high .fpi-engine-slide{box-shadow:0 18px 42px rgba(0,0,0,.2)}
+.fpi-visual-engine.fpi-setting-divider_style-none .fpi-luxury-rule{display:none}
+.fpi-visual-engine.fpi-setting-divider_style-ornament .fpi-luxury-rule{width:90px;height:4px;border-radius:4px}
+.fpi-visual-engine.fpi-setting-featured_span-2x1 .fpi-engine-slide.is-featured{grid-column:span 2;grid-row:span 1}
+.fpi-visual-engine.fpi-setting-featured_span-2x2 .fpi-engine-slide.is-featured{grid-column:span 2;grid-row:span 2}
+.fpi-visual-engine.fpi-setting-featured_span-3x2 .fpi-engine-slide.is-featured{grid-column:span 3;grid-row:span 2}
+.fpi-visual-engine.fpi-setting-card_style-flat .fpi-engine-slide{box-shadow:none;border:0}
+.fpi-visual-engine.fpi-setting-card_style-outlined .fpi-engine-slide{box-shadow:none;border:1px solid color-mix(in srgb,var(--fpi-v-text) 18%,transparent)}
+.fpi-visual-engine.fpi-setting-card_style-elevated .fpi-engine-slide{box-shadow:var(--fpi-v-shadow)}
+.fpi-visual-engine.fpi-setting-no-category .fpi-portfolio-category,.fpi-visual-engine.fpi-setting-no-project-meta .fpi-portfolio-index{display:none}
