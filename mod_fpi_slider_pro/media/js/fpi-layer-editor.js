@@ -6,6 +6,8 @@
  const closestLayerRow=(node)=>{for(let i=0;node&&i<40;i++,node=node.parentElement){if(field(node,'l_x')&&field(node,'l_y'))return node;}return null;};
  const findSlide=(row)=>{for(let node=row,i=0;node&&i<50;i++,node=node.parentElement){if(field(node,'image')&&field(node,'type'))return node;}return null;};
  const layerRows=(slide)=>{if(!slide)return[];const inputs=slide.querySelectorAll('input[name$="[l_x]"]');const rows=[];inputs.forEach(input=>{const row=closestLayerRow(input);if(row&&!rows.includes(row))rows.push(row);});return rows;};
+ const groupIdFor=(row)=>legacyFieldValue(row,'l_group');
+ const groupRowsFor=(rows,row)=>{const id=groupIdFor(row);return id?rows.filter(item=>groupIdFor(item)===id):[row];};
  const activeDevice=(row)=>{const slide=row?findSlide(row):null;const root=slide&&slide.querySelector(selector);return root?.querySelector('.fpi-layer-editor__stage')?.dataset.device||'desktop';};
  function rootSchema(){const first=document.querySelector(selector);return first?.dataset.responsiveSchema||'{}';}
  const responsiveSchema=(()=>{try{return JSON.parse(rootSchema());}catch(_e){return {};}})();
@@ -100,8 +102,27 @@
   const mediaKey=layerKind==='image'?'l_image':(layerKind==='video'?'l_video':'');
   const mediaValue=mediaKey?legacyFieldValue(row,mediaKey):'';
   const mediaMarkup=mediaKey?'<div class="fpi-layer-editor__media-control" data-layer-media-control data-media-kind="'+layerKind+'"><label>'+(isFa?(layerKind==='image'?'تصویر لایه':'ویدئوی لایه'):(layerKind==='image'?'Layer image':'Layer video'))+'<input type="text" data-layer-media value="'+attr(mediaValue)+'" placeholder="images/example.'+(layerKind==='image'?'jpg':'mp4')+'"></label><div class="fpi-layer-editor__media-preview" data-layer-media-preview>'+(mediaValue?(layerKind==='image'?'<img src="'+attr(resolveMediaUrl(root,mediaValue))+'" alt="">':'<video src="'+attr(resolveMediaUrl(root,mediaValue))+'" muted playsinline preload="metadata" controls></video>'):'<span class="fpi-layer-editor__media-empty">'+(isFa?'هنوز رسانه‌ای انتخاب نشده است':'No media selected')+'</span>')+'</div><div class="fpi-layer-editor__media-actions"><button type="button" class="btn btn-sm btn-outline-primary" data-layer-media-pick>'+(isFa?'انتخاب از رسانه':'Select from Media')+'</button><button type="button" class="btn btn-sm btn-outline-danger" data-layer-media-clear '+(mediaValue?'':'disabled')+'>'+(isFa?'حذف رسانه':'Clear media')+'</button></div></div>':'';
+  const currentGroupName=legacyFieldValue(row,'l_group_name');
+  const groupMarkup='<div class="fpi-layer-editor__persistent-group"><strong>'+(isFa?'گروه‌بندی پایدار لایه‌ها':'Persistent layer groups')+'</strong><label>'+(isFa?'نام گروه':'Group name')+'<input type="text" maxlength="64" data-layer-group-name value="'+attr(currentGroupName)+'" placeholder="'+(isFa?'مثلاً عنوان و دکمه':'e.g. Heading and button')+'"></label><div class="fpi-layer-editor__group-actions"><button type="button" class="btn btn-sm btn-outline-primary" data-layer-group-apply>'+(isFa?'گروه‌بندی لایه‌های انتخاب‌شده':'Group selected layers')+'</button><button type="button" class="btn btn-sm btn-outline-danger" data-layer-group-clear>'+(isFa?'لغو گروه':'Ungroup selected')+'</button></div><small data-layer-group-status></small></div>';
   const alignMarkup='<div class="fpi-layer-editor__alignment"><strong>'+(isFa?'تراز سریع لایه:':'Quick alignment:')+'</strong><div class="fpi-layer-editor__alignment-row">'+[['x-start',isFa?'ابتدای افقی':'Inline start'],['x-center',isFa?'مرکز افقی':'Horizontal center'],['x-end',isFa?'انتهای افقی':'Inline end']].map(([key,label])=>'<button type="button" class="btn btn-sm btn-outline-secondary" data-layer-align="'+key+'">'+label+'</button>').join('')+'</div><div class="fpi-layer-editor__alignment-row">'+[['y-start',isFa?'بالا':'Top'],['y-center',isFa?'وسط عمودی':'Vertical center'],['y-end',isFa?'پایین':'Bottom']].map(([key,label])=>'<button type="button" class="btn btn-sm btn-outline-secondary" data-layer-align="'+key+'">'+label+'</button>').join('')+'</div></div>'+'<div class="fpi-layer-editor__group-tools"><label><input type="checkbox" data-apply-selected> '+(isFa?'اعمال تنظیمات به همه لایه‌های انتخاب‌شده':'Apply settings to all selected layers')+'</label><span data-layer-selection-count></span></div>';
-  panel.innerHTML='<div class="fpi-layer-editor__inspector-title">'+title+(isFa?' — تنظیمات لایه':' — Layer style')+'</div>'+alignMarkup+mediaMarkup+'<div class="fpi-layer-editor__inspector-grid">'+fieldMarkup+'</div><div class="fpi-layer-editor__visibility"><strong>'+(isFa?'نمایش لایه در:':'Show layer on:')+'</strong>'+visibility+'</div>';
+  panel.innerHTML='<div class="fpi-layer-editor__inspector-title">'+title+(isFa?' — تنظیمات لایه':' — Layer style')+'</div>'+groupMarkup+alignMarkup+mediaMarkup+'<div class="fpi-layer-editor__inspector-grid">'+fieldMarkup+'</div><div class="fpi-layer-editor__visibility"><strong>'+(isFa?'نمایش لایه در:':'Show layer on:')+'</strong>'+visibility+'</div>';
+  const groupNameInput=panel.querySelector('[data-layer-group-name]');
+  const groupStatus=panel.querySelector('[data-layer-group-status]');
+  const groupTargets=()=>{const rows=layerRows(findSlide(root));const selected=(root._fpiSelectedRows||[row]).filter(item=>rows.includes(item));return selected.includes(row)?selected:[...selected,row];};
+  const groupApply=panel.querySelector('[data-layer-group-apply]');
+  if(groupApply)groupApply.addEventListener('click',()=>{
+   const name=String(groupNameInput?.value||'').replace(/[\\u0000-\\u001f\\u007f]/g,'').trim().slice(0,64);
+   if(!name){if(groupStatus)groupStatus.textContent=isFa?'نام گروه را وارد کنید':'Enter a group name';return;}
+   const id='fpi-group-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8);
+   const targets=groupTargets();
+   targets.forEach(target=>{const idField=field(target,'l_group'),nameField=field(target,'l_group_name');if(idField){idField.value=id;dispatch(idField);}if(nameField){nameField.value=name;dispatch(nameField);}});
+   root._fpiSelectedRows=targets;root._activeLayerRow=row;refresh(root);
+  });
+  const groupClear=panel.querySelector('[data-layer-group-clear]');
+  if(groupClear)groupClear.addEventListener('click',()=>{
+   groupTargets().forEach(target=>{const idField=field(target,'l_group'),nameField=field(target,'l_group_name');if(idField){idField.value='';dispatch(idField);}if(nameField){nameField.value='';dispatch(nameField);}});
+   root._fpiSelectedRows=[row];refresh(root);
+  });
   const mediaControl=panel.querySelector('[data-layer-media]');
   if(mediaControl){
    const mediaField=field(row,mediaKey);
@@ -539,7 +560,7 @@
   if(actionButton){const root=editorOf(actionButton);if(root)runLayerAction(root,actionButton.dataset.layerAction);return;}
   const device=e.target.closest&&e.target.closest('button[data-device]');
   if(device){const root=editorOf(device);if(!root)return;const stage=root.querySelector('.fpi-layer-editor__stage');if(!stage)return;stage.dataset.device=device.dataset.device;root.querySelectorAll('.fpi-layer-editor__devices [data-device]').forEach(button=>button.setAttribute('aria-pressed',button===device?'true':'false'));refresh(root);return;}
-  const pick=e.target.closest&&e.target.closest('[data-layer-index]');if(!pick)return;const root=editorOf(pick);if(!root)return;const rows=layerRows(findSlide(root));const index=Number(pick.dataset.layerIndex);const selected=rows[index];if(selected){if(e.shiftKey&&!pick.matches('[data-preview-layer]')){const current=root._fpiSelectedRows||[];root._fpiSelectedRows=current.includes(selected)?current.filter(item=>item!==selected):[...current,selected];if(!root._fpiSelectedRows.length)root._fpiSelectedRows=[selected];}else if(!(root._fpiSelectedRows||[]).includes(selected)){root._fpiSelectedRows=[selected];}root._activeLayerRow=selected;refresh(root);if(pick.matches('button'))root.querySelector('[data-layer-list] button[data-layer-index="'+index+'"]')?.focus();}
+  const pick=e.target.closest&&e.target.closest('[data-layer-index]');if(!pick)return;const root=editorOf(pick);if(!root)return;const rows=layerRows(findSlide(root));const index=Number(pick.dataset.layerIndex);const selected=rows[index];if(selected){const members=groupRowsFor(rows,selected);if(e.shiftKey&&!pick.matches('[data-preview-layer]')){const current=root._fpiSelectedRows||[];const remove=members.every(item=>current.includes(item));root._fpiSelectedRows=remove?current.filter(item=>!members.includes(item)):[...new Set([...current,...members])];if(!root._fpiSelectedRows.length)root._fpiSelectedRows=[selected];}else{root._fpiSelectedRows=members;}root._activeLayerRow=selected;refresh(root);if(pick.matches('button'))root.querySelector('[data-layer-list] button[data-layer-index="'+index+'"]')?.focus();}
  });
  let draggedLayerButton=null;
  document.addEventListener('dragstart',e=>{
@@ -575,14 +596,16 @@
  let action=null;
  document.addEventListener('pointerdown',e=>{
   const node=e.target.closest&&e.target.closest('[data-preview-layer]');if(!node)return;const root=editorOf(node);if(!root)return;if(e.target.closest&&e.target.closest('[data-fpi-inline-editing="1"]'))return;const rows=layerRows(findSlide(root));const row=rows[Number(node.dataset.layerIndex)];const stage=root.querySelector('.fpi-layer-editor__stage');if(!row||!stage)return;
+  const members=groupRowsFor(rows,row);
   if(e.shiftKey){
    const selected=root._fpiSelectedRows||[];
-   root._fpiSelectedRows=selected.includes(row)?selected.filter(item=>item!==row):[...selected,row];
+   const remove=members.every(item=>selected.includes(item));
+   root._fpiSelectedRows=remove?selected.filter(item=>!members.includes(item)):[...new Set([...selected,...members])];
    if(!root._fpiSelectedRows.length)root._fpiSelectedRows=[row];
    root._activeLayerRow=row;refresh(root);e.preventDefault();return;
   }
   root._activeLayerRow=row;
-  if(!root._fpiSelectedRows||!root._fpiSelectedRows.includes(row))root._fpiSelectedRows=[row];
+  root._fpiSelectedRows=members;
   if(e.detail>=2&&['text','heading','button'].includes(value(row,'l_type'))){const index=Number(node.dataset.layerIndex);refresh(root);const fresh=root.querySelector('[data-preview-layer][data-layer-index="'+index+'"]');const editable=fresh&&fresh.querySelector('.fpi-slider-pro__layer');if(editable){editable.contentEditable='true';editable.dataset.fpiInlineEditing='1';editable.setAttribute('role','textbox');editable.setAttribute('aria-multiline','true');editable.setAttribute('aria-label',(root.dataset.language||'').toLowerCase().startsWith('fa')?'ویرایش مستقیم متن لایه':'Edit layer text directly');editable.spellcheck=true;root._fpiInlineEditing={row,editable};editable.focus();}e.preventDefault();return;}
   const resizing=!!(e.target.closest&&e.target.closest('[data-resize-handle]'));
   const selected=(root._fpiSelectedRows||[row]).filter(item=>rows.includes(item));
