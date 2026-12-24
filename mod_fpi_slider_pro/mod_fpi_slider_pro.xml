@@ -207,6 +207,8 @@
 <field name="l_desktop" type="radio" label="MOD_FPI_SLIDER_PRO_LAYER_DESKTOP" default="1" class="btn-group btn-group-yesno fpi-layer-storage"><option value="1">JYES</option><option value="0">JNO</option></field>
 <field name="l_tablet" type="radio" label="MOD_FPI_SLIDER_PRO_LAYER_TABLET" default="1" class="btn-group btn-group-yesno fpi-layer-storage"><option value="1">JYES</option><option value="0">JNO</option></field>
 <field name="l_mobile" type="radio" label="MOD_FPI_SLIDER_PRO_LAYER_MOBILE" default="1" class="btn-group btn-group-yesno fpi-layer-storage"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="l_group" type="hidden" filter="string"/>
+<field name="l_group_name" type="hidden" filter="string"/>
 <field name="l_responsive" type="hidden" class="fpi-responsive-model" filter="raw"/>
 
 <!-- Per-device overrides; the visual editor exposes these in its responsive inspector. -->
