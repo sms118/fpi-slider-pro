@@ -35,7 +35,7 @@
         slide.setAttribute('aria-hidden', current ? 'false' : 'true');
 
         slide.querySelectorAll('video').forEach((video) => {
-          if (current && root.dataset.fpiEngine === 'video_showcase') {
+          if (current && root.dataset.fpiEngine === 'video_showcase' && root.dataset.videoAutoplay === '1') {
             video.muted = true;
             const playPromise = video.play();
             if (playPromise && typeof playPromise.catch === 'function') {
