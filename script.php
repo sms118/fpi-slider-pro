@@ -186,7 +186,7 @@ return new class () implements InstallerScriptInterface {
                     }
                     try {
                         self::recordOwnedLanguageFile($tag . '/' . $tag . '.' . $baseName);
-                    } catch (\\Throwable $exception) {
+                    } catch (\Throwable $exception) {
                         @unlink($target);
                         throw $exception;
                     }
