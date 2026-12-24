@@ -7,8 +7,8 @@ final class VerticalStoryRenderer extends AbstractRenderer
     {
         $media = $this->media($slide, $index);
         $copy = $this->copy($slide);
-        $body = '<div class="fpi-story-number">'.sprintf('%02d',$index+1).'</div><div class="fpi-engine-media-wrap">'.$media.'</div>'.$copy;
-        $extra = '' ;
-        return $this->article($body, $index, $total, $extra);
+        $number = sprintf('%02d', $index + 1);
+        $body = '<div class="fpi-story-rail"><span class="fpi-story-number" aria-hidden="true">'.$number.'</span><span class="fpi-story-line" aria-hidden="true"></span></div><figure class="fpi-engine-media-wrap fpi-story-artwork">'.$media.'</figure><div class="fpi-story-content">'.$copy.'</div>';
+        return $this->article($body, $index, $total, 'fpi-story-item');
     }
 }
