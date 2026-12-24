@@ -7,8 +7,7 @@ final class ThumbnailGalleryRenderer extends AbstractRenderer
     {
         $media = $this->media($slide, $index);
         $copy = $this->copy($slide);
-        $body = '<div class="fpi-engine-media-wrap">'.$media.'</div>'.$copy;
-        $extra = '' ;
-        return $this->article($body, $index, $total, $extra);
+        $body = '<div class="fpi-thumbnail-stage"><figure class="fpi-engine-media-wrap fpi-thumbnail-artwork">'.$media.'</figure><div class="fpi-thumbnail-caption">'.$copy.'</div></div>';
+        return $this->article($body, $index, $total, 'fpi-thumbnail-item');
     }
 }
