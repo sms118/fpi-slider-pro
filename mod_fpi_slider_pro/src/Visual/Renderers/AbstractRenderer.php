@@ -11,6 +11,7 @@ abstract class AbstractRenderer implements RendererInterface
     private bool $videoControls = true;
     private bool $videoMuted = true;
     private bool $videoLoop = true;
+    private array $engineSettings = [];
 
     public function setMediaOptions(array $options): void
     {
@@ -18,6 +19,13 @@ abstract class AbstractRenderer implements RendererInterface
         $this->videoControls = filter_var($options['videoControls'] ?? true, FILTER_VALIDATE_BOOLEAN);
         $this->videoMuted = filter_var($options['videoMuted'] ?? true, FILTER_VALIDATE_BOOLEAN);
         $this->videoLoop = filter_var($options['videoLoop'] ?? true, FILTER_VALIDATE_BOOLEAN);
+        $this->engineSettings = is_array($options['engineSettings'] ?? null) ? $options['engineSettings'] : [];
+        if (array_key_exists('show_controls', $this->engineSettings)) {
+            $this->videoControls = (bool) $this->engineSettings['show_controls'];
+        }
+        if (array_key_exists('mute_default', $this->engineSettings)) {
+            $this->videoMuted = (bool) $this->engineSettings['mute_default'];
+        }
     }
 
     protected function e(string $value): string
