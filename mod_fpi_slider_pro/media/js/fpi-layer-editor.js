@@ -99,7 +99,8 @@
   const mediaKey=layerKind==='image'?'l_image':(layerKind==='video'?'l_video':'');
   const mediaValue=mediaKey?legacyFieldValue(row,mediaKey):'';
   const mediaMarkup=mediaKey?'<div class="fpi-layer-editor__media-control" data-layer-media-control data-media-kind="'+layerKind+'"><label>'+(isFa?(layerKind==='image'?'تصویر لایه':'ویدئوی لایه'):(layerKind==='image'?'Layer image':'Layer video'))+'<input type="text" data-layer-media value="'+attr(mediaValue)+'" placeholder="images/example.'+(layerKind==='image'?'jpg':'mp4')+'"></label><div class="fpi-layer-editor__media-preview" data-layer-media-preview>'+(mediaValue?(layerKind==='image'?'<img src="'+attr(resolveMediaUrl(root,mediaValue))+'" alt="">':'<video src="'+attr(resolveMediaUrl(root,mediaValue))+'" muted playsinline preload="metadata" controls></video>'):'<span class="fpi-layer-editor__media-empty">'+(isFa?'هنوز رسانه‌ای انتخاب نشده است':'No media selected')+'</span>')+'</div><div class="fpi-layer-editor__media-actions"><button type="button" class="btn btn-sm btn-outline-primary" data-layer-media-pick>'+(isFa?'انتخاب از رسانه':'Select from Media')+'</button><button type="button" class="btn btn-sm btn-outline-danger" data-layer-media-clear '+(mediaValue?'':'disabled')+'>'+(isFa?'حذف رسانه':'Clear media')+'</button></div></div>':'';
-  panel.innerHTML='<div class="fpi-layer-editor__inspector-title">'+title+(isFa?' — تنظیمات لایه':' — Layer style')+'</div>'+mediaMarkup+'<div class="fpi-layer-editor__inspector-grid">'+fieldMarkup+'</div><div class="fpi-layer-editor__visibility"><strong>'+(isFa?'نمایش لایه در:':'Show layer on:')+'</strong>'+visibility+'</div>';
+  const alignMarkup='<div class="fpi-layer-editor__alignment"><strong>'+(isFa?'تراز سریع لایه:':'Quick alignment:')+'</strong><div class="fpi-layer-editor__alignment-row">'+[['x-start',isFa?'ابتدای افقی':'Inline start'],['x-center',isFa?'مرکز افقی':'Horizontal center'],['x-end',isFa?'انتهای افقی':'Inline end']].map(([key,label])=>'<button type="button" class="btn btn-sm btn-outline-secondary" data-layer-align="'+key+'">'+label+'</button>').join('')+'</div><div class="fpi-layer-editor__alignment-row">'+[['y-start',isFa?'بالا':'Top'],['y-center',isFa?'وسط عمودی':'Vertical center'],['y-end',isFa?'پایین':'Bottom']].map(([key,label])=>'<button type="button" class="btn btn-sm btn-outline-secondary" data-layer-align="'+key+'">'+label+'</button>').join('')+'</div></div>';
+  panel.innerHTML='<div class="fpi-layer-editor__inspector-title">'+title+(isFa?' — تنظیمات لایه':' — Layer style')+'</div>'+alignMarkup+mediaMarkup+'<div class="fpi-layer-editor__inspector-grid">'+fieldMarkup+'</div><div class="fpi-layer-editor__visibility"><strong>'+(isFa?'نمایش لایه در:':'Show layer on:')+'</strong>'+visibility+'</div>';
   const mediaControl=panel.querySelector('[data-layer-media]');
   if(mediaControl){
    const mediaField=field(row,mediaKey);
@@ -149,6 +150,21 @@
    radios.forEach(r=>{r.checked=r.value===(control.checked?'1':'0');if(r.checked)dispatch(r);});
    refresh(root);
   }));
+ };
+ const alignLayer=(root,row,alignment)=>{
+  const stage=root.querySelector('.fpi-layer-editor__stage');
+  const node=Array.from(root.querySelectorAll('[data-preview-layer]')).find(item=>Number(item.dataset.layerIndex)===layerRows(findSlide(root)).indexOf(row));
+  if(!stage||!node||stage.clientWidth<=0||stage.clientHeight<=0)return;
+  const horizontal=alignment.startsWith('x-');
+  const available=horizontal?stage.clientWidth:stage.clientHeight;
+  const measured=horizontal?node.offsetWidth:node.offsetHeight;
+  const max=Math.max(0,available-measured);
+  const position=alignment.endsWith('start')?0:alignment.endsWith('end')?max:Math.round(max/2);
+  const percent=available?Math.round(position/available*10000)/100:0;
+  const model=modelForRow(row);
+  model.devices[activeDevice(row)][horizontal?'x':'y']=percent;
+  saveModel(row,model);
+  refresh(root,{preserveInspector:true});
  };
  const resolveMediaUrl=(root,raw)=>{if(!raw)return'';try{return new URL(raw,root.dataset.siteRoot||document.baseURI).href;}catch(_error){return'';}};
  const dispatch=(el)=>{if(el)el.dispatchEvent(new Event('input',{bubbles:true}));};
@@ -511,6 +527,8 @@
   const quickColor=e.target.closest&&e.target.closest('[data-quick-text-color]');
   const applyColor=e.target.closest&&e.target.closest('[data-apply-text-color]');
   if(quickColor||applyColor){const root=editorOf(quickColor||applyColor);if(root){const picker=root.querySelector('[data-text-color]');const color=quickColor?quickColor.dataset.quickTextColor:(picker&&picker.value);if(picker&&quickColor)picker.value=color;applySelectedTextColor(root,color);}return;}
+  const alignmentButton=e.target.closest&&e.target.closest('[data-layer-align]');
+  if(alignmentButton){const root=editorOf(alignmentButton);if(root){const rows=layerRows(findSlide(root));const row=root._activeLayerRow||rows[0];if(row)alignLayer(root,row,alignmentButton.dataset.layerAlign);}return;}
   const orderButton=e.target.closest&&e.target.closest('[data-layer-order]');
   if(orderButton){const root=editorOf(orderButton);if(root)moveLayer(root,orderButton.dataset.layerOrder);return;}
   const actionButton=e.target.closest&&e.target.closest('[data-layer-action]');
