@@ -1,53 +1,121 @@
 (() => {
   'use strict';
+
   const init = (root) => {
     if (root.dataset.fpiReady === '1') return;
-    root.dataset.fpiReady = '1';
+
     const slides = Array.from(root.querySelectorAll('[data-fpi-slide]'));
     if (!slides.length) return;
+
+    root.dataset.fpiReady = '1';
     root.classList.add('is-fpi-ready');
-    let active = Math.max(0, slides.findIndex(s => s.classList.contains('is-active')));
+
+    let active = Math.max(0, slides.findIndex((slide) => slide.classList.contains('is-active')));
     let timer = null;
     const counter = root.querySelector('[data-fpi-counter]');
+    const track = root.querySelector('[data-fpi-track]');
+    const scrollEngines = ['product_showcase', 'horizontal_cards', 'portfolio_slider'];
+    const isScrollLayout = scrollEngines.includes(root.dataset.fpiEngine);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const pauseOnHover = root.dataset.pauseOnHover !== '0';
+
+    const stop = () => {
+      if (timer !== null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    };
+
     const show = (index) => {
       active = (index + slides.length) % slides.length;
+
       slides.forEach((slide, i) => {
         const current = i === active;
         slide.classList.toggle('is-active', current);
         slide.setAttribute('aria-hidden', current ? 'false' : 'true');
-        slide.querySelectorAll('video').forEach(video => {
+
+        slide.querySelectorAll('video').forEach((video) => {
           if (current && root.dataset.fpiEngine === 'video_showcase') {
             video.muted = true;
-            const play = video.play();
-            if (play && typeof play.catch === 'function') play.catch(() => {});
-          } else video.pause();
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.catch === 'function') {
+              playPromise.catch(() => {});
+            }
+          } else {
+            video.pause();
+          }
         });
       });
-      if (counter) counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+
+      if (counter) {
+        counter.textContent = `${String(active + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      }
     };
-    const track = root.querySelector('[data-fpi-track]');
-    const scrollEngines = ['product_showcase', 'horizontal_cards', 'portfolio_slider'];
-    const isScrollLayout = scrollEngines.includes(root.dataset.fpiEngine);
+
     const move = (direction) => {
       if (isScrollLayout && track) {
         const first = track.querySelector('[data-fpi-slide]');
-        const step = first ? first.getBoundingClientRect().width + 20 : track.clientWidth * .8;
-        track.scrollBy({ left: direction * step, behavior: 'smooth' });
+        const step = first ? first.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+        track.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
         return;
       }
+
       show(active + direction);
     };
+
     root.querySelector('[data-fpi-prev]')?.addEventListener('click', () => move(-1));
     root.querySelector('[data-fpi-next]')?.addEventListener('click', () => move(1));
+
+    const canRun = () => (
+      slides.length > 1
+      && !isScrollLayout
+      && root.dataset.autoplay === '1'
+      && !reducedMotion.matches
+      && !document.hidden
+      && !(pauseOnHover && root.matches(':hover'))
+      && !root.contains(document.activeElement)
+    );
+
     const start = () => {
-      if (slides.length < 2 || isScrollLayout || root.dataset.autoplay !== '1' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      timer = window.setInterval(() => show(active + 1), Math.max(1500, Number(root.dataset.speed || 5000)));
+      // Always clear the previous interval first. Repeated mouseleave,
+      // focusout or visibility events must never create stacked timers.
+      stop();
+
+      if (!canRun()) return;
+
+      const configuredSpeed = Number.parseInt(root.dataset.speed || '5000', 10);
+      const delay = Number.isFinite(configuredSpeed) ? Math.min(30000, Math.max(1500, configuredSpeed)) : 5000;
+      timer = window.setInterval(() => show(active + 1), delay);
     };
-    root.addEventListener('mouseenter', () => { if (timer) window.clearInterval(timer); });
-    root.addEventListener('mouseleave', start);
+
+    if (pauseOnHover) {
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+    }
+
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', () => window.setTimeout(start, 0));
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    if (typeof reducedMotion.addEventListener === 'function') {
+      reducedMotion.addEventListener('change', () => {
+        if (reducedMotion.matches) stop();
+        else start();
+      });
+    }
+
     show(active);
     start();
   };
+
   const boot = () => document.querySelectorAll('.fpi-visual-engine').forEach(init);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true }); else boot();
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
 })();
