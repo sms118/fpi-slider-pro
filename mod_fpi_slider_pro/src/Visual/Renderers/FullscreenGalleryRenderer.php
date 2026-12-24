@@ -7,8 +7,7 @@ final class FullscreenGalleryRenderer extends AbstractRenderer
     {
         $media = $this->media($slide, $index);
         $copy = $this->copy($slide);
-        $body = '<div class="fpi-engine-media-wrap">'.$media.'</div><div class="fpi-gallery-caption">'.$copy.'</div>';
-        $extra = '' ;
-        return $this->article($body, $index, $total, $extra);
+        $body = '<figure class="fpi-fullscreen-frame"><div class="fpi-engine-media-wrap">'.$media.'</div><figcaption class="fpi-gallery-caption">'.$copy.'</figcaption></figure>';
+        return $this->article($body, $index, $total, 'fpi-fullscreen-item');
     }
 }
