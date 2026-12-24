@@ -96,6 +96,7 @@ if ($visualEngine !== 'legacy' && class_exists('\\FpiSliderPro\\Site\\Visual\\En
             'heightMobile' => (int) $params->get('height_mobile', 300),
             'maxWidth' => (int) $params->get('engine_max_width', 0),
             'objectFit' => (string) $params->get('object_fit', 'cover'),
+            'mediaEdge' => (string) $params->get('media_edge', 'none'),
         ]
     );
     return;
