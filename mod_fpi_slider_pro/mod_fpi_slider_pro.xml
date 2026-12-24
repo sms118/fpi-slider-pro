@@ -265,6 +265,16 @@
 
 
 
+
+<fieldset name="dimensions" label="MOD_FPI_SLIDER_PRO_DIMENSIONS_TAB">
+<field name="height_mode" type="list" label="MOD_FPI_SLIDER_PRO_HEIGHT_MODE" default="fixed"><option value="fixed">MOD_FPI_SLIDER_PRO_HEIGHT_FIXED</option><option value="auto">MOD_FPI_SLIDER_PRO_HEIGHT_AUTO</option><option value="aspect">MOD_FPI_SLIDER_PRO_HEIGHT_ASPECT</option></field>
+<field name="height" type="number" label="MOD_FPI_SLIDER_PRO_HEIGHT_DESKTOP" default="500" min="180" max="1600" step="10" showon="height_mode:fixed,auto"/>
+<field name="height_tablet" type="number" label="MOD_FPI_SLIDER_PRO_HEIGHT_TABLET" default="400" min="160" max="1200" step="10" showon="height_mode:fixed,auto"/>
+<field name="height_mobile" type="number" label="MOD_FPI_SLIDER_PRO_HEIGHT_MOBILE" default="300" min="140" max="900" step="10" showon="height_mode:fixed,auto"/>
+<field name="engine_max_width" type="number" label="MOD_FPI_SLIDER_PRO_ENGINE_MAX_WIDTH" description="MOD_FPI_SLIDER_PRO_ENGINE_MAX_WIDTH_DESC" default="0" min="0" max="2400" step="20"/>
+<field name="object_fit" type="list" label="MOD_FPI_SLIDER_PRO_OBJECT_FIT" default="cover"><option value="cover">MOD_FPI_SLIDER_PRO_FIT_COVER</option><option value="contain">MOD_FPI_SLIDER_PRO_FIT_CONTAIN</option></field>
+</fieldset>
+
 <fieldset name="behavior" label="MOD_FPI_SLIDER_PRO_BEHAVIOR_TAB">
 <field name="autoplay" type="radio" label="MOD_FPI_SLIDER_PRO_AUTOPLAY" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
 <field name="video_autoplay" type="radio" label="MOD_FPI_SLIDER_PRO_VIDEO_AUTOPLAY" description="MOD_FPI_SLIDER_PRO_VIDEO_AUTOPLAY_DESC" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
