@@ -260,7 +260,7 @@
 <field name="visual_motion" type="list" label="MOD_FPI_SLIDER_PRO_VISUAL_MOTION" default="fade" showon="visual_engine!:legacy">
 <option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="parallax">Parallax</option><option value="morph">Morph</option><option value="three_d">3D Motion</option>
 </field>
-<field name="engine_settings" type="fpienginesettings" label="تنظیمات اختصاصی موتور" description="تنظیمات جداگانه برای هر یک از ۱۲ موتور"/>
+<field name="engine_settings" type="fpienginesettings" label="تنظیمات اختصاصی موتور" description="تنظیمات جداگانه برای هر یک از ۱۲ موتور" default="{}"/>
 <field name="visual_engine_note" type="note" label="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE_NOTE" description="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE_NOTE_DESC" class="alert alert-info" showon="visual_engine!:legacy"/>
 </fieldset>
 
