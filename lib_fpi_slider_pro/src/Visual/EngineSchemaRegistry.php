@@ -11,9 +11,9 @@ final class EngineSchemaRegistry
         'gap' => ['type'=>'number','min'=>0,'max'=>80,'default'=>24,'unit'=>'px'],
     ];
     private const SCHEMAS = [
-        'cinematic_hero' => ['height','content_alignment','image_focus','overlay_strength','show_kicker','show_progress'],
-        'editorial_split' => ['split_ratio','image_side','content_alignment','media_radius','show_kicker'],
-        'product_showcase' => ['visible_slides','gap','image_ratio','show_price','show_discount','card_elevation','center_mode'],
+        'cinematic_hero' => ['height','content_alignment','image_focus','overlay_strength','show_progress'],
+        'editorial_split' => ['split_ratio','image_side','content_alignment','media_radius','show_progress'],
+        'product_showcase' => ['visible_slides','gap','image_ratio','card_elevation','center_mode'],
         'coverflow_3d' => ['visible_slides','depth','rotation','stretch','modifier','center_mode'],
         'bento_showcase' => ['columns','featured_span','card_ratio','gap','show_labels'],
         'luxury_minimal' => ['height','content_alignment','image_focus','show_kicker','divider_style'],
