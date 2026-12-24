@@ -6,9 +6,11 @@ final class VideoShowcaseRenderer extends AbstractRenderer
     public function render(array $slide, int $index, int $total): string
     {
         $media = $this->media($slide, $index);
+        if (($slide['type'] ?? '') === 'video') {
+            $media = str_replace('<video class="fpi-engine-media"', '<video class="fpi-engine-media fpi-showcase-video" controls', $media);
+        }
         $copy = $this->copy($slide);
-        $body = '<div class="fpi-engine-media-wrap">'.$media.'</div>'.$copy;
-        $extra = '' ;
-        return $this->article($body, $index, $total, $extra);
+        $body = '<div class="fpi-video-stage"><div class="fpi-engine-media-wrap fpi-video-frame">'.$media.'</div><div class="fpi-video-overlay">'.$copy.'</div></div>';
+        return $this->article($body, $index, $total, 'fpi-video-item');
     }
 }
