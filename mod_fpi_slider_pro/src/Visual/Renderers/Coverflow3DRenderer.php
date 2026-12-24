@@ -7,8 +7,7 @@ final class Coverflow3DRenderer extends AbstractRenderer
     {
         $media = $this->media($slide, $index);
         $copy = $this->copy($slide);
-        $body = '<div class="fpi-engine-media-wrap">'.$media.'</div>'.$copy;
-        $extra = '' ;
-        return $this->article($body, $index, $total, $extra);
+        $body = '<div class="fpi-coverflow-card"><figure class="fpi-engine-media-wrap fpi-coverflow-artwork">'.$media.'</figure><div class="fpi-coverflow-caption">'.$copy.'</div></div>';
+        return $this->article($body, $index, $total, 'fpi-coverflow-item');
     }
 }
