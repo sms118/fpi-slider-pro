@@ -13,6 +13,7 @@ defined('_JEXEC') or die;
 require_once __DIR__ . '/../Security/UrlValidator.php';
 require_once __DIR__ . '/../Responsive/LayerModel.php';
 require_once __DIR__ . '/ConfigDefaults.php';
+require_once __DIR__ . '/../Visual/EngineSchemaRegistry.php';
 
 use Joomla\CMS\Factory;
 use Joomla\CMS\Application\CMSApplicationInterface;
@@ -214,7 +215,7 @@ final class BackupService
     private function sanitizeParams(array $params): array
     {
         $allowed = [
-            'source_type', 'visual_engine', 'visual_skin', 'visual_motion', 'engine_max_width', 'media_edge', 'slides', 'category', 'article_count', 'article_ordering', 'video_autoplay', 'video_controls', 'video_muted', 'video_loop',
+            'source_type', 'visual_engine', 'visual_skin', 'visual_motion', 'engine_settings', 'engine_max_width', 'media_edge', 'slides', 'category', 'article_count', 'article_ordering', 'video_autoplay', 'video_controls', 'video_muted', 'video_loop',
             'article_show_text', 'article_show_link', 'article_text_length',
             'layout_mode', 'animation', 'autoplay', 'speed', 'transition_speed', 'loop', 'random',
             'pause_on_hover', 'drag', 'mouse_parallax', 'split_text', 'kenburns', 'hover_zoom',
@@ -244,6 +245,28 @@ final class BackupService
             }
 
             $value = $params[$key];
+
+            if ($key === 'engine_settings') {
+                if (is_string($value)) {
+                    if (strlen($value) > 32768) {
+                        continue;
+                    }
+                    $decodedSettings = json_decode($value, true);
+                    $value = is_array($decodedSettings) ? $decodedSettings : [];
+                }
+                if (!is_array($value) || count($value) > 12) {
+                    $value = [];
+                }
+                $cleanSettings = [];
+                foreach (\\FpiSliderPro\\Library\\Visual\\EngineSchemaRegistry::all() as $engineId => $schema) {
+                    $engineValues = $value[$engineId] ?? [];
+                    if (is_array($engineValues)) {
+                        $cleanSettings[$engineId] = \\FpiSliderPro\\Library\\Visual\\EngineSchemaRegistry::normalizeFromSchema($schema, $engineValues);
+                    }
+                }
+                $clean[$key] = json_encode($cleanSettings, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+                continue;
+            }
 
             if ($key === 'slides') {
                 $clean[$key] = $this->sanitizeSlides($this->collection($value));
