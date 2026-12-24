@@ -35,6 +35,7 @@ final class EngineRenderer
         $engine = $visualConfig['engine'];
         $skin = $visualConfig['skin'];
         $motion = $visualConfig['motion'];
+        $engineSettings = $visualConfig['engine_settings'];
         $requestedHeightMode = $options['heightMode'] ?? 'fixed';
         $heightMode = in_array($requestedHeightMode, ['fixed', 'auto', 'aspect'], true) ? $requestedHeightMode : 'fixed';
         $height = max(180, min(1600, (int) ($options['height'] ?? 500)));
@@ -70,14 +71,34 @@ final class EngineRenderer
         $objectFit = in_array($requestedObjectFit, ['cover', 'contain'], true) ? $requestedObjectFit : 'cover';
         $requestedMediaEdge = $options['mediaEdge'] ?? 'none';
         $mediaEdge = in_array($requestedMediaEdge, ['none', 'wave'], true) ? $requestedMediaEdge : 'none';
-        // Skin tokens are controlled by the selected skin class, not inline overrides.
+        // Engine schema values are normalized against a strict per-engine allowlist.
+        if (isset($engineSettings['height'])) $height = (int) $engineSettings['height'];
         $style = '--fpi-engine-height:' . $height . 'px;--fpi-engine-height-tablet:' . $heightTablet . 'px;--fpi-engine-height-mobile:' . $heightMobile . 'px;--fpi-engine-max-width:' . ($maxWidth > 0 ? $maxWidth . 'px' : 'none') . ';--fpi-engine-object-fit:' . $objectFit . ';--fpi-engine-transition-speed:' . $transitionSpeed . 'ms;';
+        $settingVariables = [
+            'gap' => ['--fpi-engine-gap', 'px'], 'visible_slides' => ['--fpi-engine-visible-slides', ''],
+            'media_radius' => ['--fpi-v-radius', 'px'], 'depth' => ['--fpi-engine-depth', 'px'],
+            'rotation' => ['--fpi-engine-rotation', 'deg'], 'columns' => ['--fpi-engine-columns', ''],
+            'card_width' => ['--fpi-engine-card-width', 'px'], 'thumb_size' => ['--fpi-engine-thumb-size', 'px'],
+            'thumb_gap' => ['--fpi-engine-thumb-gap', 'px'],
+        ];
+        foreach ($settingVariables as $settingKey => [$cssName, $unit]) {
+            if (array_key_exists($settingKey, $engineSettings)) {
+                $number = is_numeric($engineSettings[$settingKey]) ? (float) $engineSettings[$settingKey] : 0;
+                $style .= $cssName . ':' . $number . $unit . ';';
+            }
+        }
+        if (isset($engineSettings['overlay_strength'])) $style .= '--fpi-engine-overlay-opacity:' . (max(0, min(90, (int) $engineSettings['overlay_strength'])) / 100) . ';';
+        if (isset($engineSettings['image_ratio'])) $style .= '--fpi-engine-image-ratio:' . self::e((string) $engineSettings['image_ratio']) . ';';
+        if (isset($engineSettings['image_focus'])) {
+            $focus = ['center'=>'center center','top'=>'center top','bottom'=>'center bottom','left'=>'left center','right'=>'right center'][$engineSettings['image_focus']] ?? 'center center';
+            $style .= '--fpi-engine-image-position:' . $focus . ';';
+        };
         $effectClasses = [];
         if ($kenBurns) $effectClasses[] = 'fpi-kenburns';
         if ($hoverZoom) $effectClasses[] = 'fpi-hover-zoom';
         if ($mouseParallax) $effectClasses[] = 'fpi-mouse-parallax';
         $effectClass = $effectClasses ? ' ' . implode(' ', $effectClasses) : '';
-        $html = '<section id="' . self::e($id) . '" class="fpi-visual-engine fpi-engine-height-' . self::e($heightMode) . ' fpi-engine-edge-' . self::e($mediaEdge) . ' fpi-engine-' . self::e($engine) . ' fpi-skin-' . self::e($skin) . ' fpi-motion-' . self::e($motion) . ' fpi-nav-style-' . self::e($navStyle) . ' fpi-pagination-style-' . self::e($paginationStyle) . $effectClass . '" style="' . self::e($style) . '" data-fpi-engine="' . self::e($engine) . '" data-autoplay="' . ($autoplay ? '1' : '0') . '" data-speed="' . $speed . '" data-pause-on-hover="' . ($pauseOnHover ? '1' : '0') . '" data-video-autoplay="' . ($videoAutoplay ? '1' : '0') . '" data-video-controls="' . ($videoControls ? '1' : '0') . '" data-video-muted="' . ($videoMuted ? '1' : '0') . '" data-video-loop="' . ($videoLoop ? '1' : '0') . '" data-loop="' . ($loop ? '1' : '0') . '" data-drag="' . ($drag ? '1' : '0') . '" data-mousewheel="' . ($mousewheel ? '1' : '0') . '" aria-roledescription="carousel">';
+        $html = '<section id="' . self::e($id) . '" class="fpi-visual-engine fpi-engine-height-' . self::e($heightMode) . ' fpi-engine-edge-' . self::e($mediaEdge) . ' fpi-engine-' . self::e($engine) . ' fpi-skin-' . self::e($skin) . ' fpi-motion-' . self::e($motion) . ' fpi-nav-style-' . self::e($navStyle) . ' fpi-pagination-style-' . self::e($paginationStyle) . self::settingClasses($engineSettings) . $effectClass . '" style="' . self::e($style) . '" data-fpi-engine="' . self::e($engine) . '" data-autoplay="' . ($autoplay ? '1' : '0') . '" data-speed="' . $speed . '" data-pause-on-hover="' . ($pauseOnHover ? '1' : '0') . '" data-video-autoplay="' . ($videoAutoplay ? '1' : '0') . '" data-video-controls="' . ($videoControls ? '1' : '0') . '" data-video-muted="' . ($videoMuted ? '1' : '0') . '" data-video-loop="' . ($videoLoop ? '1' : '0') . '" data-loop="' . ($loop ? '1' : '0') . '" data-drag="' . ($drag ? '1' : '0') . '" data-mousewheel="' . ($mousewheel ? '1' : '0') . '"' . self::settingAttributes($engineSettings) . ' aria-roledescription="carousel">';
         $html .= '<div class="fpi-engine-track" data-fpi-track>';
         foreach ($slides as $i => $slide) {
             if (!is_array($slide)) continue;
@@ -142,6 +163,33 @@ final class EngineRenderer
         }
 
         return $html;
+    }
+
+    private static function settingClasses(array $settings): string
+    {
+        $classes = [];
+        foreach ([
+            'show_kicker'=>'no-kicker', 'show_progress'=>'no-progress', 'show_price'=>'no-price',
+            'show_discount'=>'no-discount', 'show_labels'=>'no-labels', 'show_counter'=>'no-counter',
+            'show_caption'=>'no-caption', 'show_controls'=>'no-video-controls',
+            'show_category'=>'no-category', 'show_project_meta'=>'no-project-meta',
+        ] as $key => $class) {
+            if (array_key_exists($key, $settings) && !$settings[$key]) $classes[] = 'fpi-setting-' . $class;
+        }
+        foreach (['content_alignment','image_side','divider_style','card_elevation','snap_strength','thumb_position','image_fit','video_fit','poster_mode','card_style','featured_span'] as $key) {
+            if (isset($settings[$key]) && is_string($settings[$key])) $classes[] = 'fpi-setting-' . $key . '-' . preg_replace('/[^a-z0-9_-]/', '', $settings[$key]);
+        }
+        return $classes ? ' ' . implode(' ', $classes) : '';
+    }
+
+    private static function settingAttributes(array $settings): string
+    {
+        $attributes = '';
+        foreach ($settings as $key => $value) {
+            if (!preg_match('/^[a-z][a-z0-9_]{0,40}$/', (string) $key) || !is_scalar($value)) continue;
+            $attributes .= ' data-fpi-setting-' . self::e((string) $key) . '="' . self::e(is_bool($value) ? ($value ? '1' : '0') : (string) $value) . '"';
+        }
+        return $attributes;
     }
 
     private static function safeMedia(string $url): string { return self::safeUrl($url); }
