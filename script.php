@@ -184,7 +184,12 @@ return new class () implements InstallerScriptInterface {
                     if (!@copy($source, $target)) {
                         throw new RuntimeException('Unable to install administrator language file: ' . $target);
                     }
-                    self::recordOwnedLanguageFile($tag . '/' . $tag . '.' . $baseName);
+                    try {
+                        self::recordOwnedLanguageFile($tag . '/' . $tag . '.' . $baseName);
+                    } catch (\\Throwable $exception) {
+                        @unlink($target);
+                        throw $exception;
+                    }
                 } elseif (!hash_equals((string) hash_file('sha256', $source), (string) hash_file('sha256', $target))) {
                     if (!@copy($source, $target)) {
                         throw new RuntimeException('Unable to install administrator language file: ' . $target);
