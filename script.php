@@ -67,9 +67,9 @@ return new class () implements InstallerScriptInterface {
             }
 
             // A site module's <languages> manifest installs to /language, but its
-            // configuration form runs in the administrator application. The
-            // required Ajax plugin also ships the same language files and installs
-            // them to /administrator/language. Verify/fill that exact destination.
+            // configuration form runs in the administrator application. Copy the
+            // module's own language files to /administrator/language; the Ajax plugin
+            // intentionally does not ship a duplicate language directory.
             self::ensureAdministratorLanguageFiles();
         } catch (\Throwable $exception) {
             \Joomla\CMS\Log\Log::add(

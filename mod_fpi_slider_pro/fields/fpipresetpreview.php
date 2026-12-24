@@ -30,7 +30,7 @@ class JFormFieldFpipresetpreview extends FormField
         ];
         $id = 'fpi-preset-' . preg_replace('/[^a-z0-9_-]/i','', $this->id);
         $html = '<div class="fpi-admin-presets" id="'.$id.'">';
-        $html .= '<input type="hidden" name="'.$this->name.'" id="'.htmlspecialchars($this->id,ENT_QUOTES,'UTF-8').'" value="'.htmlspecialchars($value,ENT_QUOTES,'UTF-8').'">';
+        $html .= '<input type="hidden" name="'.htmlspecialchars($this->name,ENT_QUOTES,'UTF-8').'" id="'.htmlspecialchars($this->id,ENT_QUOTES,'UTF-8').'" value="'.htmlspecialchars($value,ENT_QUOTES,'UTF-8').'">';
         foreach($items as $key=>$item){
             $active = $key===$value ? ' is-active' : '';
             $html .= '<button type="button" class="fpi-admin-preset'.$active.' fpi-admin-preset--'.$key.'" data-value="'.$key.'">';
