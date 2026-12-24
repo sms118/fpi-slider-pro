@@ -53,3 +53,13 @@
 .fpi-layer-editor__alignment-row button{flex:1 1 auto;min-width:88px;font-size:11px}
 .fpi-layer-editor__alignment-row button:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
 @media(max-width:480px){.fpi-layer-editor__alignment-row button{min-width:calc(50% - 6px)}}
+
+
+/* Multi-selection and grouped layer editing */
+.fpi-layer-editor__layer-list button.is-multi-selected{outline:2px solid #0f766e;outline-offset:1px;background:#ccfbf1;color:#134e4a;border-color:#0f766e}
+.fpi-layer-editor__preview-layer.is-multi-selected{outline:2px dashed #14b8a6;outline-offset:4px}
+.fpi-layer-editor__preview-layer.is-multi-selected[aria-pressed="true"]{outline:3px solid #f59e0b;outline-offset:3px}
+.fpi-layer-editor__group-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0 12px;padding:8px 10px;border:1px solid #99f6e4;border-radius:7px;background:#f0fdfa;font-size:12px}
+.fpi-layer-editor__group-tools label{display:flex;align-items:center;gap:6px;margin:0}
+.fpi-layer-editor__group-tools input{margin:0}
+.fpi-layer-editor__group-tools [data-layer-selection-count]{font-weight:700;color:#0f766e}
