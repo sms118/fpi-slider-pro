@@ -99,7 +99,7 @@
   const mediaKey=layerKind==='image'?'l_image':(layerKind==='video'?'l_video':'');
   const mediaValue=mediaKey?legacyFieldValue(row,mediaKey):'';
   const mediaMarkup=mediaKey?'<div class="fpi-layer-editor__media-control" data-layer-media-control data-media-kind="'+layerKind+'"><label>'+(isFa?(layerKind==='image'?'تصویر لایه':'ویدئوی لایه'):(layerKind==='image'?'Layer image':'Layer video'))+'<input type="text" data-layer-media value="'+attr(mediaValue)+'" placeholder="images/example.'+(layerKind==='image'?'jpg':'mp4')+'"></label><div class="fpi-layer-editor__media-preview" data-layer-media-preview>'+(mediaValue?(layerKind==='image'?'<img src="'+attr(resolveMediaUrl(root,mediaValue))+'" alt="">':'<video src="'+attr(resolveMediaUrl(root,mediaValue))+'" muted playsinline preload="metadata" controls></video>'):'<span class="fpi-layer-editor__media-empty">'+(isFa?'هنوز رسانه‌ای انتخاب نشده است':'No media selected')+'</span>')+'</div><div class="fpi-layer-editor__media-actions"><button type="button" class="btn btn-sm btn-outline-primary" data-layer-media-pick>'+(isFa?'انتخاب از رسانه':'Select from Media')+'</button><button type="button" class="btn btn-sm btn-outline-danger" data-layer-media-clear '+(mediaValue?'':'disabled')+'>'+(isFa?'حذف رسانه':'Clear media')+'</button></div></div>':'';
-  const alignMarkup='<div class="fpi-layer-editor__alignment"><strong>'+(isFa?'تراز سریع لایه:':'Quick alignment:')+'</strong><div class="fpi-layer-editor__alignment-row">'+[['x-start',isFa?'ابتدای افقی':'Inline start'],['x-center',isFa?'مرکز افقی':'Horizontal center'],['x-end',isFa?'انتهای افقی':'Inline end']].map(([key,label])=>'<button type="button" class="btn btn-sm btn-outline-secondary" data-layer-align="'+key+'">'+label+'</button>').join('')+'</div><div class="fpi-layer-editor__alignment-row">'+[['y-start',isFa?'بالا':'Top'],['y-center',isFa?'وسط عمودی':'Vertical center'],['y-end',isFa?'پایین':'Bottom']].map(([key,label])=>'<button type="button" class="btn btn-sm btn-outline-secondary" data-layer-align="'+key+'">'+label+'</button>').join('')+'</div></div>';
+  const alignMarkup='<div class="fpi-layer-editor__alignment"><strong>'+(isFa?'تراز سریع لایه:':'Quick alignment:')+'</strong><div class="fpi-layer-editor__alignment-row">'+[['x-start',isFa?'ابتدای افقی':'Inline start'],['x-center',isFa?'مرکز افقی':'Horizontal center'],['x-end',isFa?'انتهای افقی':'Inline end']].map(([key,label])=>'<button type="button" class="btn btn-sm btn-outline-secondary" data-layer-align="'+key+'">'+label+'</button>').join('')+'</div><div class="fpi-layer-editor__alignment-row">'+[['y-start',isFa?'بالا':'Top'],['y-center',isFa?'وسط عمودی':'Vertical center'],['y-end',isFa?'پایین':'Bottom']].map(([key,label])=>'<button type="button" class="btn btn-sm btn-outline-secondary" data-layer-align="'+key+'">'+label+'</button>').join('')+'</div></div>'+'<div class="fpi-layer-editor__group-tools"><label><input type="checkbox" data-apply-selected> '+(isFa?'اعمال تنظیمات به همه لایه‌های انتخاب‌شده':'Apply settings to all selected layers')+'</label><span data-layer-selection-count></span></div></div>';
   panel.innerHTML='<div class="fpi-layer-editor__inspector-title">'+title+(isFa?' — تنظیمات لایه':' — Layer style')+'</div>'+alignMarkup+mediaMarkup+'<div class="fpi-layer-editor__inspector-grid">'+fieldMarkup+'</div><div class="fpi-layer-editor__visibility"><strong>'+(isFa?'نمایش لایه در:':'Show layer on:')+'</strong>'+visibility+'</div>';
   const mediaControl=panel.querySelector('[data-layer-media]');
   if(mediaControl){
@@ -132,12 +132,15 @@
     if(clearButton)clearButton.disabled=true;
    }
   }
+  const selectionCount=panel.querySelector('[data-layer-selection-count]');
+  if(selectionCount){const count=(root._fpiSelectedRows||[row]).filter(item=>layerRows(findSlide(root)).includes(item)).length;selectionCount.textContent=isFa?count+' لایه انتخاب شده':' '+count+' selected';}
   panel.querySelectorAll('[data-responsive-control]').forEach(control=>{
    const save=()=>{
     const key=control.dataset.responsiveControl;
-    const model=modelForRow(row);
-    model.devices[device][key]=control.type==='number'?Number(control.value):control.value;
-    saveModel(row,model);
+    const nextValue=control.type==='number'?Number(control.value):control.value;
+    const applySelected=panel.querySelector('[data-apply-selected]')?.checked;
+    const targets=applySelected?(root._fpiSelectedRows||[row]).filter(item=>layerRows(findSlide(root)).includes(item)):[row];
+    targets.forEach(target=>{const targetModel=modelForRow(target);targetModel.devices[activeDevice(target)][key]=nextValue;saveModel(target,targetModel);});
     // Keep the inspector DOM alive while typing; rebuilding it on every input
     // loses focus and can make device-specific edits appear to overwrite each other.
     refresh(root,{preserveInspector:true});
@@ -274,7 +277,7 @@
   root.querySelectorAll('[data-layer-action="duplicate"],[data-layer-action="remove"],[data-layer-order]').forEach(button=>button.disabled=rows.length===0);
   rows.forEach((row,index)=>{
    const kind=value(row,'l_type')||'text';const title=layerTitle(row,index);
-   const pick=document.createElement('button');pick.type='button';pick.className='btn btn-sm btn-outline-secondary';pick.textContent='↕ '+(index+1)+'. '+title;pick.setAttribute('aria-pressed',row===active?'true':'false');pick.setAttribute('aria-roledescription',root.dataset.language?.toLowerCase().startsWith('fa')?'لایه قابل جابه‌جایی':'Draggable layer');pick.draggable=true;pick.dataset.layerSortHandle='1';pick.dataset.layerIndex=String(index);list.appendChild(pick);
+   const pick=document.createElement('button');pick.type='button';pick.className='btn btn-sm btn-outline-secondary';pick.textContent='↕ '+(index+1)+'. '+title;pick.setAttribute('aria-pressed',row===active?'true':'false');if((root._fpiSelectedRows||[]).includes(row))pick.classList.add('is-multi-selected');pick.setAttribute('aria-roledescription',root.dataset.language?.toLowerCase().startsWith('fa')?'لایه قابل جابه‌جایی':'Draggable layer');pick.draggable=true;pick.dataset.layerSortHandle='1';pick.dataset.layerIndex=String(index);list.appendChild(pick);
    const node=document.createElement('div');
    node.className='fpi-layer-editor__preview-layer';
    node.dataset.kind=kind;
@@ -283,7 +286,7 @@
    node.tabIndex=0;
    node.setAttribute('role','button');
    node.setAttribute('aria-label',(root.dataset.selectLabel||'Select')+' '+title);
-   node.setAttribute('aria-pressed',row===active?'true':'false');
+   node.setAttribute('aria-pressed',row===active?'true':'false');if((root._fpiSelectedRows||[]).includes(row))node.classList.add('is-multi-selected');
    node.style.insetInlineStart=clamp(value(row,'l_x'),0,100)+'%';
    node.style.top=clamp(value(row,'l_y'),0,100)+'%';
    const configuredZIndex=value(row,'l_z_index');
@@ -571,14 +574,28 @@
  let action=null;
  document.addEventListener('pointerdown',e=>{
   const node=e.target.closest&&e.target.closest('[data-preview-layer]');if(!node)return;const root=editorOf(node);if(!root)return;if(e.target.closest&&e.target.closest('[data-fpi-inline-editing="1"]'))return;const rows=layerRows(findSlide(root));const row=rows[Number(node.dataset.layerIndex)];const stage=root.querySelector('.fpi-layer-editor__stage');if(!row||!stage)return;
+  if(e.shiftKey){
+   const selected=root._fpiSelectedRows||[];
+   root._fpiSelectedRows=selected.includes(row)?selected.filter(item=>item!==row):[...selected,row];
+   if(!root._fpiSelectedRows.length)root._fpiSelectedRows=[row];
+   root._activeLayerRow=row;refresh(root);e.preventDefault();return;
+  }
   root._activeLayerRow=row;
+  if(!root._fpiSelectedRows||!root._fpiSelectedRows.includes(row))root._fpiSelectedRows=[row];
   if(e.detail>=2&&['text','heading','button'].includes(value(row,'l_type'))){const index=Number(node.dataset.layerIndex);refresh(root);const fresh=root.querySelector('[data-preview-layer][data-layer-index="'+index+'"]');const editable=fresh&&fresh.querySelector('.fpi-slider-pro__layer');if(editable){editable.contentEditable='true';editable.dataset.fpiInlineEditing='1';editable.setAttribute('role','textbox');editable.setAttribute('aria-multiline','true');editable.setAttribute('aria-label',(root.dataset.language||'').toLowerCase().startsWith('fa')?'ویرایش مستقیم متن لایه':'Edit layer text directly');editable.spellcheck=true;root._fpiInlineEditing={row,editable};editable.focus();}e.preventDefault();return;}
-  const resizing=!!(e.target.closest&&e.target.closest('[data-resize-handle]'));action={node,root,row,stage,pointerId:e.pointerId,mode:resizing?'resize':'move',startX:e.clientX,startY:e.clientY,startW:node.getBoundingClientRect().width,startH:node.getBoundingClientRect().height,scale:stage.clientWidth/(Number(stage.dataset.referenceWidth)||1200)};node.classList.add('is-dragging');try{stage.setPointerCapture(e.pointerId);}catch(_error){}refresh(root);e.preventDefault();
+  const resizing=!!(e.target.closest&&e.target.closest('[data-resize-handle]'));
+  const selected=(root._fpiSelectedRows||[row]).filter(item=>rows.includes(item));
+  const rect=stage.getBoundingClientRect();
+  const groupStart=selected.map(item=>({row:item,x:Number(value(item,'l_x'))||0,y:Number(value(item,'l_y'))||0}));
+  action={node,root,row,stage,pointerId:e.pointerId,mode:resizing?'resize':'move',startX:e.clientX,startY:e.clientY,startW:node.getBoundingClientRect().width,startH:node.getBoundingClientRect().height,scale:stage.clientWidth/(Number(stage.dataset.referenceWidth)||1200),groupStart,stageRect:rect,rtl:getComputedStyle(stage).direction==='rtl'};node.classList.add('is-dragging');try{stage.setPointerCapture(e.pointerId);}catch(_error){}refresh(root);e.preventDefault();
  });
  document.addEventListener('pointermove',e=>{
   if(!action||e.pointerId!==action.pointerId)return;const rect=action.stage.getBoundingClientRect();
-  if(action.mode==='move'){const rtl=getComputedStyle(action.stage).direction==='rtl';const x=Math.round(clamp((rtl?(rect.right-e.clientX):(e.clientX-rect.left))/rect.width*100,0,100));const y=Math.round(clamp((e.clientY-rect.top)/rect.height*100,0,100));writeValue(action.row,'x',x);writeValue(action.row,'y',y);}
-  else{const w=Math.round(clamp((action.startW+e.clientX-action.startX)/(action.scale||1),24,2000));const h=Math.round(clamp((action.startH+e.clientY-action.startY)/(action.scale||1),20,2000));writeValue(action.row,'width',w);writeValue(action.row,'height',h);}
+  if(action.mode==='move'){
+   const dx=(action.rtl?action.startX-e.clientX:e.clientX-action.startX)/rect.width*100;
+   const dy=(e.clientY-action.startY)/rect.height*100;
+   (action.groupStart||[{row:action.row,x:Number(value(action.row,'l_x'))||0,y:Number(value(action.row,'l_y'))||0}]).forEach(item=>{writeValue(item.row,'x',clamp(item.x+dx,0,100));writeValue(item.row,'y',clamp(item.y+dy,0,100));});
+  }else{const w=Math.round(clamp((action.startW+e.clientX-action.startX)/(action.scale||1),24,2000));const h=Math.round(clamp((action.startH+e.clientY-action.startY)/(action.scale||1),20,2000));writeValue(action.row,'width',w);writeValue(action.row,'height',h);}
   refresh(action.root);
  });
  const commitInlineEdit=(root,editable,row)=>{
