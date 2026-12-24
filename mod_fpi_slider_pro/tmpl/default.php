@@ -90,6 +90,12 @@ if ($visualEngine !== 'legacy' && class_exists('\\FpiSliderPro\\Site\\Visual\\En
             'speed' => (int) $params->get('speed', 5000),
             'pauseOnHover' => (bool) $params->get('pause_on_hover', 1),
             'videoAutoplay' => (bool) $params->get('video_autoplay', 0),
+            'heightMode' => (string) $params->get('height_mode', 'fixed'),
+            'height' => (int) $params->get('height', 500),
+            'heightTablet' => (int) $params->get('height_tablet', 400),
+            'heightMobile' => (int) $params->get('height_mobile', 300),
+            'maxWidth' => (int) $params->get('engine_max_width', 0),
+            'objectFit' => (string) $params->get('object_fit', 'cover'),
         ]
     );
     return;
