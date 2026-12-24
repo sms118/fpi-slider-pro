@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="library" method="upgrade">
+    <name>lib_fpi_slider_pro</name>
+    <libraryname>fpi_slider_pro</libraryname>
+    <author>Seyed Abdolrashid Hosseini</author>
+    <creationDate>November 2026</creationDate>
+    <copyright>(C) 2026 Fasle Paeiz Iranian</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>13.1.0</version>
+    <description>Shared domain model, validation and backup services for FPI Slider Pro.</description>
+    <namespace path="src">FpiSliderPro\Library</namespace>
+    <files>
+        <folder>src</folder>
+    </files>
+</extension>

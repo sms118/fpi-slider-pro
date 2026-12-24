@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+<name>mod_fpi_slider_pro</name>
+<author>Seyed Abdolrashid Hosseini</author>
+<creationDate>2026-11-27</creationDate>
+<copyright>(C) 2026 Fasle Paeiz Iranian. All rights reserved.</copyright>
+<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+<php_minimum>8.1.0</php_minimum>
+<targetplatform name="joomla" version="5.3.4" />
+<authorEmail>dev@fpi7.ir</authorEmail>
+<authorUrl>https://fpi7.ir</authorUrl>
+<version>13.1.1</version>
+<description>
+<![CDATA[
+<div style="display:flex;align-items:center;gap:20px;padding:20px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:12px;color:#fff;margin-bottom:20px;">
+    <div>
+        <h2 style="margin:0 0 8px 0;font-size:24px;font-weight:bold;">FPI Slider Pro</h2>
+        <p style="margin:0;font-size:14px;opacity:0.9;">Advanced Slider Module for Joomla 5 and 6</p>
+    </div>
+</div>
+
+<div style="padding:20px;background:#f8f9fa;border-radius:8px;border-left:4px solid #667eea;">
+    <h3 style="margin:0 0 15px 0;color:#333;font-size:18px;"> About This Module</h3>
+    <p style="margin:0 0 15px 0;line-height:1.8;color:#555;">
+        <strong>FPI Slider Pro</strong> is a professional, feature-rich slider module designed for Joomla 5 and 6. 
+        Built with modern web standards, it offers stunning visual effects, seamless performance, and complete RTL/LTR support.
+    </p>
+    
+    <h4 style="margin:20px 0 10px 0;color:#667eea;font-size:16px;">✨ Key Features</h4>
+    <ul style="margin:0;padding-left:20px;line-height:2;color:#555;">
+        <li><strong>13 Design Presets:</strong> Classic, Minimal, Hero, Modern, Magazine, Neon, Aurora, Brutalism, Cinematic, Split, Polaroid, Luxury, Swiss</li>
+        <li><strong>6 Transition Effects:</strong> Fade, Slide, Zoom, Clip-Path, Curtain, 3D Flip</li>
+        <li><strong>6 Layout Modes:</strong> Slider, Carousel, Coverflow 3D, Vertical, Stack, Showcase</li>
+        <li><strong>Advanced Layers:</strong> Add text, headings, buttons, images, and shapes with custom animations</li>
+        <li><strong>Video Support:</strong> Local MP4, YouTube, Vimeo, Aparat, Namasha with lazy loading</li>
+        <li><strong>Joomla Articles Integration:</strong> Automatically create slides from your content</li>
+        <li><strong>Full RTL Support:</strong> Perfect Persian/Arabic language support</li>
+        <li><strong>SEO Optimized:</strong> JSON-LD Schema, Open Graph meta tags</li>
+        <li><strong>Accessibility:</strong> WCAG-oriented accessibility, ARIA labels, keyboard navigation</li>
+        <li><strong>Performance:</strong> Lazy loading, optimized queries, passive event listeners</li>
+        <li><strong>Responsive:</strong> Mobile-first design with touch/swipe support</li>
+    </ul>
+    
+    <h4 style="margin:20px 0 10px 0;color:#667eea;font-size:16px;">🔧 Technical Highlights</h4>
+    <ul style="margin:0;padding-left:20px;line-height:2;color:#555;">
+        <li>Built for Joomla 5 (PHP 8.1+) and Joomla 6 (PHP 8.3+)</li>
+        <li>Shared library and dedicated Ajax plugin installed with the complete package</li>
+        <li>Secure URL validation and CSS sanitization</li>
+        <li>Import/Export through a dedicated Joomla Ajax plugin and shared backup service</li>
+        <li>Custom CSS field with security filters</li>
+        <li>Height modes: Fixed, Auto, Aspect Ratio (16:9)</li>
+    </ul>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:20px;">
+    <div style="padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+        <h4 style="margin:0 0 10px 0;color:#667eea;font-size:16px;">👨‍💻 Developer</h4>
+        <p style="margin:0;line-height:1.8;color:#555;">
+            <strong>Seyed Abdolrashid Hosseini</strong><br/>
+            Joomla Extension Developer<br/>
+            <a href="mailto:dev@fpi7.ir" style="color:#667eea;text-decoration:none;">dev@fpi7.ir</a><br/>
+            <a href="https://fpi7.ir" style="color:#667eea;text-decoration:none;">fpi7.ir</a>
+        </p>
+    </div>
+    
+    <div style="padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+        <h4 style="margin:0 0 10px 0;color:#667eea;font-size:16px;">🛡️ Support</h4>
+        <p style="margin:0;line-height:1.8;color:#555;">
+            <strong>Fasle Paeiz Iranian</strong><br/>
+            Professional Joomla Solutions<br/>
+            <a href="mailto:dev@fpi7.ir" style="color:#667eea;text-decoration:none;">dev@fpi7.ir</a><br/>
+            <a href="https://fpi7.ir" style="color:#667eea;text-decoration:none;">fpi7.ir</a>
+        </p>
+    </div>
+    
+    <div style="padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+        <h4 style="margin:0 0 10px 0;color:#667eea;font-size:16px;">📦 Version Info</h4>
+        <p style="margin:0;line-height:1.8;color:#555;">
+            <strong>Version:</strong> 13.0.3<br/>
+            <strong>Release Date:</strong> November 29, 2026<br/>
+            <strong>Joomla:</strong> 6.x<br/>
+            <strong>PHP:</strong> Joomla 5: 8.1+ / Joomla 6: 8.3+<br/>
+            <strong>License:</strong> GNU GPL v2+
+        </p>
+    </div>
+</div>
+
+<div style="margin-top:20px;padding:15px;background:#e8f5e9;border-radius:8px;border-left:4px solid #4caf50;">
+    <p style="margin:0;color:#2e7d32;font-size:14px;">
+        <strong>✅ Ready to Use!</strong> After installation, go to <strong>Extensions → Modules → New → FPI Slider Pro</strong> to create your first slider.
+    </p>
+</div>
+]]>
+</description>
+
+<namespace path="src">FpiSliderPro\Site</namespace>
+
+<files>
+<folder module="mod_fpi_slider_pro">services</folder>
+<filename module="mod_fpi_slider_pro">mod_fpi_slider_pro.php</filename>
+<filename>LICENSE.txt</filename>
+<folder>src</folder>
+<folder>tmpl</folder>
+<folder>fields</folder>
+<folder>language</folder>
+</files>
+<scriptfile>script.php</scriptfile>
+
+<media destination="mod_fpi_slider_pro" folder="media">
+<folder>css</folder>
+<folder>js</folder>
+<filename>joomla.asset.json</filename>
+</media>
+
+<languages folder="language">
+<language tag="en-GB">en-GB/en-GB.mod_fpi_slider_pro.ini</language>
+<language tag="en-GB">en-GB/en-GB.mod_fpi_slider_pro.sys.ini</language>
+<language tag="fa-IR">fa-IR/fa-IR.mod_fpi_slider_pro.ini</language>
+<language tag="fa-IR">fa-IR/fa-IR.mod_fpi_slider_pro.sys.ini</language>
+</languages>
+
+<config>
+<fields name="params">
+<fieldset name="source" label="MOD_FPI_SLIDER_PRO_SOURCE_TAB">
+<field name="source_type" type="list" label="MOD_FPI_SLIDER_PRO_SOURCE_TYPE" default="custom"><option value="custom">MOD_FPI_SLIDER_PRO_SOURCE_CUSTOM</option><option value="articles">MOD_FPI_SLIDER_PRO_SOURCE_ARTICLES</option></field>
+<field name="category" type="category" extension="com_content" published="1" multiple="true" label="MOD_FPI_SLIDER_PRO_CATEGORY" description="MOD_FPI_SLIDER_PRO_CATEGORY_DESC" showon="source_type:articles"/>
+<field name="article_count" type="number" label="MOD_FPI_SLIDER_PRO_ARTICLE_COUNT" default="5" min="1" max="20" showon="source_type:articles"/>
+<field name="article_ordering" type="list" label="MOD_FPI_SLIDER_PRO_ARTICLE_ORDERING" default="latest" showon="source_type:articles"><option value="latest">MOD_FPI_SLIDER_PRO_ORDER_LATEST</option><option value="oldest">MOD_FPI_SLIDER_PRO_ORDER_OLDEST</option><option value="title">MOD_FPI_SLIDER_PRO_ORDER_TITLE</option><option value="hits">MOD_FPI_SLIDER_PRO_ORDER_HITS</option><option value="random">MOD_FPI_SLIDER_PRO_ORDER_RANDOM</option></field>
+<field name="article_show_text" type="radio" label="MOD_FPI_SLIDER_PRO_ARTICLE_SHOW_TEXT" default="1" class="btn-group btn-group-yesno" showon="source_type:articles"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="article_text_length" type="number" label="MOD_FPI_SLIDER_PRO_ARTICLE_TEXT_LENGTH" default="150" min="20" max="500" showon="source_type:articles"/>
+<field name="article_show_link" type="radio" label="MOD_FPI_SLIDER_PRO_ARTICLE_SHOW_LINK" default="1" class="btn-group btn-group-yesno" showon="source_type:articles"><option value="1">JYES</option><option value="0">JNO</option></field>
+</fieldset>
+
+<fieldset name="slides" label="MOD_FPI_SLIDER_PRO_SLIDES_TAB" addfieldpath="/modules/mod_fpi_slider_pro/fields">
+<field name="slides" type="subform" label="MOD_FPI_SLIDER_PRO_SLIDES" class="fpi-slide-manager" layout="joomla.form.field.subform.repeatable" multiple="true" min="1" max="50" buttons="add,remove,move" showon="source_type:custom">
+<form addfieldpath="/modules/mod_fpi_slider_pro/fields">
+<field name="title" type="text" label="MOD_FPI_SLIDER_PRO_SLIDE_TITLE"/>
+<field name="type" type="list" label="MOD_FPI_SLIDER_PRO_SLIDE_TYPE" default="image"><option value="image">MOD_FPI_SLIDER_PRO_TYPE_IMAGE</option><option value="video">MOD_FPI_SLIDER_PRO_TYPE_VIDEO</option><option value="text">MOD_FPI_SLIDER_PRO_TYPE_TEXT</option></field>
+<field name="image" type="media" label="MOD_FPI_SLIDER_PRO_SLIDE_IMAGE"/>
+<field name="image_alt" type="text" label="MOD_FPI_SLIDER_PRO_SLIDE_IMAGE_ALT"/>
+<field name="video" type="media" types="videos" preview="false" label="MOD_FPI_SLIDER_PRO_SLIDE_VIDEO" description="MOD_FPI_SLIDER_PRO_SLIDE_VIDEO_DESC" showon="type:video"/>
+<field name="video_poster" type="media" label="MOD_FPI_SLIDER_PRO_VIDEO_POSTER" description="MOD_FPI_SLIDER_PRO_VIDEO_POSTER_DESC" showon="type:video"/>
+<field name="video_url" type="url" label="MOD_FPI_SLIDER_PRO_SLIDE_VIDEO_URL" showon="type:video"/>
+<field name="content" type="editor" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT" filter="safehtml" buttons="false"/>
+<field name="link" type="text" label="MOD_FPI_SLIDER_PRO_SLIDE_LINK"/>
+<field name="link_target" type="list" label="MOD_FPI_SLIDER_PRO_SLIDE_LINK_TARGET" default="_self"><option value="_self">MOD_FPI_SLIDER_PRO_TARGET_SELF</option><option value="_blank">MOD_FPI_SLIDER_PRO_TARGET_BLANK</option></field>
+<field name="button_text" type="text" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_TEXT"/>
+<field name="delay" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_DELAY" default="0" min="0" max="30000" step="500"/>
+<field name="slide_object_fit" type="list" label="MOD_FPI_SLIDER_PRO_SLIDE_OBJECT_FIT" default="inherit"><option value="inherit">MOD_FPI_SLIDER_PRO_INHERIT_GLOBAL</option><option value="cover">MOD_FPI_SLIDER_PRO_FIT_COVER</option><option value="contain">MOD_FPI_SLIDER_PRO_FIT_CONTAIN</option></field>
+<field name="slide_overlay_use_custom" type="radio" label="MOD_FPI_SLIDER_PRO_SLIDE_OVERLAY_USE_CUSTOM" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="slide_overlay_color" type="color" label="MOD_FPI_SLIDER_PRO_SLIDE_OVERLAY_COLOR" default="#000000" format="hex" description="MOD_FPI_SLIDER_PRO_SLIDE_OVERLAY_COLOR_DESC" showon="slide_overlay_use_custom:1"/>
+<field name="slide_overlay_opacity" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_OVERLAY_OPACITY" default="" min="0" max="90" step="1" description="MOD_FPI_SLIDER_PRO_SLIDE_OVERLAY_OPACITY_DESC"/>
+<field name="slide_content_position" type="list" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT_POSITION" default="inherit"><option value="inherit">MOD_FPI_SLIDER_PRO_INHERIT_GLOBAL</option><option value="top-start">MOD_FPI_SLIDER_PRO_POS_TOP_START</option><option value="top-center">MOD_FPI_SLIDER_PRO_POS_TOP_CENTER</option><option value="top-end">MOD_FPI_SLIDER_PRO_POS_TOP_END</option><option value="middle-start">MOD_FPI_SLIDER_PRO_POS_MIDDLE_START</option><option value="middle-center">MOD_FPI_SLIDER_PRO_POS_MIDDLE_CENTER</option><option value="middle-end">MOD_FPI_SLIDER_PRO_POS_MIDDLE_END</option><option value="bottom-start">MOD_FPI_SLIDER_PRO_POS_BOTTOM_START</option><option value="bottom-center">MOD_FPI_SLIDER_PRO_POS_BOTTOM_CENTER</option><option value="bottom-end">MOD_FPI_SLIDER_PRO_POS_BOTTOM_END</option></field>
+<field name="slide_text_align" type="list" label="MOD_FPI_SLIDER_PRO_SLIDE_TEXT_ALIGN" default="inherit"><option value="inherit">MOD_FPI_SLIDER_PRO_INHERIT_GLOBAL</option><option value="start">MOD_FPI_SLIDER_PRO_ALIGN_START</option><option value="center">MOD_FPI_SLIDER_PRO_ALIGN_CENTER</option><option value="end">MOD_FPI_SLIDER_PRO_ALIGN_END</option></field>
+<field name="slide_button_style" type="list" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_STYLE" default="inherit"><option value="inherit">MOD_FPI_SLIDER_PRO_INHERIT_GLOBAL</option><option value="solid">MOD_FPI_SLIDER_PRO_BTN_SOLID</option><option value="outline">MOD_FPI_SLIDER_PRO_BTN_OUTLINE</option><option value="rounded">MOD_FPI_SLIDER_PRO_BTN_ROUNDED</option></field>
+<field name="slide_button_use_custom" type="radio" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_USE_CUSTOM" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="slide_button_bg" type="color" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_BG" default="#6c63ff" format="hex" showon="slide_button_use_custom:1"/>
+<field name="slide_button_text_color" type="color" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_TEXT_COLOR" default="#ffffff" format="hex" showon="slide_button_use_custom:1"/>
+<field name="slide_button_border_color" type="color" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_BORDER_COLOR" default="#6c63ff" format="hex" showon="slide_button_use_custom:1"/>
+<field name="slide_button_hover_bg" type="color" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_HOVER_BG" default="#584cf0" format="hex" showon="slide_button_use_custom:1"/>
+<field name="slide_button_radius" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_RADIUS" default="12" min="0" max="60" step="1" showon="slide_button_use_custom:1"/>
+<field name="slide_button_font_size" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_FONT_SIZE" default="" min="10" max="32" step="1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC" showon="slide_button_use_custom:1"/>
+<field name="slide_button_padding_y" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_PADDING_Y" default="12" min="4" max="30" step="1" showon="slide_button_use_custom:1"/>
+<field name="slide_button_padding_x" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_BUTTON_PADDING_X" default="26" min="8" max="60" step="1" showon="slide_button_use_custom:1"/>
+<field name="slide_title_color_custom" type="radio" label="MOD_FPI_SLIDER_PRO_SLIDE_TITLE_COLOR_CUSTOM" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="slide_title_color" type="color" label="MOD_FPI_SLIDER_PRO_SLIDE_TITLE_COLOR" default="#ffffff" format="hex" showon="slide_title_color_custom:1"/>
+<field name="slide_title_size" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_TITLE_SIZE" default="" min="8" max="120" step="1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_content_color_custom" type="radio" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT_COLOR_CUSTOM" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="slide_content_color" type="color" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT_COLOR" default="#ffffff" format="hex" showon="slide_content_color_custom:1"/>
+<field name="slide_content_size" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT_SIZE" default="" min="8" max="80" step="1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_title_weight" type="list" label="MOD_FPI_SLIDER_PRO_SLIDE_TITLE_WEIGHT" default="inherit"><option value="inherit">MOD_FPI_SLIDER_PRO_INHERIT_GLOBAL</option><option value="400">400</option><option value="500">500</option><option value="600">600</option><option value="700">700</option><option value="800">800</option><option value="900">900</option></field>
+<field name="slide_content_line_height" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT_LINE_HEIGHT" default="" min="1.1" max="2.5" step="0.1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_content_max_width" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT_MAX_WIDTH" default="" min="200" max="1400" step="10" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_title_size_tablet" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_TITLE_SIZE_TABLET" default="" min="8" max="120" step="1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_title_size_mobile" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_TITLE_SIZE_MOBILE" default="" min="8" max="120" step="1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_content_size_tablet" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT_SIZE_TABLET" default="" min="8" max="80" step="1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_content_size_mobile" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT_SIZE_MOBILE" default="" min="8" max="80" step="1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_content_line_height_tablet" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_LINE_HEIGHT_TABLET" default="" min="1.1" max="2.5" step="0.1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_content_line_height_mobile" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_LINE_HEIGHT_MOBILE" default="" min="1.1" max="2.5" step="0.1" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_content_max_width_tablet" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_MAX_WIDTH_TABLET" default="" min="160" max="1200" step="10" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="slide_content_max_width_mobile" type="number" label="MOD_FPI_SLIDER_PRO_SLIDE_MAX_WIDTH_MOBILE" default="" min="120" max="700" step="10" description="MOD_FPI_SLIDER_PRO_SLIDE_SIZE_INHERIT_DESC"/>
+<field name="layers" type="subform" label="MOD_FPI_SLIDER_PRO_LAYERS" class="fpi-layer-manager" layout="joomla.form.field.subform.repeatable" multiple="true" min="0" max="30" buttons="add,remove,move">
+<form>
+<field name="l_type" type="list" label="MOD_FPI_SLIDER_PRO_LAYER_TYPE" default="text"><option value="text">MOD_FPI_SLIDER_PRO_LAYER_TEXT</option><option value="heading">MOD_FPI_SLIDER_PRO_LAYER_HEADING</option><option value="button">MOD_FPI_SLIDER_PRO_LAYER_BUTTON</option><option value="image">MOD_FPI_SLIDER_PRO_LAYER_IMAGE</option><option value="video">MOD_FPI_SLIDER_PRO_LAYER_VIDEO</option><option value="shape">MOD_FPI_SLIDER_PRO_LAYER_SHAPE</option></field>
+<field name="l_content" type="editor" label="MOD_FPI_SLIDER_PRO_LAYER_CONTENT" filter="raw" buttons="true" hide="readmore"/>
+<field name="l_link" type="text" label="MOD_FPI_SLIDER_PRO_LAYER_LINK"/>
+<field name="l_image" type="media" label="MOD_FPI_SLIDER_PRO_LAYER_IMAGE_SRC" showon="l_type:image"/><field name="l_video" type="media" label="MOD_FPI_SLIDER_PRO_LAYER_VIDEO_SRC" showon="l_type:video"/>
+<field name="l_x" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_X" default="5" min="0" max="100" class="fpi-layer-storage"/>
+<field name="l_y" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_Y" default="10" min="0" max="100" class="fpi-layer-storage"/>
+<field name="l_z_index" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_Z_INDEX" default="5" min="0" max="1000" class="fpi-layer-storage"/>
+<field name="l_weight" type="list" label="MOD_FPI_SLIDER_PRO_LAYER_WEIGHT" default="400" class="fpi-layer-storage"><option value="400">400</option><option value="500">500</option><option value="600">600</option><option value="700">700</option><option value="800">800</option><option value="900">900</option></field>
+<field name="l_line_height" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_LINE_HEIGHT" default="1.4" min="0.8" max="3" step="0.1" class="fpi-layer-storage"/>
+<field name="l_anim" type="list" label="MOD_FPI_SLIDER_PRO_LAYER_ANIM" default="fade" class="fpi-layer-storage"><option value="none">MOD_FPI_SLIDER_PRO_ANIM_NONE</option><option value="fade">MOD_FPI_SLIDER_PRO_ANIM_FADE</option><option value="up">MOD_FPI_SLIDER_PRO_ANIM_UP</option><option value="down">MOD_FPI_SLIDER_PRO_ANIM_DOWN</option><option value="start">MOD_FPI_SLIDER_PRO_ANIM_START</option><option value="end">MOD_FPI_SLIDER_PRO_ANIM_END</option><option value="zoom">MOD_FPI_SLIDER_PRO_ANIM_ZOOM</option></field>
+<field name="l_delay" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_DELAY" default="0" min="0" max="10000" step="100" class="fpi-layer-storage"/>
+<field name="l_size" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_SIZE" default="0" min="0" max="200" class="fpi-layer-storage"/>
+<field name="l_color" type="color" label="MOD_FPI_SLIDER_PRO_LAYER_COLOR" default="#ffffff" class="fpi-layer-storage"/>
+<field name="l_width" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_WIDTH" default="0" min="0" max="2000" class="fpi-layer-storage"/>
+<field name="l_height" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_HEIGHT" default="0" min="0" max="2000" class="fpi-layer-storage"/>
+<field name="l_opacity" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_OPACITY" default="100" min="0" max="100" step="1" class="fpi-layer-storage"/>
+<field name="l_rotate" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_ROTATE" default="0" min="-180" max="180" step="1" class="fpi-layer-storage"/>
+<field name="l_padding" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_PADDING" default="0" min="0" max="60" step="1" class="fpi-layer-storage"/>
+<field name="l_radius" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_RADIUS" default="0" min="0" max="100" step="1" class="fpi-layer-storage"/>
+<field name="l_background" type="color" label="MOD_FPI_SLIDER_PRO_LAYER_BACKGROUND" default="" class="fpi-layer-storage"/>
+<field name="l_border_width" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_BORDER_WIDTH" default="0" min="0" max="20" step="1" class="fpi-layer-storage"/>
+<field name="l_border_color" type="color" label="MOD_FPI_SLIDER_PRO_LAYER_BORDER_COLOR" default="" class="fpi-layer-storage"/>
+<field name="l_shadow" type="list" label="MOD_FPI_SLIDER_PRO_LAYER_SHADOW" default="none" class="fpi-layer-storage"><option value="none">MOD_FPI_SLIDER_PRO_LAYER_SHADOW_NONE</option><option value="soft">MOD_FPI_SLIDER_PRO_LAYER_SHADOW_SOFT</option><option value="strong">MOD_FPI_SLIDER_PRO_LAYER_SHADOW_STRONG</option></field>
+<field name="l_desktop" type="radio" label="MOD_FPI_SLIDER_PRO_LAYER_DESKTOP" default="1" class="btn-group btn-group-yesno fpi-layer-storage"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="l_tablet" type="radio" label="MOD_FPI_SLIDER_PRO_LAYER_TABLET" default="1" class="btn-group btn-group-yesno fpi-layer-storage"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="l_mobile" type="radio" label="MOD_FPI_SLIDER_PRO_LAYER_MOBILE" default="1" class="btn-group btn-group-yesno fpi-layer-storage"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="l_responsive" type="hidden" class="fpi-responsive-model" filter="raw"/>
+
+<!-- Per-device overrides; the visual editor exposes these in its responsive inspector. -->
+<field name="l_z_index_tablet" type="number" label="l_z_index_tablet" class="fpi-responsive-storage" min="0" max="1000"/>
+<field name="l_weight_tablet" type="list" label="l_weight_tablet" class="fpi-responsive-storage"><option value="400">400</option><option value="500">500</option><option value="600">600</option><option value="700">700</option><option value="800">800</option><option value="900">900</option></field>
+<field name="l_line_height_tablet" type="number" label="l_line_height_tablet" class="fpi-responsive-storage" min="0.8" max="3" step="0.1"/>
+<field name="l_x_tablet" type="number" label="l_x_tablet" class="fpi-responsive-storage" min="0" max="100"/>
+<field name="l_y_tablet" type="number" label="l_y_tablet" class="fpi-responsive-storage" min="0" max="100"/>
+<field name="l_size_tablet" type="number" label="l_size_tablet" class="fpi-responsive-storage" min="0" max="200"/>
+<field name="l_color_tablet" type="text" label="l_color_tablet" class="fpi-responsive-storage"/>
+<field name="l_width_tablet" type="number" label="l_width_tablet" class="fpi-responsive-storage" min="0" max="2000"/>
+<field name="l_height_tablet" type="number" label="l_height_tablet" class="fpi-responsive-storage" min="0" max="2000"/>
+<field name="l_opacity_tablet" type="number" label="l_opacity_tablet" class="fpi-responsive-storage" min="0" max="100"/>
+<field name="l_rotate_tablet" type="number" label="l_rotate_tablet" class="fpi-responsive-storage" min="-180" max="180"/>
+<field name="l_padding_tablet" type="number" label="l_padding_tablet" class="fpi-responsive-storage" min="0" max="60"/>
+<field name="l_radius_tablet" type="number" label="l_radius_tablet" class="fpi-responsive-storage" min="0" max="100"/>
+<field name="l_background_tablet" type="text" label="l_background_tablet" class="fpi-responsive-storage"/>
+<field name="l_border_width_tablet" type="number" label="l_border_width_tablet" class="fpi-responsive-storage" min="0" max="20"/>
+<field name="l_border_color_tablet" type="text" label="l_border_color_tablet" class="fpi-responsive-storage"/>
+<field name="l_shadow_tablet" type="list" label="l_shadow_tablet" class="fpi-responsive-storage"><option value="none">None</option><option value="soft">Soft</option><option value="strong">Strong</option></field>
+<field name="l_delay_tablet" type="number" label="l_delay_tablet" class="fpi-responsive-storage" min="0" max="10000"/>
+<field name="l_anim_tablet" type="list" label="MOD_FPI_SLIDER_PRO_LAYER_ANIM" class="fpi-responsive-storage"><option value="none">MOD_FPI_SLIDER_PRO_ANIM_NONE</option><option value="fade">MOD_FPI_SLIDER_PRO_ANIM_FADE</option><option value="up">MOD_FPI_SLIDER_PRO_ANIM_UP</option><option value="down">MOD_FPI_SLIDER_PRO_ANIM_DOWN</option><option value="start">MOD_FPI_SLIDER_PRO_ANIM_START</option><option value="end">MOD_FPI_SLIDER_PRO_ANIM_END</option><option value="zoom">MOD_FPI_SLIDER_PRO_ANIM_ZOOM</option></field>
+<field name="l_z_index_mobile" type="number" label="l_z_index_mobile" class="fpi-responsive-storage" min="0" max="1000"/>
+<field name="l_weight_mobile" type="list" label="l_weight_mobile" class="fpi-responsive-storage"><option value="400">400</option><option value="500">500</option><option value="600">600</option><option value="700">700</option><option value="800">800</option><option value="900">900</option></field>
+<field name="l_line_height_mobile" type="number" label="l_line_height_mobile" class="fpi-responsive-storage" min="0.8" max="3" step="0.1"/>
+<field name="l_x_mobile" type="number" label="l_x_mobile" class="fpi-responsive-storage" min="0" max="100"/>
+<field name="l_y_mobile" type="number" label="l_y_mobile" class="fpi-responsive-storage" min="0" max="100"/>
+<field name="l_size_mobile" type="number" label="l_size_mobile" class="fpi-responsive-storage" min="0" max="200"/>
+<field name="l_color_mobile" type="text" label="l_color_mobile" class="fpi-responsive-storage"/>
+<field name="l_width_mobile" type="number" label="l_width_mobile" class="fpi-responsive-storage" min="0" max="2000"/>
+<field name="l_height_mobile" type="number" label="l_height_mobile" class="fpi-responsive-storage" min="0" max="2000"/>
+<field name="l_opacity_mobile" type="number" label="l_opacity_mobile" class="fpi-responsive-storage" min="0" max="100"/>
+<field name="l_rotate_mobile" type="number" label="l_rotate_mobile" class="fpi-responsive-storage" min="-180" max="180"/>
+<field name="l_padding_mobile" type="number" label="l_padding_mobile" class="fpi-responsive-storage" min="0" max="60"/>
+<field name="l_radius_mobile" type="number" label="l_radius_mobile" class="fpi-responsive-storage" min="0" max="100"/>
+<field name="l_background_mobile" type="text" label="l_background_mobile" class="fpi-responsive-storage"/>
+<field name="l_border_width_mobile" type="number" label="l_border_width_mobile" class="fpi-responsive-storage" min="0" max="20"/>
+<field name="l_border_color_mobile" type="text" label="l_border_color_mobile" class="fpi-responsive-storage"/>
+<field name="l_shadow_mobile" type="list" label="l_shadow_mobile" class="fpi-responsive-storage"><option value="none">None</option><option value="soft">Soft</option><option value="strong">Strong</option></field>
+<field name="l_delay_mobile" type="number" label="l_delay_mobile" class="fpi-responsive-storage" min="0" max="10000"/>
+<field name="l_anim_mobile" type="list" label="MOD_FPI_SLIDER_PRO_LAYER_ANIM" class="fpi-responsive-storage"><option value="none">MOD_FPI_SLIDER_PRO_ANIM_NONE</option><option value="fade">MOD_FPI_SLIDER_PRO_ANIM_FADE</option><option value="up">MOD_FPI_SLIDER_PRO_ANIM_UP</option><option value="down">MOD_FPI_SLIDER_PRO_ANIM_DOWN</option><option value="start">MOD_FPI_SLIDER_PRO_ANIM_START</option><option value="end">MOD_FPI_SLIDER_PRO_ANIM_END</option><option value="zoom">MOD_FPI_SLIDER_PRO_ANIM_ZOOM</option></field>
+</form></field>
+<field name="layer_editor" type="fpilayereditor" label="MOD_FPI_SLIDER_PRO_LAYER_EDITOR"/>
+</form></field>
+<field name="articles_slides_notice" type="note" label="MOD_FPI_SLIDER_PRO_ARTICLES_SLIDES_NOTICE_TITLE" description="MOD_FPI_SLIDER_PRO_ARTICLES_SLIDES_NOTICE_DESC" class="alert alert-info" showon="source_type:articles"/>
+</fieldset>
+
+<fieldset name="visual_design" label="MOD_FPI_SLIDER_PRO_VISUAL_DESIGN" addfieldpath="/modules/mod_fpi_slider_pro/fields">
+<field name="visual_engine" type="fpienginepreview" label="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE" default="cinematic_hero" description="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE_DESC"/>
+<field name="visual_skin" type="fpiskinpreview" label="MOD_FPI_SLIDER_PRO_VISUAL_SKIN" default="clean_minimal" showon="visual_engine!:legacy"/>
+<field name="visual_motion" type="list" label="MOD_FPI_SLIDER_PRO_VISUAL_MOTION" default="fade" showon="visual_engine!:legacy">
+<option value="fade">Fade</option><option value="slide">Slide</option><option value="zoom">Zoom</option><option value="parallax">Parallax</option><option value="morph">Morph</option><option value="3d">3D Motion</option>
+</field>
+<field name="visual_engine_note" type="note" label="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE_NOTE" description="MOD_FPI_SLIDER_PRO_VISUAL_ENGINE_NOTE_DESC" class="alert alert-info" showon="visual_engine!:legacy"/>
+</fieldset>
+
+
+
+<fieldset name="behavior" label="MOD_FPI_SLIDER_PRO_BEHAVIOR_TAB">
+<field name="autoplay" type="radio" label="MOD_FPI_SLIDER_PRO_AUTOPLAY" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="video_autoplay" type="radio" label="MOD_FPI_SLIDER_PRO_VIDEO_AUTOPLAY" description="MOD_FPI_SLIDER_PRO_VIDEO_AUTOPLAY_DESC" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="video_controls" type="radio" label="MOD_FPI_SLIDER_PRO_VIDEO_CONTROLS" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="video_muted" type="radio" label="MOD_FPI_SLIDER_PRO_VIDEO_MUTED" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="video_loop" type="radio" label="MOD_FPI_SLIDER_PRO_VIDEO_LOOP" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="speed" type="number" label="MOD_FPI_SLIDER_PRO_SPEED" default="5000" min="1000" max="30000" step="500"/>
+<field name="transition_speed" type="number" label="MOD_FPI_SLIDER_PRO_TRANSITION_SPEED" default="800" min="100" max="3000" step="100"/>
+<field name="animation" type="list" label="MOD_FPI_SLIDER_PRO_ANIMATION" default="fade"><option value="fade">MOD_FPI_SLIDER_PRO_ANIMATION_FADE</option><option value="slide">MOD_FPI_SLIDER_PRO_ANIMATION_SLIDE</option><option value="zoom">MOD_FPI_SLIDER_PRO_ANIMATION_ZOOM</option><option value="clip">MOD_FPI_SLIDER_PRO_ANIMATION_CLIP</option><option value="curtain">MOD_FPI_SLIDER_PRO_ANIMATION_CURTAIN</option><option value="flip">MOD_FPI_SLIDER_PRO_ANIMATION_FLIP</option></field>
+<field name="kenburns" type="radio" label="MOD_FPI_SLIDER_PRO_KENBURNS" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="hover_zoom" type="radio" label="MOD_FPI_SLIDER_PRO_HOVER_ZOOM" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="loop" type="radio" label="MOD_FPI_SLIDER_PRO_LOOP" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="random" type="radio" label="MOD_FPI_SLIDER_PRO_RANDOM" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="pause_on_hover" type="radio" label="MOD_FPI_SLIDER_PRO_PAUSE_HOVER" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="drag" type="radio" label="MOD_FPI_SLIDER_PRO_DRAG" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="mouse_parallax" type="radio" label="MOD_FPI_SLIDER_PRO_PARALLAX" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+</fieldset>
+
+
+
+<fieldset name="navigation" label="MOD_FPI_SLIDER_PRO_NAVIGATION_TAB">
+<field name="show_navigation" type="radio" label="MOD_FPI_SLIDER_PRO_SHOW_NAVIGATION" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="show_pagination" type="radio" label="MOD_FPI_SLIDER_PRO_SHOW_PAGINATION" default="1" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="pagination_type" type="list" label="MOD_FPI_SLIDER_PRO_PAGINATION_TYPE" default="dots" showon="show_pagination:1"><option value="dots">MOD_FPI_SLIDER_PRO_PAG_DOTS</option><option value="fraction">MOD_FPI_SLIDER_PRO_PAG_FRACTION</option><option value="thumbnails">MOD_FPI_SLIDER_PRO_PAG_THUMBS</option></field>
+<field name="show_progress" type="radio" label="MOD_FPI_SLIDER_PRO_SHOW_PROGRESS" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="show_playpause" type="radio" label="MOD_FPI_SLIDER_PRO_SHOW_PLAYPAUSE" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="show_fullscreen" type="radio" label="MOD_FPI_SLIDER_PRO_SHOW_FULLSCREEN" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="mousewheel" type="radio" label="MOD_FPI_SLIDER_PRO_MOUSEWHEEL" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="nav_style" type="list" label="MOD_FPI_SLIDER_PRO_NAV_STYLE" default="glass"><option value="glass">MOD_FPI_SLIDER_PRO_NAV_GLASS</option><option value="solid">MOD_FPI_SLIDER_PRO_NAV_SOLID</option><option value="minimal">MOD_FPI_SLIDER_PRO_NAV_MINIMAL</option><option value="square">MOD_FPI_SLIDER_PRO_NAV_SQUARE</option></field>
+<field name="pagination_style" type="list" label="MOD_FPI_SLIDER_PRO_PAG_STYLE" default="dots"><option value="dots">MOD_FPI_SLIDER_PRO_PAG_STYLE_DOTS</option><option value="pill">MOD_FPI_SLIDER_PRO_PAG_STYLE_PILL</option><option value="line">MOD_FPI_SLIDER_PRO_PAG_STYLE_LINE</option><option value="numbers">MOD_FPI_SLIDER_PRO_PAG_STYLE_NUMBERS</option></field>
+</fieldset>
+
+<fieldset name="seo" label="MOD_FPI_SLIDER_PRO_SEO_TAB">
+<field name="seo_jsonld" type="radio" label="MOD_FPI_SLIDER_PRO_SEO_JSONLD" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="seo_og" type="radio" label="MOD_FPI_SLIDER_PRO_SEO_OG" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+</fieldset>
+
+<fieldset name="tools" label="MOD_FPI_SLIDER_PRO_TOOLS_TAB" addfieldpath="/modules/mod_fpi_slider_pro/fields">
+<field name="fpitools" type="fpitools" label="MOD_FPI_SLIDER_PRO_TOOLS_LABEL"/>
+</fieldset>
+
+<fieldset name="advanced">
+<field name="amp_support" type="radio" label="MOD_FPI_SLIDER_PRO_AMP_SUPPORT" description="MOD_FPI_SLIDER_PRO_AMP_SUPPORT_DESC" default="0" class="btn-group btn-group-yesno"><option value="1">JYES</option><option value="0">JNO</option></field>
+<field name="custom_css" type="textarea" label="MOD_FPI_SLIDER_PRO_CUSTOM_CSS" rows="5" filter="raw" description="MOD_FPI_SLIDER_PRO_CUSTOM_CSS_DESC"/>
+<field name="layout" type="modulelayout" label="JFIELD_ALT_LAYOUT_LABEL" default="_:default"/>
+<field name="moduleclass_sfx" type="textarea" label="COM_MODULES_FIELD_MODULECLASS_SFX_LABEL" rows="3"/>
+<field name="cache" type="list" label="COM_MODULES_FIELD_CACHING_LABEL" default="1"><option value="1">JGLOBAL_USE_GLOBAL</option><option value="0">COM_MODULES_FIELD_VALUE_NOCACHING</option></field>
+<field name="cache_time" type="number" label="COM_MODULES_FIELD_CACHE_TIME_LABEL" default="900"/>
+</fieldset>
+</fields>
+</config>
+</extension>

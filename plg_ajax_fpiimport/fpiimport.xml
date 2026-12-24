@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="ajax" method="upgrade">
+    <name>plg_ajax_fpiimport</name>
+    <author>Seyed Abdolrashid Hosseini</author>
+    <creationDate>November 2026</creationDate>
+    <copyright>(C) 2026 Fasle Paeiz Iranian</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>13.1.0</version>
+    <description>FPI Slider Pro Import/Export transport for Joomla com_ajax, backed by the shared FPI Slider Pro library.</description>
+    <files>
+        <filename plugin="fpiimport">fpiimport.php</filename>
+        <folder>language</folder>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.mod_fpi_slider_pro.ini</language>
+        <language tag="en-GB">en-GB/en-GB.mod_fpi_slider_pro.sys.ini</language>
+        <language tag="fa-IR">fa-IR/fa-IR.mod_fpi_slider_pro.ini</language>
+        <language tag="fa-IR">fa-IR/fa-IR.mod_fpi_slider_pro.sys.ini</language>
+    </languages>
+</extension>

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "mod_fpi_slider_pro",
+  "version": "13.1.1",
+  "description": "FPI Slider Pro frontend and administrator assets",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "mod_fpi_slider_pro.style",
+      "type": "style",
+      "uri": "mod_fpi_slider_pro/css/fpi-slider-pro.css",
+      "version": "13.1.1"
+    },
+    {
+      "name": "mod_fpi_slider_pro.script",
+      "type": "script",
+      "uri": "mod_fpi_slider_pro/js/fpi-slider-pro.js",
+      "attributes": {
+        "defer": true
+      },
+      "version": "13.1.1"
+    },
+    {
+      "name": "mod_fpi_slider_pro.layer-editor-style",
+      "type": "style",
+      "uri": "mod_fpi_slider_pro/css/fpi-layer-editor.css",
+      "version": "13.1.1"
+    },
+    {
+      "name": "mod_fpi_slider_pro.layer-editor-script",
+      "type": "script",
+      "uri": "mod_fpi_slider_pro/js/fpi-layer-editor.js",
+      "attributes": {
+        "defer": true
+      },
+      "version": "13.1.1"
+    },
+    {
+      "name": "mod_fpi_slider_pro.admin-fields",
+      "type": "script",
+      "uri": "mod_fpi_slider_pro/js/fpi-admin-fields.js",
+      "attributes": {
+        "defer": true
+      },
+      "version": "13.1.1"
+    },
+    {
+      "name": "mod_fpi_slider_pro.backup-tools",
+      "type": "script",
+      "uri": "mod_fpi_slider_pro/js/fpi-backup-tools.js",
+      "attributes": {
+        "defer": true
+      },
+      "dependencies": [
+        "core",
+        "messages"
+      ],
+      "version": "13.1.1"
+    },
+    {
+      "name": "mod_fpi_slider_pro.visual-engines",
+      "type": "style",
+      "uri": "mod_fpi_slider_pro/css/fpi-visual-engines.css",
+      "version": "13.1.1"
+    },
+    {
+      "name": "mod_fpi_slider_pro.visual-engines-script",
+      "type": "script",
+      "uri": "mod_fpi_slider_pro/js/fpi-visual-engines.js",
+      "attributes": {
+        "defer": true
+      },
+      "version": "13.1.1"
+    }
+  ]
+}
