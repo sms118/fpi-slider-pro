@@ -79,6 +79,9 @@ $visualEngine = (string) $params->get('visual_engine', 'cinematic_hero');
 if ($visualEngine !== 'legacy' && class_exists('\\FpiSliderPro\\Site\\Visual\\EngineRenderer')) {
     $visualSkin = (string) $params->get('visual_skin', 'dark_luxury');
     $visualMotion = (string) $params->get('visual_motion', 'fade');
+    $engineSettingsRaw = (string) $params->get('engine_settings', '{}');
+    $engineSettings = strlen($engineSettingsRaw) <= 32768 ? json_decode($engineSettingsRaw, true) : [];
+    if (!is_array($engineSettings)) { $engineSettings = []; }
     echo \FpiSliderPro\Site\Visual\EngineRenderer::render(
         $slides,
         $visualEngine,
@@ -115,6 +118,7 @@ if ($visualEngine !== 'legacy' && class_exists('\\FpiSliderPro\\Site\\Visual\\En
             'maxWidth' => (int) $params->get('engine_max_width', 0),
             'objectFit' => (string) $params->get('object_fit', 'cover'),
             'mediaEdge' => (string) $params->get('media_edge', 'none'),
+            'engineSettings' => $engineSettings,
         ]
     );
     return;
