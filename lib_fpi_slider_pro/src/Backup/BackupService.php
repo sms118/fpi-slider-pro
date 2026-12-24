@@ -480,6 +480,8 @@ final class BackupService
             $responsiveModel = LayerModel::migrateLegacyLayer($layer);
             $clean[] = [
                 'l_responsive' => LayerModel::encode($responsiveModel),
+                'l_group' => is_scalar($layer['l_group'] ?? null) && preg_match('/^fpi-group-[a-z0-9-]{1,48}$/i', (string) $layer['l_group']) ? strtolower((string) $layer['l_group']) : '',
+                'l_group_name' => $this->text($layer['l_group_name'] ?? '', 64),
                 'l_type' => in_array($this->text($layer['l_type'] ?? 'text', 20), ['text', 'heading', 'button', 'image', 'video', 'shape'], true) ? $this->text($layer['l_type'] ?? 'text', 20) : 'text',
                 'l_content' => $this->richLayerText($layer['l_content'] ?? ''),
                 'l_link' => $this->url($layer['l_link'] ?? ''),
