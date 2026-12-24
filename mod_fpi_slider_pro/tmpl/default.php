@@ -85,7 +85,12 @@ if ($visualEngine !== 'legacy' && class_exists('\\FpiSliderPro\\Site\\Visual\\En
         $visualSkin,
         $visualMotion,
         $mid,
-        ['autoplay' => (bool) $params->get('autoplay', 1), 'speed' => (int) $params->get('speed', 5000)]
+        [
+            'autoplay' => (bool) $params->get('autoplay', 1),
+            'speed' => (int) $params->get('speed', 5000),
+            'pauseOnHover' => (bool) $params->get('pause_on_hover', 1),
+            'videoAutoplay' => (bool) $params->get('video_autoplay', 0),
+        ]
     );
     return;
 }
