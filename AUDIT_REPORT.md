@@ -25,6 +25,7 @@
 - The package installer now copies the complete administrator language files from the installed module language directory. It no longer relies on the plugin's older, incomplete duplicate language files.
 - Module output caching is pinned to Joomla's `itemid` mode, and the module installer migrates existing instances away from unsafe/shared cache modes. This keeps cached article output separated by menu item and authorised view levels.
 - Visual engine, skin and motion validation now uses the shared registries instead of a second hard-coded list in the renderer.
+- The module administrator form now exposes a schema-driven settings panel for all 12 engines. Values are retained per engine when switching engines, stored in the `engine_settings` JSON parameter, and normalized against the shared allowlist during rendering and Import/Export.
 
 ### Front-end behavior
 - The new visual engines now receive the existing video controls, mute, loop and autoplay settings.
@@ -33,11 +34,12 @@
 - The autoplay minimum now matches the module field's 1000 ms minimum; non-looping carousels stop at the ends.
 - Scroll-layout engines can autoplay, while reduced-motion users no longer get invisible animated layers.
 - The random setting is applied to the slide collection.
+- Per-engine layout controls now feed renderer CSS variables/classes for spacing, visible card count, split ratio and image side, image focus/ratio, overlay strength, coverflow depth/rotation/stretch, Bento columns/featured span, thumbnail sizing/position, gallery background/zoom, story numbering/progress, video controls/mute and portfolio card metadata.
 - Multi-layer resizing uses the active responsive device's position and dimensions rather than desktop-only legacy values.
 
 ## Remaining work — do not treat as completed
 
-1. **Engine-specific settings UI:** `EngineSchemaRegistry` currently defines per-engine settings, but those settings are not yet exposed as a complete administrator control panel and fully applied by every renderer.
+1. **Engine-specific settings verification:** the administrator control panel, per-engine JSON persistence, import/export normalization and renderer mappings are now implemented at source level. Browser verification is still required for every setting/engine combination; any setting that does not visibly affect its intended renderer must be corrected before release.
 2. **Persistent layer groups:** multi-selection and group movement/resizing are editor-session operations. Named, persisted groups and full group transforms are not implemented.
 3. **Runtime verification:** install and update the package on a clean Joomla 6 site with PHP 8.2/8.3; test site/admin rendering, all 12 engines, all 6 skins, all motion modes, responsive breakpoints, video providers, ACL, CSRF, import/export and uninstall/update behavior.
 4. **Automated/runtime checks:** all five JavaScript files passed V8 compilation checks; all four XML manifests passed tag-balance checks; the Joomla asset JSON parsed successfully; CSS braces/parentheses balanced; and all 41 PHP files passed a delimiter-balance scan and direct-access-guard inventory. A source scan across all 41 PHP files also found no `eval`, `exec`, `shell_exec`, `system`, `passthru`, `proc_open`, `popen`, `unserialize`, `base64_decode`, or direct `$_GET`/`$_POST`/`$_REQUEST`/`$_FILES`/`$_COOKIE` reads; file operations are limited to installer maintenance and the bounded request stream. These checks are not a substitute for `php -l` or a full XML parser. PHP lint, Joomla runtime installation, and browser interaction tests have not been run in this environment.
