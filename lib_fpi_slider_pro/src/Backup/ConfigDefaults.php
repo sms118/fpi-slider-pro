@@ -25,6 +25,7 @@ final class ConfigDefaults
             'visual_engine' => 'cinematic_hero',
             'visual_skin' => 'dark_luxury',
             'visual_motion' => 'fade',
+            'engine_settings' => '{}',
             'height_mode' => 'fixed',
             'height' => '500',
             'height_tablet' => '400',
