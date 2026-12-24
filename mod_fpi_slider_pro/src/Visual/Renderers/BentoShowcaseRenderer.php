@@ -8,7 +8,7 @@ final class BentoShowcaseRenderer extends AbstractRenderer
         $media = $this->media($slide, $index);
         $copy = $this->copy($slide);
         $body = '<div class="fpi-engine-media-wrap">'.$media.'</div>'.$copy;
-        $extra = 'is-featured' ;
+        $extra = $index === 0 ? 'is-featured' : '';
         return $this->article($body, $index, $total, $extra);
     }
 }
