@@ -7,8 +7,7 @@ final class EditorialSplitRenderer extends AbstractRenderer
     {
         $media = $this->media($slide, $index);
         $copy = $this->copy($slide);
-        $body = '<div class="fpi-engine-media-wrap">'.$media.'</div>'.$copy;
-        $extra = '' ;
-        return $this->article($body, $index, $total, $extra);
+        $body = '<div class="fpi-editorial-layout"><div class="fpi-engine-media-wrap fpi-editorial-artwork">'.$media.'</div><div class="fpi-editorial-copy">'.$copy.'</div></div>';
+        return $this->article($body, $index, $total, 'fpi-editorial-item');
     }
 }
