@@ -240,7 +240,7 @@
   root.querySelectorAll('[data-layer-action="duplicate"],[data-layer-action="remove"],[data-layer-order]').forEach(button=>button.disabled=rows.length===0);
   rows.forEach((row,index)=>{
    const kind=value(row,'l_type')||'text';const title=layerTitle(row,index);
-   const pick=document.createElement('button');pick.type='button';pick.className='btn btn-sm btn-outline-secondary';pick.textContent=(index+1)+'. '+title;pick.setAttribute('aria-pressed',row===active?'true':'false');pick.dataset.layerIndex=String(index);list.appendChild(pick);
+   const pick=document.createElement('button');pick.type='button';pick.className='btn btn-sm btn-outline-secondary';pick.textContent='↕ '+(index+1)+'. '+title;pick.setAttribute('aria-pressed',row===active?'true':'false');pick.setAttribute('aria-roledescription',root.dataset.language?.toLowerCase().startsWith('fa')?'لایه قابل جابه‌جایی':'Draggable layer');pick.draggable=true;pick.dataset.layerSortHandle='1';pick.dataset.layerIndex=String(index);list.appendChild(pick);
    const node=document.createElement('div');
    node.className='fpi-layer-editor__preview-layer';
    node.dataset.kind=kind;
@@ -449,6 +449,14 @@
   while(cursor!==targetIndex){const next=cursor+step;swapLayerValues(rows[cursor],rows[next]);cursor=next;}
   root._activeLayerRow=rows[targetIndex];refresh(root);
  };
+ const moveLayerToIndex=(root,sourceIndex,targetIndex)=>{
+  const slide=findSlide(root);const rows=layerRows(slide);
+  if(!Number.isInteger(sourceIndex)||!Number.isInteger(targetIndex)||sourceIndex<0||targetIndex<0||sourceIndex>=rows.length||targetIndex>=rows.length||sourceIndex===targetIndex)return;
+  const step=targetIndex<sourceIndex?-1:1;let cursor=sourceIndex;
+  while(cursor!==targetIndex){const next=cursor+step;swapLayerValues(rows[cursor],rows[next]);cursor=next;}
+  root._activeLayerRow=rows[targetIndex];root._fpiDraggingLayerIndex=null;refresh(root);
+  root.querySelector('[data-layer-list] [data-layer-index="'+targetIndex+'"]')?.focus();
+ };
  const findLayerAddControl=(slide)=>{
   if(!slide)return null;
   const manager=slide.querySelector('.fpi-layer-manager');
@@ -492,6 +500,37 @@
   const device=e.target.closest&&e.target.closest('button[data-device]');
   if(device){const root=editorOf(device);if(!root)return;const stage=root.querySelector('.fpi-layer-editor__stage');if(!stage)return;stage.dataset.device=device.dataset.device;root.querySelectorAll('.fpi-layer-editor__devices [data-device]').forEach(button=>button.setAttribute('aria-pressed',button===device?'true':'false'));refresh(root);return;}
   const pick=e.target.closest&&e.target.closest('[data-layer-index]');if(!pick)return;const root=editorOf(pick);if(!root)return;const rows=layerRows(findSlide(root));const index=Number(pick.dataset.layerIndex);const selected=rows[index];if(selected){root._activeLayerRow=selected;refresh(root);if(pick.matches('button'))root.querySelector('[data-layer-list] button[data-layer-index="'+index+'"]')?.focus();}
+ });
+ let draggedLayerButton=null;
+ document.addEventListener('dragstart',e=>{
+  const pick=e.target.closest&&e.target.closest('[data-layer-sort-handle]');
+  if(!pick)return;
+  const root=editorOf(pick);if(!root)return;
+  draggedLayerButton=pick;root._fpiDraggingLayerIndex=Number(pick.dataset.layerIndex);
+  pick.classList.add('is-layer-dragging');
+  if(e.dataTransfer){e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',String(root._fpiDraggingLayerIndex));}
+ });
+ document.addEventListener('dragover',e=>{
+  const target=e.target.closest&&e.target.closest('[data-layer-sort-handle]');
+  if(!target||!draggedLayerButton)return;
+  const root=editorOf(target);if(!root||root!==editorOf(draggedLayerButton))return;
+  e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect='move';
+  root.querySelectorAll('[data-layer-sort-handle].is-layer-drop-target').forEach(item=>item.classList.remove('is-layer-drop-target'));
+  target.classList.add('is-layer-drop-target');
+ });
+ document.addEventListener('drop',e=>{
+  const target=e.target.closest&&e.target.closest('[data-layer-sort-handle]');
+  if(!target||!draggedLayerButton)return;
+  const root=editorOf(target);if(!root||root!==editorOf(draggedLayerButton))return;
+  e.preventDefault();
+  const sourceIndex=Number(root._fpiDraggingLayerIndex);
+  const targetIndex=Number(target.dataset.layerIndex);
+  moveLayerToIndex(root,sourceIndex,targetIndex);
+  draggedLayerButton=null;
+ });
+ document.addEventListener('dragend',()=>{
+  if(draggedLayerButton){const root=editorOf(draggedLayerButton);draggedLayerButton.classList.remove('is-layer-dragging');if(root){root._fpiDraggingLayerIndex=null;root.querySelectorAll('[data-layer-sort-handle].is-layer-drop-target').forEach(item=>item.classList.remove('is-layer-drop-target'));}}
+  draggedLayerButton=null;
  });
  let action=null;
  document.addEventListener('pointerdown',e=>{
