@@ -32,3 +32,7 @@
 .fpi-layer-editor__layer-list [data-layer-sort-handle]{cursor:grab;touch-action:pan-y;}
 .fpi-layer-editor__layer-list [data-layer-sort-handle].is-layer-dragging{opacity:.45;cursor:grabbing;}
 .fpi-layer-editor__layer-list [data-layer-sort-handle].is-layer-drop-target{outline:2px dashed #2563eb;outline-offset:2px;background:#dbeafe;color:#1e3a8a;}
+
+/* Direct text editing inside the selected layer preview */
+.fpi-layer-editor__preview-layer .fpi-slider-pro__layer[contenteditable="true"]{outline:2px dashed var(--fpi-accent,#2563eb);outline-offset:3px;cursor:text;user-select:text;-webkit-user-select:text;white-space:pre-wrap;}
+.fpi-layer-editor__preview-layer .fpi-slider-pro__layer[contenteditable="true"]:focus{outline-style:solid;}
