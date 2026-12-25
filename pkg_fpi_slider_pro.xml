@@ -3,12 +3,12 @@
     <name>pkg_fpi_slider_pro</name>
     <packagename>fpi_slider_pro</packagename>
     <php_minimum>8.2.0</php_minimum>
-    <version>13.1.4</version>
+    <version>13.1.5</version>
     <creationDate>December 2026</creationDate>
     <author>Seyed Abdolrashid Hosseini</author>
     <authorEmail>dev@fpi7.ir</authorEmail>
     <authorUrl>https://fpi7.ir</authorUrl>
-    <description>FPI Slider Pro 13.1.4 hardened visual-engine architecture package: shared library, responsive module and dedicated Ajax Import/Export plugin.</description>
+    <description>FPI Slider Pro 13.1.5 hardened visual-engine architecture package: shared library, responsive module and dedicated Ajax Import/Export plugin.</description>
     <scriptfile>script.php</scriptfile>
     <files>
         <file type="library" id="lib_fpi_slider_pro">lib_fpi_slider_pro.zip</file>
