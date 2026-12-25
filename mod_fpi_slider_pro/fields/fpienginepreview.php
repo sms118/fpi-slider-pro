@@ -8,6 +8,15 @@ class JFormFieldFpienginepreview extends FormField
     protected $type = 'Fpienginepreview';
     protected function getInput()
     {
+        $wa = \Joomla\CMS\Factory::getApplication()->getDocument()->getWebAssetManager();
+        $mediaBase = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/') . '/media/mod_fpi_slider_pro';
+        $wa->registerAndUseScript(
+            'mod_fpi_slider_pro.admin-fields',
+            $mediaBase . '/js/fpi-admin-fields.js?v=13.1.5',
+            [],
+            ['defer' => true]
+        );
+
         $items = [
             'cinematic_hero'=>['Cinematic Hero','تصویر تمام‌عرض و تیتر سینمایی','hero'],
             'editorial_split'=>['Editorial Split','تقسیم تصویر و محتوای تحریریه‌ای','split'],
