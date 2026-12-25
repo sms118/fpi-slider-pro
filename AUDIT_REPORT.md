@@ -101,3 +101,26 @@ Changes are being written to the dedicated audit branch and read back from GitHu
 - These are source-level contract corrections. Browser visual verification is still outstanding.
 
 - A follow-up engine-to-renderer check found that the normalized per-engine video control and mute settings were used for the outer carousel data attributes but the individual renderer still received the original nested JSON map. This could leave external iframe embed URLs with the global controls/mute values. The renderer now receives the normalized active-engine settings and effective video control/mute values before generating local video and provider iframe markup.
+
+
+## Strict whole-project follow-up — 10 additional defects fixed
+
+The following findings were confirmed against the current source tree and corrected on the audit branch:
+
+1. **Module installer PHP parse error:** the module installer script contained a doubled namespace separator in a `catch` clause (`\\Throwable`), which is invalid PHP syntax and can abort module installation/update. Corrected to the fully-qualified `\Throwable` name.
+2. **Import/Export CSRF transport mismatch:** the browser sent Joomla's session-bound token in `X-CSRF-Token` with a JSON body, while the plugin only called `Session::checkToken('post')`, which reads the form POST token field. The plugin now validates the session token from the expected header with `hash_equals`, retaining the form-token fallback.
+3. **Structured data omitted by new engines:** the new-engine branch returned before the legacy template's JSON-LD output. JSON-LD is now emitted before invoking the new renderer; the payload is already encoded with the JSON_HEX flags.
+4. **Inactive slides remained keyboard-focusable:** `aria-hidden` alone does not remove descendants from sequential keyboard navigation. The visual-engine runtime now synchronizes `inert` with active state, while keeping all scroll-layout cards available.
+5. **Desktop mouse dragging missing:** the visual-engine pointer handler previously accepted only touch and pen. It now supports primary-button mouse dragging and pointer capture, without starting drags from links or controls.
+6. **Backup numeric validation incomplete:** several accepted legacy numeric parameters (slides-per-view, spacing, overlay opacity, typography dimensions/weight and radius) bypassed the import bounds map. Added explicit bounds and decimal normalization.
+7. **Backup enum/boolean validation incomplete:** legacy layout/design/theme/divider/alignment/button values were copied as arbitrary scalars, and `shadow` was not normalized as a boolean. Added strict allowlists and boolean normalization.
+8. **Administrator translations became stale after updates:** the package installer copied administrator language files only when missing, so package-owned files never received updated strings. Installer-owned files are now refreshed atomically; pre-existing administrator-managed translations remain untouched.
+9. **Desktop layer opacity was overridden by entrance animation:** normal inline `opacity` loses to the active CSS animation keyframes. Layer opacity now uses `filter: opacity()` consistently on desktop, tablet and mobile.
+10. **Video Showcase ignored its controls setting:** its renderer appended a `controls` attribute unconditionally after the shared media renderer had applied `show_controls`. It now adds only its presentation class and preserves the actual controls decision.
+
+### Verification boundary
+
+- GitHub read-after-write checks confirmed the corrected source patterns and the current audit-branch head.
+- The visual-engine JavaScript passed V8 syntax compilation after the pointer/accessibility changes.
+- The corrected PHP catch-clause form was independently checked with PHP 8.4 syntax parsing.
+- These checks do **not** substitute for running `php -l` across every PHP file, Joomla 6 installation/update/uninstall, database integration, or browser interaction tests. Those runtime checks remain outstanding.
