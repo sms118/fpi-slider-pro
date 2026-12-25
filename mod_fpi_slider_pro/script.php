@@ -48,6 +48,7 @@ return new class () implements InstallerScriptInterface {
                 ->where($db->quoteName('client_id') . ' = 0');
             $db->setQuery($query);
 
+            $updates = [];
             foreach ($db->loadObjectList() as $row) {
                 $params = json_decode((string) ($row->params ?? ''), true);
                 if (!is_array($params) || ($params['cachemode'] ?? 'itemid') === 'itemid') {
@@ -56,14 +57,34 @@ return new class () implements InstallerScriptInterface {
 
                 // Itemid mode includes the active menu item and authorised view levels in Joomla's cache key.
                 $params['cachemode'] = 'itemid';
-                $encoded = json_encode($params, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-                $update = $db->getQuery(true)
-                    ->update($db->quoteName('#__modules'))
-                    ->set($db->quoteName('params') . ' = ' . $db->quote($encoded))
-                    ->where($db->quoteName('id') . ' = ' . (int) $row->id)
-                    ->where($db->quoteName('module') . ' = ' . $db->quote('mod_fpi_slider_pro'))
-                    ->where($db->quoteName('client_id') . ' = 0');
-                $db->setQuery($update)->execute();
+                $updates[] = [
+                    'id' => (int) $row->id,
+                    'params' => json_encode($params, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR),
+                ];
+            }
+
+            if ($updates === []) {
+                return;
+            }
+
+            // Keep the migration atomic: never leave only some module instances converted.
+            $db->transactionStart();
+            try {
+                foreach ($updates as $item) {
+                    $update = $db->getQuery(true)
+                        ->update($db->quoteName('#__modules'))
+                        ->set($db->quoteName('params') . ' = :params')
+                        ->where($db->quoteName('id') . ' = :id')
+                        ->where($db->quoteName('module') . ' = ' . $db->quote('mod_fpi_slider_pro'))
+                        ->where($db->quoteName('client_id') . ' = 0')
+                        ->bind(':params', $item['params'], ParameterType::STRING)
+                        ->bind(':id', $item['id'], ParameterType::INTEGER);
+                    $db->setQuery($update)->execute();
+                }
+                $db->transactionCommit();
+            } catch (\\Throwable $exception) {
+                $db->transactionRollback();
+                throw $exception;
             }
         } catch (\Throwable $exception) {
             Log::add('FPI Slider Pro cache-mode migration could not be completed: ' . $exception->getMessage(), Log::WARNING, 'fpi_slider');
