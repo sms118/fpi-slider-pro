@@ -1,4 +1,4 @@
-name: Build and validate FPI Slider Pro 13.1.7 packages
+name: Build and validate FPI Slider Pro 13.1.8 packages
 
 on:
   push:
@@ -19,6 +19,27 @@ jobs:
           set -euo pipefail
           find mod_fpi_slider_pro lib_fpi_slider_pro plg_ajax_fpiimport -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l script.php
+      - name: Validate cache-busting asset versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, xml.etree.ElementTree as ET
+          root = pathlib.Path('mod_fpi_slider_pro')
+          manifest = ET.parse(root / 'mod_fpi_slider_pro.xml').getroot()
+          package = ET.parse(pathlib.Path('pkg_fpi_slider_pro.xml')).getroot()
+          module_version = manifest.findtext('version')
+          package_version = package.findtext('version')
+          source = (root / 'mod_fpi_slider_pro.php').read_text()
+          match = re.search(r"\\$assetVersion\\s*=\\s*'([^']+)'", source)
+          if not match or match.group(1) != module_version or package_version != module_version:
+              raise SystemExit(f'Asset/package version mismatch: module={module_version}, package={package_version}, assets={match.group(1) if match else None}')
+          for field in ['fpienginepreview.php', 'fpiskinpreview.php']:
+              content = (root / 'fields' / field).read_text()
+              if f'?v={module_version}' not in content:
+                  raise SystemExit(f'Admin asset cache version is stale in {field}')
+          print(f'Cache-busting versions match module/package {module_version}')
+          PY
       - name: Validate Joomla asset registry and referenced files
         shell: bash
         run: |
@@ -50,11 +71,11 @@ jobs:
           cd ..
           cp pkg_fpi_slider_pro.xml script.php dist/
           cd dist
-          zip -q FPI_SLIDER_PRO_13.1.7_PACKAGE.zip pkg_fpi_slider_pro.xml script.php mod_fpi_slider_pro.zip lib_fpi_slider_pro.zip plg_ajax_fpiimport.zip
+          zip -q FPI_SLIDER_PRO_13.1.8_PACKAGE.zip pkg_fpi_slider_pro.xml script.php mod_fpi_slider_pro.zip lib_fpi_slider_pro.zip plg_ajax_fpiimport.zip
       - name: Publish downloadable build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: FPI-Slider-Pro-13.1.7-Joomla6
+          name: FPI-Slider-Pro-13.1.8-Joomla6
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 90
