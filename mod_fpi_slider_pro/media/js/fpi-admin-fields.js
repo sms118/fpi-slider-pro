@@ -13,7 +13,8 @@
     };
 
     const engineInput = function () {
-        return document.getElementById('jform_params_visual_engine');
+        return document.querySelector('.fpi-engine-picker input[type="radio"]:checked')
+            || document.getElementById('jform_params_visual_engine');
     };
 
     const renderEngineSettings = function (root) {
@@ -107,7 +108,7 @@
     });
 
     document.addEventListener('change', function (event) {
-        if (event.target && event.target.id === 'jform_params_visual_engine') {
+        if (event.target && ((event.target.matches && event.target.matches('.fpi-engine-picker input[type="radio"]')) || event.target.id === 'jform_params_visual_engine')) {
             document.querySelectorAll('[data-fpi-engine-settings]').forEach(renderEngineSettings);
         }
     });
