@@ -113,9 +113,17 @@ final class EngineRenderer
         $effectClass = $effectClasses ? ' ' . implode(' ', $effectClasses) : '';
         $html = '<section id="' . self::e($id) . '" class="fpi-visual-engine fpi-engine-height-' . self::e($heightMode) . ' fpi-engine-edge-' . self::e($mediaEdge) . ' fpi-engine-' . self::e($engine) . ' fpi-skin-' . self::e($skin) . ' fpi-motion-' . self::e($motion) . ' fpi-nav-style-' . self::e($navStyle) . ' fpi-pagination-style-' . self::e($paginationStyle) . self::settingClasses($engineSettings) . $effectClass . '" style="' . self::e($style) . '" data-fpi-engine="' . self::e($engine) . '" data-autoplay="' . ($autoplay ? '1' : '0') . '" data-speed="' . $speed . '" data-pause-on-hover="' . ($pauseOnHover ? '1' : '0') . '" data-video-autoplay="' . ($videoAutoplay ? '1' : '0') . '" data-video-controls="' . ($videoControls ? '1' : '0') . '" data-video-muted="' . ($videoMuted ? '1' : '0') . '" data-video-loop="' . ($videoLoop ? '1' : '0') . '" data-loop="' . ($loop ? '1' : '0') . '" data-drag="' . ($drag ? '1' : '0') . '" data-mousewheel="' . ($mousewheel ? '1' : '0') . '"' . self::settingAttributes($engineSettings) . ' aria-roledescription="carousel">';
         $html .= '<div class="fpi-engine-track" data-fpi-track>';
+        // Pass the normalized current-engine settings into each renderer. The
+        // renderers build native video/iframe markup before the browser runtime
+        // applies data attributes, so they must receive the effective controls.
+        $renderOptions = $options;
+        $renderOptions['engineSettings'] = $engineSettings;
+        $renderOptions['videoControls'] = $videoControls;
+        $renderOptions['videoMuted'] = $videoMuted;
+
         foreach ($slides as $i => $slide) {
             if (!is_array($slide)) continue;
-            $html .= self::renderSlide($slide, $engine, (int)$i, count($slides), $options);
+            $html .= self::renderSlide($slide, $engine, (int)$i, count($slides), $renderOptions);
         }
         $html .= '</div>';
         if (($engine === 'thumbnail_gallery' || ($showPagination && $paginationType === 'thumbnails')) && count($slides) > 1) {

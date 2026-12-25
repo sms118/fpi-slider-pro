@@ -99,3 +99,5 @@ Changes are being written to the dedicated audit branch and read back from GitHu
 - Removed `visible_slides` from the Coverflow and Horizontal Cards schemas because their current render/CSS contracts do not consume that value. This prevents the administrator UI from exposing controls that silently do nothing; Horizontal Cards retains its explicit `card_width` control.
 - The Horizontal Cards `peek` off-state previously only changed scroll padding, which did not prevent the next card from remaining partially visible. It now expands each card to the available track width when peek is disabled.
 - These are source-level contract corrections. Browser visual verification is still outstanding.
+
+- A follow-up engine-to-renderer check found that the normalized per-engine video control and mute settings were used for the outer carousel data attributes but the individual renderer still received the original nested JSON map. This could leave external iframe embed URLs with the global controls/mute values. The renderer now receives the normalized active-engine settings and effective video control/mute values before generating local video and provider iframe markup.
