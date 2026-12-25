@@ -1,5 +1,21 @@
 # FPI Slider Pro Changelog
 
+## 13.1.2 — 2026-12-25
+- Hardened Import/Export CSRF validation for the JSON request header while retaining the Joomla form-token fallback.
+- Tightened backup import validation for numeric ranges, enums, booleans and malformed non-scalar values.
+- Fixed package/module installer exception syntax and made cache-mode migration transactional with rollback.
+- Made administrator language-file updates atomic for package-owned files while preserving pre-existing unowned translations.
+- Corrected JSON-LD output on the visual-engine rendering path.
+- Improved accessibility by removing inactive slides from keyboard tab order.
+- Fixed desktop mouse dragging and pointer capture for visual-engine sliders.
+- Corrected responsive layer opacity so entrance animations no longer override configured opacity.
+- Preserved per-video controls configuration in the Video Showcase renderer.
+- Hardened media URL and iframe embed handling, CSS sanitization, layer-editor DOM output and Import/Export response handling.
+- Corrected package language ownership/cleanup and avoided deleting administrator paths not owned by the extension.
+- Added SQL/installer transaction safeguards and tightened media field type filters.
+- Fixed repeated pagination event registration and validated frontend/admin JavaScript syntax.
+- Consolidated the 12 engine renderers and six skin registries with shared configuration normalization.
+
 ## 13.1.1
 - Fixed Web Asset Manager paths for CSS and JavaScript stored in nested media folders.
 - Fixed visual-engine initialization for single-slide modules and added progressive fallback for the first slide.
@@ -7,6 +23,7 @@
 - Kept the selected values in Joomla module parameters and retained the independent engine/skin model.
 
 # FPI Slider Pro 13.1.0
+
 
 ## Visual engine foundation
 - Added independent server-rendered layouts for 12 display engines.
