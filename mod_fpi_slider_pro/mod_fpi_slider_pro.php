@@ -5,6 +5,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ModuleHelper;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Language\Text;
+use Joomla\CMS\Uri\Uri;
 
 $validatorFile = JPATH_LIBRARIES . '/fpi_slider_pro/src/Security/UrlValidator.php';
 $modelFile = JPATH_LIBRARIES . '/fpi_slider_pro/src/Responsive/LayerModel.php';
@@ -62,33 +63,35 @@ try {
     if (!$isAmp) {
         $wa = $app->getDocument()->getWebAssetManager();
 
-        // Check the required STYLE assets, not only the base script. A script can
-        // already be registered independently while this extension's styles are
-        // still absent; skipping the registry in that case leaves the frontend
-        // markup completely unstyled.
-        $requiredAssets = [
-            ['style', 'mod_fpi_slider_pro.style'],
-            ['style', 'mod_fpi_slider_pro.visual-engines'],
-            ['script', 'mod_fpi_slider_pro.script'],
-            ['script', 'mod_fpi_slider_pro.visual-engines-script'],
-        ];
-        foreach ($requiredAssets as [$assetType, $assetName]) {
-            if (!$wa->assetExists($assetType, $assetName)) {
-                $wa->getRegistry()->addExtensionRegistryFile('mod_fpi_slider_pro');
-                break;
-            }
-        }
+        // Register frontend assets from their installed media paths directly.
+        // Modules are not auto-discovered by Joomla's asset registry, and a
+        // missing/invalid joomla.asset.json must never leave the slider unstyled.
+        // Uri::root(true) also preserves installations in a subdirectory.
+        $mediaBase = rtrim(Uri::root(true), '/') . '/media/mod_fpi_slider_pro';
+        $assetVersion = '13.1.4';
 
-        // Fail visibly in the administrator log if Joomla could not register
-        // the extension stylesheet; do not silently render an unstyled slider.
-        if (!$wa->assetExists('style', 'mod_fpi_slider_pro.style')) {
-            Log::add('FPI Slider Pro base stylesheet is not registered by the Web Asset Manager.', Log::ERROR, 'fpi_slider');
-        }
-        $wa->useStyle('mod_fpi_slider_pro.style');
-        $wa->useScript('mod_fpi_slider_pro.script');
+        $wa->registerAndUseStyle(
+            'mod_fpi_slider_pro.direct-style',
+            $mediaBase . '/css/fpi-slider-pro.css?v=' . $assetVersion
+        );
+        $wa->registerAndUseScript(
+            'mod_fpi_slider_pro.direct-script',
+            $mediaBase . '/js/fpi-slider-pro.js?v=' . $assetVersion,
+            [],
+            ['defer' => true]
+        );
+
         if ($params->get('visual_engine', 'cinematic_hero') !== 'legacy') {
-            $wa->useStyle('mod_fpi_slider_pro.visual-engines');
-            $wa->useScript('mod_fpi_slider_pro.visual-engines-script');
+            $wa->registerAndUseStyle(
+                'mod_fpi_slider_pro.direct-visual-engines',
+                $mediaBase . '/css/fpi-visual-engines.css?v=' . $assetVersion
+            );
+            $wa->registerAndUseScript(
+                'mod_fpi_slider_pro.direct-visual-engines-script',
+                $mediaBase . '/js/fpi-visual-engines.js?v=' . $assetVersion,
+                [],
+                ['defer' => true]
+            );
         }
 
         $css = $helper->sanitizeCss((string) $params->get('custom_css', ''));
