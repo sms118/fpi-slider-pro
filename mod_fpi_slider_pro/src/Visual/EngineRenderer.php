@@ -214,7 +214,38 @@ final class EngineRenderer
         return $attributes;
     }
 
-    private static function safeMedia(string $url): string { return self::safeUrl($url); }
+    private static function safeMedia(string $url): string
+    {
+        $validated = self::safeUrl($url);
+        if ($validated === '') {
+            return '';
+        }
+
+        $parts = parse_url($validated);
+        if ($parts === false) {
+            return '';
+        }
+
+        if (isset($parts['scheme'])) {
+            return $validated;
+        }
+
+        $path = (string) ($parts['path'] ?? '');
+        if ($path === '') {
+            return '';
+        }
+
+        $resolved = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/') . '/' . ltrim($path, '/');
+        if (isset($parts['query'])) {
+            $resolved .= '?' . $parts['query'];
+        }
+        if (isset($parts['fragment'])) {
+            $resolved .= '#' . $parts['fragment'];
+        }
+
+        return $resolved;
+    }
+
     private static function safeUrl(string $url): string
     {
         return \FpiSliderPro\Library\Security\UrlValidator::validateMedia($url);
