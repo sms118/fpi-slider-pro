@@ -1,5 +1,11 @@
 # FPI Slider Pro Changelog
 
+## 13.1.3 — 2026-12-25
+- Fixed frontend Web Asset Manager registry loading to verify required stylesheet assets instead of checking only the base JavaScript asset; this prevents the slider from rendering as unstyled stacked content when a script is already registered.
+- Added explicit error logging when the base stylesheet is still unavailable after registry loading.
+- Bumped Web Asset Manager asset versions to 13.1.3 to invalidate stale browser/proxy CSS caches.
+
+
 ## 13.1.2 — 2026-12-25
 - Hardened Import/Export CSRF validation for the JSON request header while retaining the Joomla form-token fallback.
 - Tightened backup import validation for numeric ranges, enums, booleans and malformed non-scalar values.
