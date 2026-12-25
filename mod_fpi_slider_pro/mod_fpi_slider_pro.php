@@ -62,10 +62,27 @@ try {
     if (!$isAmp) {
         $wa = $app->getDocument()->getWebAssetManager();
 
-        // Module asset registries are not loaded automatically by Joomla.
-        // Load the extension registry once, then enable its declared assets.
-        if (!$wa->assetExists('script', 'mod_fpi_slider_pro.script')) {
-            $wa->getRegistry()->addExtensionRegistryFile('mod_fpi_slider_pro');
+        // Check the required STYLE assets, not only the base script. A script can
+        // already be registered independently while this extension's styles are
+        // still absent; skipping the registry in that case leaves the frontend
+        // markup completely unstyled.
+        $requiredAssets = [
+            ['style', 'mod_fpi_slider_pro.style'],
+            ['style', 'mod_fpi_slider_pro.visual-engines'],
+            ['script', 'mod_fpi_slider_pro.script'],
+            ['script', 'mod_fpi_slider_pro.visual-engines-script'],
+        ];
+        foreach ($requiredAssets as [$assetType, $assetName]) {
+            if (!$wa->assetExists($assetType, $assetName)) {
+                $wa->getRegistry()->addExtensionRegistryFile('mod_fpi_slider_pro');
+                break;
+            }
+        }
+
+        // Fail visibly in the administrator log if Joomla could not register
+        // the extension stylesheet; do not silently render an unstyled slider.
+        if (!$wa->assetExists('style', 'mod_fpi_slider_pro.style')) {
+            Log::add('FPI Slider Pro base stylesheet is not registered by the Web Asset Manager.', Log::ERROR, 'fpi_slider');
         }
         $wa->useStyle('mod_fpi_slider_pro.style');
         $wa->useScript('mod_fpi_slider_pro.script');
