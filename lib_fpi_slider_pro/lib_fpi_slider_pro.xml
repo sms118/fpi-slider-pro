@@ -3,12 +3,12 @@
     <name>lib_fpi_slider_pro</name>
     <libraryname>fpi_slider_pro</libraryname>
     <author>Seyed Abdolrashid Hosseini</author>
-    <creationDate>November 2026</creationDate>
+    <creationDate>December 2026</creationDate>
     <copyright>(C) 2026 Fasle Paeiz Iranian</copyright>
     <license>GNU General Public License version 2 or later</license>
     <php_minimum>8.2.0</php_minimum>
     <targetplatform name="joomla" version="6.0" />
-    <version>13.1.1</version>
+    <version>13.1.2</version>
     <description>Shared domain model, validation and backup services for FPI Slider Pro.</description>
     <namespace path="src">FpiSliderPro\Library</namespace>
     <files>
