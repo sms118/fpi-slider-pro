@@ -186,7 +186,9 @@ abstract class AbstractRenderer implements RendererInterface
             if ($size > 0) { $style .= 'font-size:' . $size . 'px;'; }
             if ($width > 0) { $style .= 'width:' . $width . 'px;'; }
             if ($height > 0) { $style .= 'height:' . $height . 'px;'; }
-            if ($opacity < 1) { $style .= 'opacity:' . $opacity . ';'; }
+            // Keep the layer's configured opacity independent from the entrance
+            // animation, whose keyframes also animate the CSS opacity property.
+            if ($opacity < 1) { $style .= 'filter:opacity(' . $opacity . ');'; }
             if ($rotate !== 0) { $style .= 'rotate:' . $rotate . 'deg;'; }
             if ($padding > 0) { $style .= 'padding:' . $padding . 'px;'; }
             if ($radius > 0) { $style .= 'border-radius:' . $radius . 'px;'; }
