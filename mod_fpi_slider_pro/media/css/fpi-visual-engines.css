@@ -267,7 +267,7 @@
 .fpi-visual-engine.fpi-setting-no-category .fpi-portfolio-category,.fpi-visual-engine.fpi-setting-no-project-meta .fpi-portfolio-index{display:none}
 
 .fpi-visual-engine.fpi-setting-no-center-mode .fpi-engine-track{justify-content:flex-start}
-.fpi-visual-engine.fpi-setting-no-peek .fpi-engine-track{scroll-padding-inline:0}
+.fpi-visual-engine.fpi-setting-no-peek .fpi-engine-track{scroll-padding-inline:0}.fpi-engine-horizontal_cards.fpi-setting-no-peek .fpi-engine-slide{flex-basis:calc(100% - 48px)}
 .fpi-engine-coverflow_3d .fpi-engine-slide.is-prev{transform:translateX(calc(-65% + var(--fpi-engine-stretch,0px))) rotateY(var(--fpi-engine-rotation,32deg)) scale(calc(.86 - var(--fpi-engine-modifier,2)*.04))}
 .fpi-engine-coverflow_3d .fpi-engine-slide.is-next{transform:translateX(calc(65% - var(--fpi-engine-stretch,0px))) rotateY(calc(-1 * var(--fpi-engine-rotation,32deg))) scale(calc(.86 - var(--fpi-engine-modifier,2)*.04))}
 .fpi-engine-thumbnail_gallery .fpi-thumbnail-nav{gap:var(--fpi-engine-thumb-gap,8px)}
