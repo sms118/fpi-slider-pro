@@ -26,13 +26,15 @@ class JFormFieldFpiskinpreview extends FormField
         $value = (string) ($this->value ?: 'dark_luxury');
         $id = 'fpi-skins-' . preg_replace('/[^a-z0-9_-]/i', '', $this->id);
         $html = '<div class="fpi-visual-picker fpi-skin-picker" id="'.htmlspecialchars($id, ENT_QUOTES, 'UTF-8').'">';
-        $html .= '<input type="hidden" name="'.htmlspecialchars($this->name, ENT_QUOTES, 'UTF-8').'" id="'.htmlspecialchars($this->id, ENT_QUOTES, 'UTF-8').'" value="'.htmlspecialchars($value, ENT_QUOTES, 'UTF-8').'">';
+        $html .= '<input type="hidden" data-fpi-field-marker="1" value="'.htmlspecialchars($value, ENT_QUOTES, 'UTF-8').'">';
         foreach ($items as $key=>$item) {
             $active = $key === $value ? ' is-active' : '';
-            $html .= '<button type="button" class="fpi-visual-choice'.$active.'" data-value="'.$key.'" aria-pressed="'.($key === $value ? 'true' : 'false').'">';
+            $radioId = $id . '-' . $key;
+            $html .= '<label class="fpi-visual-choice'.$active.'" for="'.htmlspecialchars($radioId, ENT_QUOTES, 'UTF-8').'">';
+            $html .= '<input class="fpi-visual-choice__input" type="radio" name="'.htmlspecialchars($this->name, ENT_QUOTES, 'UTF-8').'" id="'.htmlspecialchars($radioId, ENT_QUOTES, 'UTF-8').'" value="'.htmlspecialchars($key, ENT_QUOTES, 'UTF-8').'"'.($key === $value ? ' checked' : '').'>';
             $html .= '<span class="fpi-skin-art" style="--skin-bg:'.$item[2].';--skin-accent:'.$item[3].';--skin-text:'.$item[4].'"><i></i><b></b><em></em></span>';
-            $html .= '<strong>'.$item[0].'</strong><small>'.$item[1].'</small></button>';
+            $html .= '<strong>'.$item[0].'</strong><small>'.$item[1].'</small></label>';
         }
-        return $html . '<style>.fpi-skin-art{height:86px;display:block;position:relative;overflow:hidden;border-radius:8px;background:var(--skin-bg);border:1px solid #8993a333}.fpi-skin-art i{position:absolute;left:9%;top:20%;width:55%;height:9px;background:var(--skin-text);border-radius:4px;box-shadow:0 15px 0 color-mix(in srgb,var(--skin-text) 55%,transparent)}.fpi-skin-art b{position:absolute;left:9%;bottom:15%;width:26%;height:13px;border-radius:7px;background:var(--skin-accent)}.fpi-skin-art em{position:absolute;right:9%;top:12%;width:25%;height:76%;border-radius:7px;background:color-mix(in srgb,var(--skin-accent) 25%,var(--skin-bg));border:1px solid color-mix(in srgb,var(--skin-accent) 65%,transparent)}</style></div>';
+        return $html . '<style>.fpi-visual-choice{display:block;cursor:pointer}.fpi-visual-choice__input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.fpi-visual-choice:has(.fpi-visual-choice__input:checked){border:2px solid #536fce;padding:8px;box-shadow:0 0 0 3px #536fce20}.fpi-visual-choice:focus-within{outline:2px solid var(--focus,#536fce);outline-offset:2px}.fpi-skin-art{height:86px;display:block;position:relative;overflow:hidden;border-radius:8px;background:var(--skin-bg);border:1px solid #8993a333}.fpi-skin-art i{position:absolute;left:9%;top:20%;width:55%;height:9px;background:var(--skin-text);border-radius:4px;box-shadow:0 15px 0 color-mix(in srgb,var(--skin-text) 55%,transparent)}.fpi-skin-art b{position:absolute;left:9%;bottom:15%;width:26%;height:13px;border-radius:7px;background:var(--skin-accent)}.fpi-skin-art em{position:absolute;right:9%;top:12%;width:25%;height:76%;border-radius:7px;background:color-mix(in srgb,var(--skin-accent) 25%,var(--skin-bg));border:1px solid color-mix(in srgb,var(--skin-accent) 65%,transparent)}</style></div>';
     }
 }
