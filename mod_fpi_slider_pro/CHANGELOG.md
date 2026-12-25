@@ -1,3 +1,11 @@
+# FPI Slider Pro 13.1.7 — Joomla-relative media URL resolution
+
+- Fixed the shared visual-engine media resolver: Joomla-relative media paths such as `images/slides/photo.jpg` are now resolved against `Uri::root(true)` instead of the current frontend route.
+- Preserves Joomla subdirectory installations and query/fragment suffixes while retaining the existing URL validation and rejecting unsafe paths.
+- Applied the same root-relative resolution to visual-engine thumbnail media URLs.
+- This addresses a shared rendering failure that can affect both custom slides and Joomla article images when their media fields contain relative paths.
+- Static PHP syntax and package checks run in CI; verify actual image responses in the target Joomla site after installation.
+
 # FPI Slider Pro 13.1.6 — Native engine and skin selection
 
 - Replaced JavaScript-only visual picker buttons with native named radio controls styled as selectable cards. Selection updates the actual Joomla form field and is submitted by the browser without depending on a click handler.
