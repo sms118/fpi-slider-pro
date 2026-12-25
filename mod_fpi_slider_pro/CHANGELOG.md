@@ -1,3 +1,10 @@
+# FPI Slider Pro 13.1.8 — Frontend asset cache invalidation
+
+- Corrected a missed release-version update: frontend CSS/JavaScript URLs had remained pinned to `v=13.1.4` while the visual-engine styles and scripts had changed in later releases. Browsers could therefore keep serving stale assets after upgrading the package.
+- Updated frontend and administrator picker asset URLs to `v=13.1.8`.
+- Added CI validation requiring the package, module and cache-busting asset versions to match.
+- This is a concrete deployment/cache defect; it does not by itself prove the live frontend rendering issue is resolved. Joomla runtime and browser network verification remain necessary.
+
 # FPI Slider Pro 13.1.7 — Joomla-relative media URL resolution
 
 - Fixed the shared visual-engine media resolver: Joomla-relative media paths such as `images/slides/photo.jpg` are now resolved against `Uri::root(true)` instead of the current frontend route.
