@@ -424,28 +424,28 @@ final class BackupService
                 'button_text' => $this->text($slide['button_text'] ?? '', 100),
                 'delay' => max(0, min(30000, $this->number($slide['delay'] ?? 0))),
                 'slide_object_fit' => in_array(($slide['slide_object_fit'] ?? ''), ['cover', 'contain'], true) ? $slide['slide_object_fit'] : '',
-                'slide_overlay_use_custom' => in_array(strtolower((string) ($slide['slide_overlay_use_custom'] ?? '0')), ['1', 'true', 'yes', 'on'], true) ? '1' : '0',
-                'slide_overlay_color' => in_array(strtolower((string) ($slide['slide_overlay_use_custom'] ?? '0')), ['1', 'true', 'yes', 'on'], true) && preg_match('/^#[0-9a-f]{6}$/i', (string) ($slide['slide_overlay_color'] ?? '')) ? strtolower((string) $slide['slide_overlay_color']) : '',
+                'slide_overlay_use_custom' => $this->isTruthy($slide['slide_overlay_use_custom'] ?? false) ? '1' : '0',
+                'slide_overlay_color' => $this->isTruthy($slide['slide_overlay_use_custom'] ?? false) ? $this->hexColor($slide['slide_overlay_color'] ?? '') : '',
                 'slide_overlay_opacity' => ($slide['slide_overlay_opacity'] ?? '') !== '' ? max(0, min(90, $this->number($slide['slide_overlay_opacity']))) : '',
                 'slide_content_position' => in_array(($slide['slide_content_position'] ?? ''), ['top-start','top-center','top-end','middle-start','middle-center','middle-end','bottom-start','bottom-center','bottom-end'], true) ? $slide['slide_content_position'] : '',
                 'slide_text_align' => in_array(($slide['slide_text_align'] ?? ''), ['start','center','end'], true) ? $slide['slide_text_align'] : '',
                 'slide_button_style' => in_array(($slide['slide_button_style'] ?? ''), ['solid','outline','rounded'], true) ? $slide['slide_button_style'] : '',
-                'slide_button_use_custom' => in_array(strtolower((string) ($slide['slide_button_use_custom'] ?? '0')), ['1','true','yes','on'], true) ? '1' : '0',
-                'slide_button_bg' => in_array(strtolower((string) ($slide['slide_button_use_custom'] ?? '0')), ['1','true','yes','on'], true) && preg_match('/^#[0-9a-f]{6}$/i', (string) ($slide['slide_button_bg'] ?? '')) ? strtolower((string) $slide['slide_button_bg']) : '',
-                'slide_button_text_color' => in_array(strtolower((string) ($slide['slide_button_use_custom'] ?? '0')), ['1','true','yes','on'], true) && preg_match('/^#[0-9a-f]{6}$/i', (string) ($slide['slide_button_text_color'] ?? '')) ? strtolower((string) $slide['slide_button_text_color']) : '',
-                'slide_button_border_color' => in_array(strtolower((string) ($slide['slide_button_use_custom'] ?? '0')), ['1','true','yes','on'], true) && preg_match('/^#[0-9a-f]{6}$/i', (string) ($slide['slide_button_border_color'] ?? '')) ? strtolower((string) $slide['slide_button_border_color']) : '',
-                'slide_button_hover_bg' => in_array(strtolower((string) ($slide['slide_button_use_custom'] ?? '0')), ['1','true','yes','on'], true) && preg_match('/^#[0-9a-f]{6}$/i', (string) ($slide['slide_button_hover_bg'] ?? '')) ? strtolower((string) $slide['slide_button_hover_bg']) : '',
+                'slide_button_use_custom' => $this->isTruthy($slide['slide_button_use_custom'] ?? false) ? '1' : '0',
+                'slide_button_bg' => $this->isTruthy($slide['slide_button_use_custom'] ?? false) ? $this->hexColor($slide['slide_button_bg'] ?? '') : '',
+                'slide_button_text_color' => $this->isTruthy($slide['slide_button_use_custom'] ?? false) ? $this->hexColor($slide['slide_button_text_color'] ?? '') : '',
+                'slide_button_border_color' => $this->isTruthy($slide['slide_button_use_custom'] ?? false) ? $this->hexColor($slide['slide_button_border_color'] ?? '') : '',
+                'slide_button_hover_bg' => $this->isTruthy($slide['slide_button_use_custom'] ?? false) ? $this->hexColor($slide['slide_button_hover_bg'] ?? '') : '',
                 'slide_button_radius' => in_array(strtolower((string) ($slide['slide_button_use_custom'] ?? '0')), ['1','true','yes','on'], true) && ($slide['slide_button_radius'] ?? '') !== '' && is_numeric($slide['slide_button_radius']) ? max(0, min(60, (int) $slide['slide_button_radius'])) : '',
                 'slide_button_font_size' => in_array(strtolower((string) ($slide['slide_button_use_custom'] ?? '0')), ['1','true','yes','on'], true) && ($slide['slide_button_font_size'] ?? '') !== '' && is_numeric($slide['slide_button_font_size']) ? max(10, min(32, (int) $slide['slide_button_font_size'])) : '',
                 'slide_button_padding_y' => in_array(strtolower((string) ($slide['slide_button_use_custom'] ?? '0')), ['1','true','yes','on'], true) && ($slide['slide_button_padding_y'] ?? '') !== '' && is_numeric($slide['slide_button_padding_y']) ? max(4, min(30, (int) $slide['slide_button_padding_y'])) : '',
                 'slide_button_padding_x' => in_array(strtolower((string) ($slide['slide_button_use_custom'] ?? '0')), ['1','true','yes','on'], true) && ($slide['slide_button_padding_x'] ?? '') !== '' && is_numeric($slide['slide_button_padding_x']) ? max(8, min(60, (int) $slide['slide_button_padding_x'])) : '',
-                'slide_title_color_custom' => in_array(strtolower((string) ($slide['slide_title_color_custom'] ?? '0')), ['1','true','yes','on'], true) ? '1' : '0',
-                'slide_title_color' => in_array(strtolower((string) ($slide['slide_title_color_custom'] ?? '0')), ['1','true','yes','on'], true) && preg_match('/^#[0-9a-f]{6}$/i', (string) ($slide['slide_title_color'] ?? '')) ? strtolower((string) $slide['slide_title_color']) : '',
+                'slide_title_color_custom' => $this->isTruthy($slide['slide_title_color_custom'] ?? false) ? '1' : '0',
+                'slide_title_color' => $this->isTruthy($slide['slide_title_color_custom'] ?? false) ? $this->hexColor($slide['slide_title_color'] ?? '') : '',
                 'slide_title_size' => ($slide['slide_title_size'] ?? '') !== '' && is_numeric($slide['slide_title_size']) ? max(8, min(120, (int) $slide['slide_title_size'])) : '',
-                'slide_content_color_custom' => in_array(strtolower((string) ($slide['slide_content_color_custom'] ?? '0')), ['1','true','yes','on'], true) ? '1' : '0',
-                'slide_content_color' => in_array(strtolower((string) ($slide['slide_content_color_custom'] ?? '0')), ['1','true','yes','on'], true) && preg_match('/^#[0-9a-f]{6}$/i', (string) ($slide['slide_content_color'] ?? '')) ? strtolower((string) $slide['slide_content_color']) : '',
+                'slide_content_color_custom' => $this->isTruthy($slide['slide_content_color_custom'] ?? false) ? '1' : '0',
+                'slide_content_color' => $this->isTruthy($slide['slide_content_color_custom'] ?? false) ? $this->hexColor($slide['slide_content_color'] ?? '') : '',
                 'slide_content_size' => ($slide['slide_content_size'] ?? '') !== '' && is_numeric($slide['slide_content_size']) ? max(8, min(80, (int) $slide['slide_content_size'])) : '',
-                'slide_title_weight' => in_array((string) ($slide['slide_title_weight'] ?? ''), ['400','500','600','700','800','900'], true) ? (string) $slide['slide_title_weight'] : '',
+                'slide_title_weight' => is_scalar($slide['slide_title_weight'] ?? null) && in_array((string) $slide['slide_title_weight'], ['400','500','600','700','800','900'], true) ? (string) $slide['slide_title_weight'] : '',
                 'slide_content_line_height' => ($slide['slide_content_line_height'] ?? '') !== '' && is_numeric($slide['slide_content_line_height']) ? max(1.1, min(2.5, (float) $slide['slide_content_line_height'])) : '',
                 'slide_content_max_width' => ($slide['slide_content_max_width'] ?? '') !== '' && is_numeric($slide['slide_content_max_width']) ? max(200, min(1400, (int) $slide['slide_content_max_width'])) : '',
                 'slide_title_size_tablet' => ($slide['slide_title_size_tablet'] ?? '') !== '' && is_numeric($slide['slide_title_size_tablet']) ? max(8, min(120, (int) $slide['slide_title_size_tablet'])) : '',
@@ -607,6 +607,23 @@ final class BackupService
             return substr($value, $start, $length);
         }
         return implode('', array_slice($characters, $start, $length));
+    }
+
+    /** Normalize untrusted boolean-like values without array/object casts. */
+    private function isTruthy($value): bool
+    {
+        return is_scalar($value) && in_array(strtolower(trim((string) $value)), ['1', 'true', 'yes', 'on'], true);
+    }
+
+    /** Return a strict six-digit hex color or an empty string. */
+    private function hexColor($value): string
+    {
+        if (!is_scalar($value)) {
+            return '';
+        }
+
+        $candidate = (string) $value;
+        return preg_match('/^#[0-9a-f]{6}$/i', $candidate) ? strtolower($candidate) : '';
     }
 
     private function number($value, int $default = 0): int
