@@ -258,10 +258,10 @@ final class BackupService
                     $value = [];
                 }
                 $cleanSettings = [];
-                foreach (\\FpiSliderPro\\Library\\Visual\\EngineSchemaRegistry::all() as $engineId => $schema) {
+                foreach (\FpiSliderPro\Library\Visual\EngineSchemaRegistry::all() as $engineId => $schema) {
                     $engineValues = $value[$engineId] ?? [];
                     if (is_array($engineValues)) {
-                        $cleanSettings[$engineId] = \\FpiSliderPro\\Library\\Visual\\EngineSchemaRegistry::normalizeFromSchema($schema, $engineValues);
+                        $cleanSettings[$engineId] = \FpiSliderPro\Library\Visual\EngineSchemaRegistry::normalizeFromSchema($schema, $engineValues);
                     }
                 }
                 $clean[$key] = json_encode($cleanSettings, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
