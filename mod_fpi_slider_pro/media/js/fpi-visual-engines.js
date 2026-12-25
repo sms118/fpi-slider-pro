@@ -77,14 +77,6 @@
         });
       });
 
-      root.querySelectorAll('[data-fpi-dot]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const index = Number.parseInt(button.dataset.fpiDot || '-1', 10);
-        if (Number.isInteger(index) && index >= 0 && index < slides.length) show(index);
-        start();
-      });
-    });
-
     root.querySelectorAll('[data-fpi-thumb]').forEach((button) => {
         const selected = Number.parseInt(button.dataset.fpiThumb || '-1', 10) === active;
         button.classList.toggle('is-active', selected);
@@ -155,6 +147,15 @@
       }
       syncActiveState();
     };
+
+    // Bind dot actions once; syncActiveState() runs on every slide change.
+    root.querySelectorAll('[data-fpi-dot]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const index = Number.parseInt(button.dataset.fpiDot || '-1', 10);
+        if (Number.isInteger(index) && index >= 0 && index < slides.length) show(index);
+        start();
+      });
+    });
 
     const move = (direction) => {
       const next = active + direction;
