@@ -1,3 +1,10 @@
+# FPI Slider Pro 13.1.5 — Administrator visual editor and picker activation
+
+- Fixed engine and skin cards that were rendered but inert: the custom administrator fields now explicitly register and load `fpi-admin-fields.js` in the module edit form.
+- Fixed the layer editor's fragile asset-registration condition. Its CSS and JavaScript are now registered independently and directly from the installed media paths, so an already-registered script cannot prevent the editor stylesheet from loading.
+- Added versioned administrator asset URLs to invalidate stale browser caches.
+- PHP syntax and package asset-path validation run in CI; live Joomla administrator interaction still requires runtime verification.
+
 # FPI Slider Pro 13.1.4 — Frontend asset loading fallback
 
 - Frontend CSS and JavaScript are now registered directly from the installed `/media/mod_fpi_slider_pro/` paths through Joomla WebAssetManager.
