@@ -21,6 +21,21 @@
     const loop = root.dataset.loop !== '0';
     const drag = root.dataset.drag !== '0';
     const progress = root.querySelector('[data-fpi-progress]');
+    const safeEmbedUrl = (raw) => {
+      try {
+        const url = new URL(raw, window.location.href);
+        const allowedHosts = new Set([
+          'www.youtube-nocookie.com',
+          'player.vimeo.com',
+          'www.aparat.com',
+          'www.namasha.com'
+        ]);
+        if (url.protocol !== 'https:' || !allowedHosts.has(url.hostname.toLowerCase()) || url.username || url.password) return '';
+        return url;
+      } catch (_error) {
+        return null;
+      }
+    };
     const playPauseButton = root.querySelector('[data-fpi-playpause]');
     let userPaused = false;
     let userRequestedPlay = false;
@@ -60,14 +75,14 @@
         slide.querySelectorAll('iframe[data-fpi-embed-src]').forEach((frame) => {
           if (current) {
             if (frame.dataset.fpiLoaded !== '1') {
-              try {
-                const embed = new URL(frame.dataset.fpiEmbedSrc, window.location.href);
+              const embed = safeEmbedUrl(frame.dataset.fpiEmbedSrc);
+              if (embed) {
                 embed.searchParams.set('autoplay', root.dataset.videoAutoplay === '1' ? '1' : '0');
                 frame.src = embed.toString();
                 frame.dataset.fpiLoaded = '1';
-              } catch (_error) {
-                frame.src = frame.dataset.fpiEmbedSrc;
-                frame.dataset.fpiLoaded = '1';
+              } else {
+                frame.removeAttribute('src');
+                delete frame.dataset.fpiLoaded;
               }
             }
           } else if (frame.dataset.fpiLoaded === '1') {
