@@ -2,14 +2,14 @@
 <extension type="module" client="site" method="upgrade">
 <name>mod_fpi_slider_pro</name>
 <author>Seyed Abdolrashid Hosseini</author>
-<creationDate>2026-11-27</creationDate>
+<creationDate>2026-12-25</creationDate>
 <copyright>(C) 2026 Fasle Paeiz Iranian. All rights reserved.</copyright>
 <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 <php_minimum>8.2.0</php_minimum>
 <targetplatform name="joomla" version="6.0" />
 <authorEmail>dev@fpi7.ir</authorEmail>
 <authorUrl>https://fpi7.ir</authorUrl>
-<version>13.1.1</version>
+<version>13.1.2</version>
 <description>
 <![CDATA[
 <div style="display:flex;align-items:center;gap:20px;padding:20px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:12px;color:#fff;margin-bottom:20px;">
@@ -76,8 +76,8 @@
     <div style="padding:20px;background:#fff;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);">
         <h4 style="margin:0 0 10px 0;color:#667eea;font-size:16px;">📦 Version Info</h4>
         <p style="margin:0;line-height:1.8;color:#555;">
-            <strong>Version:</strong> 13.1.1<br/>
-            <strong>Release Date:</strong> November 29, 2026<br/>
+            <strong>Version:</strong> 13.1.2<br/>
+            <strong>Release Date:</strong> December 25, 2026<br/>
             <strong>Joomla:</strong> 6.x<br/>
             <strong>PHP:</strong> 8.2+<br/>
             <strong>License:</strong> GNU GPL v2+
