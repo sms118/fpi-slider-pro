@@ -122,10 +122,6 @@ final class PlgAjaxFpiimport extends CMSPlugin implements SubscriberInterface
                 return $this->failure('BACKUP_SERVICE_UNAVAILABLE', Text::_('MOD_FPI_SLIDER_PRO_IMPORT_ERROR'));
             }
 
-            if (!class_exists(BackupService::class)) {
-                return $this->failure('BACKUP_SERVICE_UNAVAILABLE', Text::_('MOD_FPI_SLIDER_PRO_IMPORT_ERROR'));
-            }
-
             $container = Factory::getContainer();
             $service = new BackupService(
                 $app,
