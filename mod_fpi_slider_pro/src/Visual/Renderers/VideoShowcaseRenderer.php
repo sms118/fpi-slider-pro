@@ -9,7 +9,9 @@ final class VideoShowcaseRenderer extends AbstractRenderer
     {
         $media = $this->media($slide, $index);
         if (($slide['type'] ?? '') === 'video') {
-            $media = str_replace('<video class="fpi-engine-media"', '<video class="fpi-engine-media fpi-showcase-video" controls', $media);
+            // Preserve the controls decision made by AbstractRenderer::media().
+            // Appending controls here would override the per-engine show_controls setting.
+            $media = str_replace('<video class="fpi-engine-media"', '<video class="fpi-engine-media fpi-showcase-video"', $media);
         }
         $copy = $this->copy($slide);
         $body = '<div class="fpi-video-stage"><div class="fpi-engine-media-wrap fpi-video-frame">'.$media.'</div><div class="fpi-video-overlay">'.$copy.'</div></div>';
