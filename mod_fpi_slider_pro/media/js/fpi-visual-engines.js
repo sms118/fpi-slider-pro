@@ -57,6 +57,8 @@
         slide.classList.toggle('is-next', next);
         slide.classList.toggle('is-far', !current && !previous && !next);
         slide.setAttribute('aria-hidden', isScrollLayout ? 'false' : (current ? 'false' : 'true'));
+        // aria-hidden alone leaves descendants in the keyboard tab order.
+        slide.inert = !isScrollLayout && !current;
 
         slide.querySelectorAll('video').forEach((video) => {
           video.controls = root.dataset.videoControls !== '0';
@@ -200,9 +202,13 @@
 
     let pointerStart = null;
     root.addEventListener('pointerdown', (event) => {
-      if (!drag || isScrollLayout || !['touch', 'pen'].includes(event.pointerType)) return;
+      if (!drag || isScrollLayout || !['mouse', 'touch', 'pen'].includes(event.pointerType)) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
       if (event.target.closest('button, a, input, textarea, select, [data-fpi-thumb]')) return;
-      pointerStart = { x: event.clientX, y: event.clientY };
+      pointerStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+      if (event.pointerType === 'mouse' && root.setPointerCapture) {
+        try { root.setPointerCapture(event.pointerId); } catch (_error) {}
+      }
     }, { passive: true });
     root.addEventListener('pointerup', (event) => {
       if (!pointerStart) return;

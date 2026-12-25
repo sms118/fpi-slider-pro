@@ -83,7 +83,7 @@ return new class () implements InstallerScriptInterface {
                     $db->setQuery($update)->execute();
                 }
                 $db->transactionCommit();
-            } catch (\\Throwable $exception) {
+            } catch (\Throwable $exception) {
                 $db->transactionRollback();
                 throw $exception;
             }

@@ -91,7 +91,11 @@ final class PlgAjaxFpiimport extends CMSPlugin implements SubscriberInterface
             return $this->failure('PAYLOAD_TOO_LARGE', Text::_('MOD_FPI_SLIDER_PRO_FILE_TOO_LARGE'));
         }
 
-        if (!Session::checkToken('post')) {
+        // JSON requests do not populate Joomla's form-urlencoded POST token field.
+        // Validate the same session-bound token through the custom request header.
+        $headerToken = $input->server->getString('HTTP_X_CSRF_TOKEN', '');
+        $validHeaderToken = $headerToken !== '' && hash_equals(Session::getFormToken(), $headerToken);
+        if (!$validHeaderToken && !Session::checkToken('post')) {
             return $this->failure('INVALID_TOKEN', Text::_('JINVALID_TOKEN_NOTICE'));
         }
 

@@ -82,6 +82,10 @@ if ($visualEngine !== 'legacy' && class_exists('\\FpiSliderPro\\Site\\Visual\\En
     $engineSettingsRaw = (string) $params->get('engine_settings', '{}');
     $engineSettings = strlen($engineSettingsRaw) <= 32768 ? json_decode($engineSettingsRaw, true) : [];
     if (!is_array($engineSettings)) { $engineSettings = []; }
+    // The new renderer exits before the legacy template tail; emit its JSON-LD here.
+    if ($jsonLd !== '') {
+        echo '<script type="application/ld+json">' . $jsonLd . '</script>';
+    }
     echo \FpiSliderPro\Site\Visual\EngineRenderer::render(
         $slides,
         $visualEngine,

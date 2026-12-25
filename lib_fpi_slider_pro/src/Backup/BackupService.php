@@ -233,7 +233,7 @@ final class BackupService
 
         $booleanKeys = [
             'autoplay', 'video_autoplay', 'video_controls', 'video_muted', 'video_loop', 'loop', 'random',
-            'pause_on_hover', 'show_navigation', 'show_pagination', 'show_progress',
+            'pause_on_hover', 'show_navigation', 'show_pagination', 'show_progress', 'shadow',
             'show_playpause', 'show_fullscreen', 'drag', 'mousewheel', 'mouse_parallax', 'split_text',
             'kenburns', 'hover_zoom', 'amp_support', 'seo_jsonld', 'seo_og', 'article_show_text', 'article_show_link', 'cache',
         ];
@@ -300,6 +300,12 @@ final class BackupService
 
             $enumValues = [
                 'source_type' => ['custom', 'articles'],
+                'layout_mode' => ['slider', 'carousel', 'coverflow', 'vertical', 'stack', 'showcase'],
+                'design' => ['classic','minimal','hero','modern','magazine','neon','aurora','brutalism','cinematic','split','polaroid','luxury','swiss'],
+                'dark_mode' => ['auto', 'on', 'off'], 'font_mode' => ['inherit', 'system', 'custom'],
+                'divider' => ['none', 'wave', 'slant', 'curve'],
+                'content_position' => ['top-start','top-center','top-end','middle-start','middle-center','middle-end','bottom-start','bottom-center','bottom-end'],
+                'text_align' => ['start', 'center', 'end'], 'button_style' => ['solid', 'outline', 'rounded'],
                 'visual_engine' => ['legacy', 'cinematic_hero', 'editorial_split', 'product_showcase', 'coverflow_3d', 'bento_showcase', 'luxury_minimal', 'horizontal_cards', 'vertical_story', 'thumbnail_gallery', 'fullscreen_gallery', 'video_showcase', 'portfolio_slider'],
                 'visual_skin' => ['dark_luxury', 'clean_minimal', 'glass_modern', 'bold_editorial', 'corporate_premium', 'neon_creative'],
                 'visual_motion' => ['fade', 'slide', 'zoom', 'parallax', 'morph', 'three_d'],
@@ -325,22 +331,20 @@ final class BackupService
             }
 
             $numericBounds = [
-                'article_count' => [1, 20],
-                'article_text_length' => [20, 500],
-                'engine_max_width' => [0, 2400],
-                'speed' => [1000, 30000],
-                'transition_speed' => [100, 3000],
-                'height' => [180, 1600],
-                'height_tablet' => [160, 1200],
-                'height_mobile' => [140, 900],
+                'article_count' => [1, 20], 'article_text_length' => [20, 500],
+                'engine_max_width' => [0, 2400], 'speed' => [1000, 30000], 'transition_speed' => [100, 3000],
+                'height' => [180, 1600], 'height_tablet' => [160, 1200], 'height_mobile' => [140, 900],
+                'slides_per_view' => [1, 5], 'slides_per_view_tablet' => [1, 4], 'slides_per_view_mobile' => [1, 2],
+                'space_between' => [0, 80], 'space_between_tablet' => [0, 60], 'space_between_mobile' => [0, 40],
+                'overlay_opacity' => [0, 90], 'title_size' => [1.2, 6], 'description_size' => [0.75, 2],
+                'content_max_width' => [280, 1400], 'title_weight' => [300, 900], 'radius' => [0, 100],
             ];
             if (isset($numericBounds[$key])) {
                 if (is_scalar($value) && is_numeric($value)) {
                     [$minimum, $maximum] = $numericBounds[$key];
                     $number = max($minimum, min($maximum, (float) $value));
-                    $clean[$key] = (string) (in_array($key, ['slides_per_view', 'slides_per_view_tablet', 'slides_per_view_mobile'], true)
-                        ? round($number, 2)
-                        : (int) round($number));
+                    $decimalKeys = ['slides_per_view', 'slides_per_view_tablet', 'slides_per_view_mobile', 'title_size', 'description_size'];
+                    $clean[$key] = (string) (in_array($key, $decimalKeys, true) ? round($number, 2) : (int) round($number));
                 }
                 continue;
             }
