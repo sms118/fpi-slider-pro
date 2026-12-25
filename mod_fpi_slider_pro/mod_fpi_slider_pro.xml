@@ -136,10 +136,10 @@
 <form addfieldpath="/modules/mod_fpi_slider_pro/fields">
 <field name="title" type="text" label="MOD_FPI_SLIDER_PRO_SLIDE_TITLE"/>
 <field name="type" type="list" label="MOD_FPI_SLIDER_PRO_SLIDE_TYPE" default="image"><option value="image">MOD_FPI_SLIDER_PRO_TYPE_IMAGE</option><option value="video">MOD_FPI_SLIDER_PRO_TYPE_VIDEO</option><option value="text">MOD_FPI_SLIDER_PRO_TYPE_TEXT</option></field>
-<field name="image" type="media" label="MOD_FPI_SLIDER_PRO_SLIDE_IMAGE"/>
+<field name="image" type="media" types="images" label="MOD_FPI_SLIDER_PRO_SLIDE_IMAGE"/>
 <field name="image_alt" type="text" label="MOD_FPI_SLIDER_PRO_SLIDE_IMAGE_ALT"/>
 <field name="video" type="media" types="videos" preview="false" label="MOD_FPI_SLIDER_PRO_SLIDE_VIDEO" description="MOD_FPI_SLIDER_PRO_SLIDE_VIDEO_DESC" showon="type:video"/>
-<field name="video_poster" type="media" label="MOD_FPI_SLIDER_PRO_VIDEO_POSTER" description="MOD_FPI_SLIDER_PRO_VIDEO_POSTER_DESC" showon="type:video"/>
+<field name="video_poster" type="media" types="images" label="MOD_FPI_SLIDER_PRO_VIDEO_POSTER" description="MOD_FPI_SLIDER_PRO_VIDEO_POSTER_DESC" showon="type:video"/>
 <field name="video_url" type="url" label="MOD_FPI_SLIDER_PRO_SLIDE_VIDEO_URL" showon="type:video"/>
 <field name="content" type="editor" label="MOD_FPI_SLIDER_PRO_SLIDE_CONTENT" filter="safehtml" buttons="false"/>
 <field name="link" type="text" label="MOD_FPI_SLIDER_PRO_SLIDE_LINK"/>
@@ -184,7 +184,7 @@
 <field name="l_type" type="list" label="MOD_FPI_SLIDER_PRO_LAYER_TYPE" default="text"><option value="text">MOD_FPI_SLIDER_PRO_LAYER_TEXT</option><option value="heading">MOD_FPI_SLIDER_PRO_LAYER_HEADING</option><option value="button">MOD_FPI_SLIDER_PRO_LAYER_BUTTON</option><option value="image">MOD_FPI_SLIDER_PRO_LAYER_IMAGE</option><option value="video">MOD_FPI_SLIDER_PRO_LAYER_VIDEO</option><option value="shape">MOD_FPI_SLIDER_PRO_LAYER_SHAPE</option></field>
 <field name="l_content" type="editor" label="MOD_FPI_SLIDER_PRO_LAYER_CONTENT" filter="raw" buttons="true" hide="readmore"/>
 <field name="l_link" type="text" label="MOD_FPI_SLIDER_PRO_LAYER_LINK"/>
-<field name="l_image" type="media" label="MOD_FPI_SLIDER_PRO_LAYER_IMAGE_SRC" showon="l_type:image"/><field name="l_video" type="media" label="MOD_FPI_SLIDER_PRO_LAYER_VIDEO_SRC" showon="l_type:video"/>
+<field name="l_image" type="media" types="images" label="MOD_FPI_SLIDER_PRO_LAYER_IMAGE_SRC" showon="l_type:image"/><field name="l_video" type="media" types="videos" label="MOD_FPI_SLIDER_PRO_LAYER_VIDEO_SRC" showon="l_type:video"/>
 <field name="l_x" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_X" default="5" min="0" max="100" class="fpi-layer-storage"/>
 <field name="l_y" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_Y" default="10" min="0" max="100" class="fpi-layer-storage"/>
 <field name="l_z_index" type="number" label="MOD_FPI_SLIDER_PRO_LAYER_Z_INDEX" default="5" min="0" max="1000" class="fpi-layer-storage"/>
