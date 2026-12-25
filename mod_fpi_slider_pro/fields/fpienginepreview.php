@@ -34,12 +34,14 @@ class JFormFieldFpienginepreview extends FormField
         $value = (string) ($this->value ?: 'cinematic_hero');
         $id = 'fpi-engines-' . preg_replace('/[^a-z0-9_-]/i', '', $this->id);
         $html = '<div class="fpi-visual-picker fpi-engine-picker" id="'.htmlspecialchars($id, ENT_QUOTES, 'UTF-8').'">';
-        $html .= '<input type="hidden" name="'.htmlspecialchars($this->name, ENT_QUOTES, 'UTF-8').'" id="'.htmlspecialchars($this->id, ENT_QUOTES, 'UTF-8').'" value="'.htmlspecialchars($value, ENT_QUOTES, 'UTF-8').'">';
+        $html .= '<input type="hidden" data-fpi-field-marker="1" value="'.htmlspecialchars($value, ENT_QUOTES, 'UTF-8').'">';
         foreach ($items as $key=>$item) {
             $active = $key === $value ? ' is-active' : '';
-            $html .= '<button type="button" class="fpi-visual-choice'.$active.'" data-value="'.$key.'" aria-pressed="'.($key === $value ? 'true' : 'false').'">';
+            $radioId = $id . '-' . $key;
+            $html .= '<label class="fpi-visual-choice'.$active.'" for="'.htmlspecialchars($radioId, ENT_QUOTES, 'UTF-8').'">';
+            $html .= '<input class="fpi-visual-choice__input" type="radio" name="'.htmlspecialchars($this->name, ENT_QUOTES, 'UTF-8').'" id="'.htmlspecialchars($radioId, ENT_QUOTES, 'UTF-8').'" value="'.htmlspecialchars($key, ENT_QUOTES, 'UTF-8').'"'.($key === $value ? ' checked' : '').'>';
             $html .= '<span class="fpi-engine-art art-'.$item[2].'"><i></i><i></i><i></i><b></b></span>';
-            $html .= '<strong>'.$item[0].'</strong><small>'.$item[1].'</small></button>';
+            $html .= '<strong>'.$item[0].'</strong><small>'.$item[1].'</small></label>';
         }
         return $html . self::styles() . '</div>';
     }
@@ -47,9 +49,9 @@ class JFormFieldFpienginepreview extends FormField
     {
         return '<style>
         .fpi-visual-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px;margin:8px 0 18px;direction:inherit}
-        .fpi-visual-choice{min-width:0;text-align:start;padding:9px;border:1px solid #dce2eb;border-radius:13px;background:var(--body-bg,#fff);color:var(--body-color,#253047);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+        .fpi-visual-choice{display:block;min-width:0;text-align:start;padding:9px;border:1px solid #dce2eb;border-radius:13px;background:var(--body-bg,#fff);color:var(--body-color,#253047);cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
         .fpi-visual-choice:hover{transform:translateY(-3px);border-color:#8299c2;box-shadow:0 8px 22px #172b4d18}
-        .fpi-visual-choice.is-active{border:2px solid #536fce;padding:8px;box-shadow:0 0 0 3px #536fce20}
+        .fpi-visual-choice__input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.fpi-visual-choice:has(.fpi-visual-choice__input:checked){border:2px solid #536fce;padding:8px;box-shadow:0 0 0 3px #536fce20}.fpi-visual-choice:focus-within{outline:2px solid var(--focus,#536fce);outline-offset:2px}
         .fpi-visual-choice strong,.fpi-visual-choice small{display:block}.fpi-visual-choice strong{font-size:13px;margin:9px 2px 3px}.fpi-visual-choice small{font-size:11px;color:var(--body-color-muted,#778196);line-height:1.6;min-height:34px}
         .fpi-engine-art{height:86px;display:block;position:relative;overflow:hidden;border-radius:8px;background:linear-gradient(130deg,#17243d,#526b91)}
         .fpi-engine-art i,.fpi-engine-art b{position:absolute;display:block;border-radius:5px;background:#fff;box-shadow:0 3px 9px #0003}
