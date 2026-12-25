@@ -7,7 +7,7 @@
     <license>GNU General Public License version 2 or later</license>
     <php_minimum>8.2.0</php_minimum>
     <targetplatform name="joomla" version="6.0" />
-    <version>13.1.4</version>
+    <version>13.1.5</version>
     <description>FPI Slider Pro Import/Export transport for Joomla com_ajax, backed by the shared FPI Slider Pro library.</description>
     <files>
         <filename plugin="fpiimport">fpiimport.php</filename>
