@@ -7,6 +7,7 @@ use Joomla\CMS\Installer\InstallerAdapter;
 use Joomla\CMS\Installer\InstallerScriptInterface;
 use Joomla\CMS\Log\Log;
 use Joomla\CMS\Factory;
+use Joomla\Database\ParameterType;
 
 return new class () implements InstallerScriptInterface {
     public function preflight(string $type, InstallerAdapter $parent): bool { return true; }
