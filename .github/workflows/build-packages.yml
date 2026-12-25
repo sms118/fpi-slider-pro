@@ -1,4 +1,4 @@
-name: Build and validate FPI Slider Pro 13.1.4 packages
+name: Build and validate FPI Slider Pro 13.1.5 packages
 
 on:
   push:
@@ -50,11 +50,11 @@ jobs:
           cd ..
           cp pkg_fpi_slider_pro.xml script.php dist/
           cd dist
-          zip -q FPI_SLIDER_PRO_13.1.4_PACKAGE.zip pkg_fpi_slider_pro.xml script.php mod_fpi_slider_pro.zip lib_fpi_slider_pro.zip plg_ajax_fpiimport.zip
+          zip -q FPI_SLIDER_PRO_13.1.5_PACKAGE.zip pkg_fpi_slider_pro.xml script.php mod_fpi_slider_pro.zip lib_fpi_slider_pro.zip plg_ajax_fpiimport.zip
       - name: Publish downloadable build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: FPI-Slider-Pro-13.1.4-Joomla6
+          name: FPI-Slider-Pro-13.1.5-Joomla6
           path: dist/*.zip
           if-no-files-found: error
           retention-days: 90
