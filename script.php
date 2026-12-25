@@ -169,6 +169,14 @@ return new class () implements InstallerScriptInterface {
                 $owned = array_values(array_filter($decoded['files'], 'is_string'));
             }
         }
+        $owned = [];
+        $marker = self::languageOwnershipMarker();
+        if (is_file($marker) && !is_link($marker)) {
+            $decoded = json_decode((string) file_get_contents($marker), true);
+            if (is_array($decoded) && is_array($decoded['files'] ?? null)) {
+                $owned = array_values(array_filter($decoded['files'], 'is_string'));
+            }
+        }
 
         foreach ($languages as $tag) {
             $sourceDirectory = $moduleLanguageRoot . '/' . $tag;
@@ -190,6 +198,7 @@ return new class () implements InstallerScriptInterface {
                     throw new RuntimeException('Administrator language file must not be a symbolic link: ' . $target);
                 }
                 $relativePath = $tag . '/' . $tag . '.' . $baseName;
+                $relativePath = $tag . '/' . $tag . '.' . $baseName;
                 if (!is_file($target)) {
                     if (!@copy($source, $target)) {
                         throw new RuntimeException('Unable to install administrator language file: ' . $target);
@@ -197,7 +206,7 @@ return new class () implements InstallerScriptInterface {
                     try {
                         self::recordOwnedLanguageFile($relativePath);
                         $owned[] = $relativePath;
-                    } catch (\\Throwable $exception) {
+                    } catch (\Throwable $exception) {
                         @unlink($target);
                         throw $exception;
                     }
