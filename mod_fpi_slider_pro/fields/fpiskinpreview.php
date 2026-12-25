@@ -6,6 +6,15 @@ class JFormFieldFpiskinpreview extends FormField
     protected $type = 'Fpiskinpreview';
     protected function getInput()
     {
+        $wa = \Joomla\CMS\Factory::getApplication()->getDocument()->getWebAssetManager();
+        $mediaBase = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/') . '/media/mod_fpi_slider_pro';
+        $wa->registerAndUseScript(
+            'mod_fpi_slider_pro.admin-fields',
+            $mediaBase . '/js/fpi-admin-fields.js?v=13.1.5',
+            [],
+            ['defer' => true]
+        );
+
         $items = [
             'dark_luxury'=>['Dark Luxury','مشکی گرم، طلایی شامپاینی و تایپوگرافی لوکس','#11100e','#c9a96e','#f8f1e5'],
             'clean_minimal'=>['Clean Minimal','سطوح روشن، آبی دقیق و طراحی مینیمال','#ffffff','#2563eb','#171b24'],
