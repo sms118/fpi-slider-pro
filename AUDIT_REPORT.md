@@ -53,3 +53,12 @@
 ## Verification statement
 
 Changes are being written to the dedicated audit branch and read back from GitHub. Source-level presence and consistency checks are not equivalent to executing PHP, JavaScript, the Joomla installer, or a browser. The remaining items above must be closed before declaring the product release-ready.
+
+
+### Media and file handling review
+- The extension has no custom upload endpoint and does not write user-controlled media paths to the filesystem. Image/video selection uses Joomla's built-in `type="media"` form field; actual upload authorization, extension/MIME checks and storage rules remain Joomla Media Manager/site configuration responsibilities.
+- The slide image, video poster and layer image fields now request the Media Manager's `images` media category; slide video and layer video fields request `videos`. This narrows the editor's media selection UI, but is not represented as a replacement for server-side upload validation.
+- Rendered local and remote media paths pass through `UrlValidator::validateMedia()`, which rejects control characters, protocol-relative URLs, unsafe traversal segments, unsupported schemes, embedded credentials, local/internal hostnames and private/reserved IP literals for absolute URLs.
+- Remote image/video URLs are emitted into browser media elements; the extension does not fetch them server-side, so this path is not a server-side request forgery primitive. Remote media still carries normal third-party tracking/content availability risks. Video iframe embeds are separately reconstructed from a fixed provider allowlist (YouTube, Vimeo, Aparat and Namasha), with sandbox/referrer-policy attributes.
+- No custom filesystem upload, archive extraction, or user-controlled file deletion path was found in the reviewed module/library/plugin media flow. Joomla global upload configuration and any third-party Media Manager plugins remain outside this extension audit.
+- **Open verification:** confirm the Joomla 6 Media field honors the `types="images|videos"` filters in the administrator UI, and test the actual site's upload MIME/extension policy. This source audit does not claim that the extension independently sniffs or validates uploaded file contents.
