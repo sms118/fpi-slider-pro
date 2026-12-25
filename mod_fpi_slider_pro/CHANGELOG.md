@@ -1,3 +1,10 @@
+# FPI Slider Pro 13.1.6 — Native engine and skin selection
+
+- Replaced JavaScript-only visual picker buttons with native named radio controls styled as selectable cards. Selection updates the actual Joomla form field and is submitted by the browser without depending on a click handler.
+- Engine settings refresh now reads the checked engine radio and reacts to its native change event.
+- Added keyboard focus and checked-state styling for both pickers.
+- Static PHP syntax and asset/package checks run in CI; live Joomla interaction still requires verification.
+
 # FPI Slider Pro 13.1.5 — Administrator visual editor and picker activation
 
 - Fixed engine and skin cards that were rendered but inert: the custom administrator fields now explicitly register and load `fpi-admin-fields.js` in the module edit form.
