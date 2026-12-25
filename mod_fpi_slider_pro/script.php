@@ -72,15 +72,8 @@ return new class () implements InstallerScriptInterface {
 
     public function uninstall(InstallerAdapter $parent): bool
     {
-        $root = JPATH_ADMINISTRATOR . '/modules/mod_fpi_slider_pro';
-        foreach (['helper.php','services/provider.php','src/Dispatcher/Dispatcher.php','src/Helper/FpiSliderProHelper.php'] as $relative) {
-            $path = $root . '/' . $relative;
-            if (is_file($path) && !is_link($path)) { @unlink($path); }
-        }
-        foreach (['src/Helper','src/Dispatcher','src','services',''] as $relative) {
-            $directory = $root . ($relative !== '' ? '/' . $relative : '');
-            if (is_dir($directory) && !is_link($directory) && array_diff(scandir($directory) ?: [], ['.','..']) === []) { @rmdir($directory); }
-        }
+        // This is a site module. Do not delete administrator/modules files:
+        // the current manifest does not install or own anything in that tree.
         return true;
     }
 };

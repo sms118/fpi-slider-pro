@@ -88,7 +88,8 @@ return new class () implements InstallerScriptInterface {
         // still read legacy layer values if this optional migration is interrupted.
         try {
             self::migrateExistingModuleData($db);
-            self::removeLegacyAdministratorBootstrap();
+            // Legacy administrator-side files are intentionally left untouched:
+            // this site module does not own administrator/modules paths.
         } catch (\Throwable $exception) {
             \Joomla\CMS\Log\Log::add(
                 'FPI Slider Pro legacy data migration was deferred: ' . $exception->getMessage(),
@@ -330,32 +331,5 @@ return new class () implements InstallerScriptInterface {
         return [];
     }
 
-    private static function removeLegacyAdministratorBootstrap(): void
-    {
-        $root = JPATH_ADMINISTRATOR . '/modules/mod_fpi_slider_pro';
-        $files = [
-            'helper.php',
-            'services/provider.php',
-            'src/Dispatcher/Dispatcher.php',
-            'src/Helper/FpiSliderProHelper.php',
-        ];
 
-        foreach ($files as $relative) {
-            $path = $root . '/' . $relative;
-            if (is_file($path) && !is_link($path)) {
-                @unlink($path);
-            }
-        }
-
-        foreach (['src/Helper', 'src/Dispatcher', 'src', 'services', ''] as $relative) {
-            $directory = $root . ($relative !== '' ? '/' . $relative : '');
-            if (!is_dir($directory) || is_link($directory)) {
-                continue;
-            }
-            $contents = array_diff(scandir($directory) ?: [], ['.', '..']);
-            if ($contents === []) {
-                @rmdir($directory);
-            }
-        }
-    }
 };
