@@ -12,7 +12,7 @@ class JFormFieldFpienginepreview extends FormField
         $mediaBase = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/') . '/media/mod_fpi_slider_pro';
         $wa->registerAndUseScript(
             'mod_fpi_slider_pro.admin-fields',
-            $mediaBase . '/js/fpi-admin-fields.js?v=13.1.5',
+            $mediaBase . '/js/fpi-admin-fields.js?v=13.1.8',
             [],
             ['defer' => true]
         );
