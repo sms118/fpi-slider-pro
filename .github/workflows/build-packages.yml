@@ -1,0 +1,37 @@
+name: Build FPI Slider Pro packages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build standalone extensions and complete package
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cd mod_fpi_slider_pro
+          zip -qr ../dist/mod_fpi_slider_pro.zip . -x '*/.DS_Store'
+          cd ../lib_fpi_slider_pro
+          zip -qr ../dist/lib_fpi_slider_pro.zip . -x '*/.DS_Store'
+          cd ../plg_ajax_fpiimport
+          zip -qr ../dist/plg_ajax_fpiimport.zip . -x '*/.DS_Store'
+          cd ..
+          cp pkg_fpi_slider_pro.xml script.php dist/
+          cd dist
+          zip -q FPI_SLIDER_PRO_13.1.2_PACKAGE.zip pkg_fpi_slider_pro.xml script.php mod_fpi_slider_pro.zip lib_fpi_slider_pro.zip plg_ajax_fpiimport.zip
+      - name: Publish downloadable build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: FPI-Slider-Pro-13.1.2-Joomla6
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 90
