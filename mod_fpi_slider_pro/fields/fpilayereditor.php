@@ -40,11 +40,20 @@ class JFormFieldFpilayereditor extends FormField
         if (!$assetsAdded) {
             $assetsAdded = true;
             $wa = $app->getDocument()->getWebAssetManager();
-            if (!$wa->assetExists('script', 'mod_fpi_slider_pro.layer-editor-script')) {
-                $wa->getRegistry()->addExtensionRegistryFile('mod_fpi_slider_pro');
-            }
-            $wa->useStyle('mod_fpi_slider_pro.layer-editor-style');
-            $wa->useScript('mod_fpi_slider_pro.layer-editor-script');
+            $mediaBase = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/') . '/media/mod_fpi_slider_pro';
+            // The field renders in the administrator module form. Register both
+            // assets directly so an already-registered script cannot suppress
+            // the editor stylesheet when the extension registry is incomplete.
+            $wa->registerAndUseStyle(
+                'mod_fpi_slider_pro.direct-layer-editor-style',
+                $mediaBase . '/css/fpi-layer-editor.css?v=13.1.5'
+            );
+            $wa->registerAndUseScript(
+                'mod_fpi_slider_pro.direct-layer-editor-script',
+                $mediaBase . '/js/fpi-layer-editor.js?v=13.1.5',
+                [],
+                ['defer' => true]
+            );
         }
 
         return $html;
