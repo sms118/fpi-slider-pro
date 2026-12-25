@@ -1,3 +1,10 @@
+# FPI Slider Pro 13.1.4 — Frontend asset loading fallback
+
+- Frontend CSS and JavaScript are now registered directly from the installed `/media/mod_fpi_slider_pro/` paths through Joomla WebAssetManager.
+- The frontend no longer depends on successful discovery/parsing of the module `joomla.asset.json` registry.
+- Root-relative asset URLs preserve Joomla installations hosted in a subdirectory; versioned URLs force cache refresh.
+- Static PHP syntax and package asset-path validation are required in CI. Live Joomla/browser verification remains outstanding.
+
 # FPI Slider Pro Changelog
 
 ## 13.1.3 — 2026-12-25
