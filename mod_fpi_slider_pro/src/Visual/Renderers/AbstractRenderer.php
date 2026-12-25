@@ -40,7 +40,44 @@ abstract class AbstractRenderer implements RendererInterface
 
     protected function mediaUrl(string $url): string
     {
-        return \FpiSliderPro\Library\Security\UrlValidator::validateMedia($url);
+        $validated = \FpiSliderPro\Library\Security\UrlValidator::validateMedia(trim($url));
+
+        if ($validated === '') {
+            return '';
+        }
+
+        // Joomla media fields commonly store paths such as "images/slide.jpg".
+        // Emitting those paths unchanged makes the browser resolve them against
+        // the current menu/article URL (for example /news/item/images/...).
+        // Resolve local media against Joomla's actual root, including subfolders.
+        $parts = parse_url($validated);
+
+        if ($parts === false) {
+            return '';
+        }
+
+        if (isset($parts['scheme'])) {
+            return $validated;
+        }
+
+        $root = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/');
+        $path = (string) ($parts['path'] ?? '');
+
+        if ($path === '') {
+            return '';
+        }
+
+        $resolved = $root . '/' . ltrim($path, '/');
+
+        if (isset($parts['query'])) {
+            $resolved .= '?' . $parts['query'];
+        }
+
+        if (isset($parts['fragment'])) {
+            $resolved .= '#' . $parts['fragment'];
+        }
+
+        return $resolved;
     }
 
     protected function media(array $s, int $index): string
