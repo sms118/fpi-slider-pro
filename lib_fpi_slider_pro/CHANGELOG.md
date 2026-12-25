@@ -1,5 +1,9 @@
 # FPI Slider Pro Shared Library Changelog
 
+## 13.1.3 — 2026-12-25
+- Fixed malformed fully-qualified class references in backup engine-settings normalization that caused a PHP parse error and blocked package validation.
+
+
 ## 13.1.2 — 2026-12-25
 - Hardened backup configuration normalization for numeric bounds, enums, booleans and malformed scalar values.
 - Added strict color normalization and safer handling of crafted Import/Export payloads.
