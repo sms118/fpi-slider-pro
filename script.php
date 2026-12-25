@@ -161,6 +161,14 @@ return new class () implements InstallerScriptInterface {
         $files = ['mod_fpi_slider_pro.ini', 'mod_fpi_slider_pro.sys.ini'];
         $moduleLanguageRoot = JPATH_SITE . '/modules/mod_fpi_slider_pro/language';
         $adminLanguageRoot = JPATH_ADMINISTRATOR . '/language';
+        $owned = [];
+        $marker = self::languageOwnershipMarker();
+        if (is_file($marker) && !is_link($marker)) {
+            $decoded = json_decode((string) file_get_contents($marker), true);
+            if (is_array($decoded) && is_array($decoded['files'] ?? null)) {
+                $owned = array_values(array_filter($decoded['files'], 'is_string'));
+            }
+        }
 
         foreach ($languages as $tag) {
             $sourceDirectory = $moduleLanguageRoot . '/' . $tag;
@@ -181,21 +189,29 @@ return new class () implements InstallerScriptInterface {
                 if (is_link($target)) {
                     throw new RuntimeException('Administrator language file must not be a symbolic link: ' . $target);
                 }
+                $relativePath = $tag . '/' . $tag . '.' . $baseName;
                 if (!is_file($target)) {
                     if (!@copy($source, $target)) {
                         throw new RuntimeException('Unable to install administrator language file: ' . $target);
                     }
                     try {
-                        self::recordOwnedLanguageFile($tag . '/' . $tag . '.' . $baseName);
-                    } catch (\Throwable $exception) {
+                        self::recordOwnedLanguageFile($relativePath);
+                        $owned[] = $relativePath;
+                    } catch (\\Throwable $exception) {
                         @unlink($target);
                         throw $exception;
                     }
-                } else {
-                    // Preserve administrator-managed translations. Package updates must
-                    // never overwrite an existing file that the package does not own.
-                    // Only files created by this installer are tracked for uninstall.
                     continue;
+                }
+
+                // Refresh package-owned files on update; preserve files that were
+                // already present and are therefore administrator-managed.
+                if (in_array($relativePath, $owned, true)) {
+                    $temporary = $target . '.fpi-tmp';
+                    if (is_link($temporary) || !@copy($source, $temporary) || !@rename($temporary, $target)) {
+                        @unlink($temporary);
+                        throw new RuntimeException('Unable to update owned administrator language file: ' . $target);
+                    }
                 }
             }
         }
