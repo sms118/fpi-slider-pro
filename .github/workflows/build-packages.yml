@@ -13,6 +13,29 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: PHP syntax validation
+        shell: bash
+        run: |
+          set -euo pipefail
+          find mod_fpi_slider_pro lib_fpi_slider_pro plg_ajax_fpiimport -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l script.php
+      - name: Validate Joomla asset registry and referenced files
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          root = pathlib.Path('mod_fpi_slider_pro')
+          registry = json.loads((root / 'media/joomla.asset.json').read_text())
+          missing = []
+          for asset in registry.get('assets', []):
+              uri = asset.get('uri', '')
+              rel = uri.removeprefix('mod_fpi_slider_pro/')
+              if not (root / 'media' / rel).is_file():
+                  missing.append((asset.get('name'), uri))
+          if missing:
+              raise SystemExit(f'Missing Web Asset files: {missing}')
+          print(f"Validated {len(registry.get('assets', []))} Web Assets")
+          PY
       - name: Build standalone extensions and complete package
         shell: bash
         run: |
