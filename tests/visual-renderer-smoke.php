@@ -84,7 +84,7 @@ namespace {
         'fpi-radius-regression',
         ['engineSettings'=>['media_radius'=>17]]
     );
-    if (!str_contains($radiusHtml, '--fpi-v-radius:17px;')) {
+    if (!str_contains($radiusHtml, '--fpi-v-media-radius:17px;')) {
         throw new RuntimeException('The editorial media_radius setting is not connected to the CSS variable consumed by the renderer.');
     }
 
