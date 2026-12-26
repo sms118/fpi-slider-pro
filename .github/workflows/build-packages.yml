@@ -25,7 +25,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           source = Path('mod_fpi_slider_pro/tmpl/default.php').read_text()
-          expected = r'class_exists(\\FpiSliderPro\\Site\\Visual\\EngineRenderer::class, false)'
+          expected = r'class_exists(\FpiSliderPro\Site\Visual\EngineRenderer::class, false)'
           if expected not in source:
               raise SystemExit('Visual engine entrypoint must check the loaded EngineRenderer class constant')
           if r"class_exists('\\\\FpiSliderPro" in source:
