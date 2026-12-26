@@ -22,6 +22,19 @@ namespace {
     require_once $root . '/lib_fpi_slider_pro/src/Visual/EngineSchemaRegistry.php';
     require_once $root . '/lib_fpi_slider_pro/src/Visual/VisualConfiguration.php';
     require_once $root . '/mod_fpi_slider_pro/src/Visual/EngineRenderer.php';
+    require_once $root . '/mod_fpi_slider_pro/src/Legacy/FpiSliderProHelper.php';
+
+    $mediaHelper = new \\FpiSliderProHelper(new \\stdClass());
+    foreach ([
+        'images/demo.jpg' => '/cms/images/demo.jpg',
+        '/cms/images/demo.jpg' => '/cms/images/demo.jpg',
+        '/cms/images/demo.jpg?width=800' => '/cms/images/demo.jpg?width=800',
+    ] as $input => $expected) {
+        $resolved = $mediaHelper->getMediaUrl($input);
+        if ($resolved !== $expected) {
+            throw new RuntimeException('Shared helper media URL mismatch: ' . $input . ' => ' . $resolved);
+        }
+    }
 
     $engines = \FpiSliderPro\Library\Visual\EngineRegistry::all();
     $skins = \FpiSliderPro\Library\Visual\SkinRegistry::all();
