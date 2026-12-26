@@ -19,6 +19,22 @@ jobs:
           set -euo pipefail
           find mod_fpi_slider_pro lib_fpi_slider_pro plg_ajax_fpiimport -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l script.php
+      - name: Validate visual engine entrypoint
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          source = Path('mod_fpi_slider_pro/tmpl/default.php').read_text()
+          expected = r'class_exists(\\FpiSliderPro\\Site\\Visual\\EngineRenderer::class, false)'
+          if expected not in source:
+              raise SystemExit('Visual engine entrypoint must check the loaded EngineRenderer class constant')
+          if r"class_exists('\\\\FpiSliderPro" in source:
+              raise SystemExit('Over-escaped EngineRenderer class name detected')
+          bootstrap = Path('mod_fpi_slider_pro/mod_fpi_slider_pro.php').read_text()
+          if "require_once $visualRendererFile" not in bootstrap:
+              raise SystemExit('Module bootstrap does not load EngineRenderer before the layout')
+          print('Visual engine entrypoint and bootstrap checks passed')
+          PY
       - name: Validate cache-busting asset versions
         shell: bash
         run: |
