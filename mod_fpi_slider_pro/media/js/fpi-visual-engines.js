@@ -277,6 +277,7 @@
       const focusPaused = root.contains(document.activeElement) && !playControlFocused;
       return (
       slides.length > 1
+      && !isStaticGrid
       && (root.dataset.autoplay === '1' || userRequestedPlay)
       && !userPaused
       && !reducedMotion.matches
