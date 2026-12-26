@@ -1,3 +1,12 @@
+# FPI Slider Pro 13.1.9 — Visual renderer and media layout corrections
+
+- Fixed the visual-engine template entrypoint to reference the fully qualified `EngineRenderer` class correctly. If the class is unavailable, the module now logs the condition and falls back to the legacy renderer instead of returning a blank module.
+- Fixed overlay-based Cinematic Hero, Fullscreen Gallery and Video Showcase slides collapsing to zero height: their active slide now inherits the visual track height so absolutely positioned media has a real containing block.
+- Prevented double-prefixing Joomla subdirectory paths when shared content URLs are normalized by the visual renderer.
+- Thumbnail Gallery thumbnails now use the same safe Joomla-root media normalization as primary slide media.
+- Added CI regression checks for renderer entrypoint, missing-renderer fallback, 12 renderer registrations, six skin registrations, media URL normalization and overlay slide height.
+- CI validates PHP syntax and package construction; live Joomla/browser verification remains outstanding.
+
 # FPI Slider Pro 13.1.8 — Frontend asset cache invalidation
 
 - Corrected a missed release-version update: frontend CSS/JavaScript URLs had remained pinned to `v=13.1.4` while the visual-engine styles and scripts had changed in later releases. Browsers could therefore keep serving stale assets after upgrading the package.
