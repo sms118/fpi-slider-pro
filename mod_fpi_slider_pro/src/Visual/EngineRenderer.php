@@ -235,7 +235,7 @@ final class EngineRenderer
             return '';
         }
 
-        $root = rtrim(\\Joomla\\CMS\\Uri\\Uri::root(true), '/');
+        $root = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/');
         $rootPrefix = $root . '/';
         $alreadyRooted = $root !== '' && ($path === $root || str_starts_with($path, $rootPrefix));
         $resolved = $alreadyRooted ? $path : $root . '/' . ltrim($path, '/');
