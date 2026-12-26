@@ -32,6 +32,34 @@ namespace {
         throw new RuntimeException('Expected exactly 6 visual skins.');
     }
 
+    $visualCssPath = $root . '/mod_fpi_slider_pro/media/css/fpi-visual-engines.css';
+    $visualCss = is_file($visualCssPath) ? (string) file_get_contents($visualCssPath) : '';
+    if ($visualCss === '') {
+        throw new RuntimeException('Visual engine stylesheet is missing or empty.');
+    }
+    $skinSignatures = [];
+    foreach (array_keys($skins) as $skin) {
+        $selector = '.fpi-skin-' . $skin . '{';
+        $offset = strpos($visualCss, $selector);
+        if ($offset === false) {
+            throw new RuntimeException('Missing CSS skin definition: ' . $skin);
+        }
+        $end = strpos($visualCss, '}', $offset);
+        if ($end === false) {
+            throw new RuntimeException('Unclosed CSS skin definition: ' . $skin);
+        }
+        $skinSignatures[] = substr($visualCss, $offset, $end - $offset + 1);
+    }
+    if (count(array_unique($skinSignatures)) !== 6) {
+        throw new RuntimeException('Visual skin CSS definitions are not six distinct token sets.');
+    }
+
+    foreach (array_keys($engines) as $engine) {
+        if (!str_contains($visualCss, '.fpi-engine-' . $engine)) {
+            throw new RuntimeException('Missing engine-specific CSS rules: ' . $engine);
+        }
+    }
+
     $combinations = 0;
     foreach (array_keys($engines) as $engine) {
         $definition = \FpiSliderPro\Library\Visual\EngineRegistry::get($engine);
