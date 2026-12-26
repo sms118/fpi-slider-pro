@@ -73,6 +73,17 @@ namespace {
         }
     }
 
+    foreach ([
+        '.fpi-engine-cinematic_hero .fpi-engine-slide.is-active{width:100%;height:100%;min-height:inherit}',
+        '.fpi-engine-fullscreen_gallery .fpi-engine-slide.is-active{width:100%;height:100%;min-height:inherit}',
+        '.fpi-engine-video_showcase .fpi-engine-slide.is-active{width:100%;height:100%;min-height:inherit}',
+        '.fpi-visual-engine .fpi-engine-media-wrap>.fpi-engine-media{display:block;width:100%!important;height:100%!important;max-width:none!important',
+    ] as $requiredRule) {
+        if (!str_contains($visualCss, $requiredRule)) {
+            throw new RuntimeException('Missing overlay/media full-frame sizing rule: ' . $requiredRule);
+        }
+    }
+
     $combinations = 0;
     foreach (array_keys($engines) as $engine) {
         $definition = \FpiSliderPro\Library\Visual\EngineRegistry::get($engine);
