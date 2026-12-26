@@ -225,7 +225,7 @@
 /* Per-engine settings: normalized values from EngineSchemaRegistry */
 .fpi-visual-engine .fpi-engine-track{gap:var(--fpi-engine-gap,20px)}
 .fpi-visual-engine .fpi-engine-media{object-position:var(--fpi-engine-image-position,center center)}
-.fpi-visual-engine .fpi-engine-media-wrap{border-radius:var(--fpi-v-radius,12px)}
+.fpi-visual-engine .fpi-engine-media-wrap{border-radius:var(--fpi-v-media-radius,var(--fpi-v-radius,12px))}
 .fpi-visual-engine .fpi-engine-media-wrap:has(.fpi-engine-media){aspect-ratio:var(--fpi-engine-image-ratio,auto)}
 .fpi-engine-product_showcase .fpi-engine-slide{flex-basis:calc((100% - (var(--fpi-engine-visible-slides,3) - 1)*var(--fpi-engine-gap,20px))/var(--fpi-engine-visible-slides,3))}
 .fpi-engine-horizontal_cards .fpi-engine-slide{flex-basis:var(--fpi-engine-card-width,min(38%,420px))}
