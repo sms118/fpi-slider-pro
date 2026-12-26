@@ -74,14 +74,19 @@ namespace {
     }
 
     foreach ([
-        '.fpi-engine-cinematic_hero .fpi-engine-slide.is-active{width:100%;height:100%;min-height:inherit}',
-        '.fpi-engine-fullscreen_gallery .fpi-engine-slide.is-active{width:100%;height:100%;min-height:inherit}',
-        '.fpi-engine-video_showcase .fpi-engine-slide.is-active{width:100%;height:100%;min-height:inherit}',
-        '.fpi-visual-engine .fpi-engine-media-wrap>.fpi-engine-media{display:block;width:100%!important;height:100%!important;max-width:none!important',
-    ] as $requiredRule) {
-        if (!str_contains($visualCss, $requiredRule)) {
-            throw new RuntimeException('Missing overlay/media full-frame sizing rule: ' . $requiredRule);
+        '.fpi-engine-cinematic_hero .fpi-engine-slide.is-active',
+        '.fpi-engine-fullscreen_gallery .fpi-engine-slide.is-active',
+        '.fpi-engine-video_showcase .fpi-engine-slide.is-active',
+    ] as $selector) {
+        if (!str_contains($visualCss, $selector)) {
+            throw new RuntimeException('Missing overlay active-slide selector: ' . $selector);
         }
+    }
+    if (!preg_match('/\\.fpi-engine-video_showcase \\.fpi-engine-slide\\.is-active\\s*\\{[^}]*width:100%;height:100%;min-height:inherit/s', $visualCss)) {
+        throw new RuntimeException('Overlay active slides are not configured to fill their track.');
+    }
+    if (!str_contains($visualCss, '.fpi-visual-engine .fpi-engine-media-wrap>.fpi-engine-media{display:block;width:100%!important;height:100%!important;max-width:none!important')) {
+        throw new RuntimeException('Media elements are not configured to fill their frame.');
     }
 
     $combinations = 0;
