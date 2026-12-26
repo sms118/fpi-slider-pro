@@ -15,7 +15,7 @@
     const counter = root.querySelector('[data-fpi-counter]');
     const track = root.querySelector('[data-fpi-track]');
     const scrollEngines = ['product_showcase', 'horizontal_cards', 'portfolio_slider'];
-    const isScrollLayout = scrollEngines.includes(root.dataset.fpiEngine);
+    const isScrollLayout = scrollEngines.includes(root.dataset.fpiEngine);\n    const isMultiCardLayout = isScrollLayout || root.dataset.fpiEngine === 'bento_showcase';\n    const isStaticGrid = root.dataset.fpiEngine === 'bento_showcase';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pauseOnHover = root.dataset.pauseOnHover !== '0';
     const loop = root.dataset.loop !== '0';
@@ -56,9 +56,9 @@
         slide.classList.toggle('is-prev', previous);
         slide.classList.toggle('is-next', next);
         slide.classList.toggle('is-far', !current && !previous && !next);
-        slide.setAttribute('aria-hidden', isScrollLayout ? 'false' : (current ? 'false' : 'true'));
+        slide.setAttribute('aria-hidden', isMultiCardLayout ? 'false' : (current ? 'false' : 'true'));
         // aria-hidden alone leaves descendants in the keyboard tab order.
-        slide.inert = !isScrollLayout && !current;
+        slide.inert = !isMultiCardLayout && !current;
 
         slide.querySelectorAll('video').forEach((video) => {
           video.controls = root.dataset.videoControls !== '0';
@@ -211,7 +211,7 @@
       }
     }, { passive: true });
     root.addEventListener('pointerup', (event) => {
-      if (!pointerStart) return;
+      if (!pointerStart || event.pointerId !== pointerStart.pointerId) return;
       const deltaX = event.clientX - pointerStart.x;
       const deltaY = event.clientY - pointerStart.y;
       pointerStart = null;
