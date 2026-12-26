@@ -79,7 +79,7 @@ final class EngineRenderer
         $style = '--fpi-engine-height:' . $height . 'px;--fpi-engine-height-tablet:' . $heightTablet . 'px;--fpi-engine-height-mobile:' . $heightMobile . 'px;--fpi-engine-max-width:' . ($maxWidth > 0 ? $maxWidth . 'px' : 'none') . ';--fpi-engine-object-fit:' . $objectFit . ';--fpi-engine-transition-speed:' . $transitionSpeed . 'ms;';
         $settingVariables = [
             'gap' => ['--fpi-engine-gap', 'px'], 'visible_slides' => ['--fpi-engine-visible-slides', ''],
-            'media_radius' => ['--fpi-v-radius', 'px'], 'depth' => ['--fpi-engine-depth', 'px'],
+            'media_radius' => ['--fpi-v-media-radius', 'px'], 'depth' => ['--fpi-engine-depth', 'px'],
             'rotation' => ['--fpi-engine-rotation', 'deg'], 'columns' => ['--fpi-engine-columns', ''],
             'card_width' => ['--fpi-engine-card-width', 'px'], 'thumb_size' => ['--fpi-engine-thumb-size', 'px'],
             'thumb_gap' => ['--fpi-engine-thumb-gap', 'px'],
