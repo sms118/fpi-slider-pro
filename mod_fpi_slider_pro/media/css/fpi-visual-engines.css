@@ -289,15 +289,11 @@
 .fpi-engine-bento_showcase.fpi-setting-featured_span-3x2 .fpi-engine-slide.is-featured{grid-column:span 3;grid-row:span 2}
 @media(max-width:767px){.fpi-engine-bento_showcase.fpi-setting-featured_span-3x2 .fpi-engine-slide.is-featured{grid-column:span 2;grid-row:span 1}}
 
-/* Overlay-based engines have absolutely positioned media and copy. Their active
-   slide must retain the track's height or the media wrapper collapses to zero. */
+/* Overlay-based engines contain absolutely positioned media and copy.
+   Keep the active slide at the full track size so its media cannot collapse. */
 .fpi-engine-cinematic_hero .fpi-engine-slide.is-active,
 .fpi-engine-fullscreen_gallery .fpi-engine-slide.is-active,
-/* Overlay engines must give their active slide a real containing block.
-   Absolute media/caption children otherwise collapse the slide to intrinsic content size. */
-.fpi-engine-cinematic_hero .fpi-engine-slide.is-active,
-.fpi-engine-fullscreen_gallery .fpi-engine-slide.is-active,
-.fpi-engine-video_showcase .fpi-engine-slide.is-active{width:100%;height:100%;min-height:inherit}
+.fpi-engine-video_showcase .fpi-engine-slide.is-active{display:block;width:100%;height:100%;min-height:inherit}
 .fpi-engine-cinematic_hero .fpi-engine-media-wrap,
 .fpi-engine-fullscreen_gallery .fpi-fullscreen-frame,
 .fpi-engine-video_showcase .fpi-engine-media-wrap{width:100%;height:100%}
