@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Joomla\CMS\Uri {
+namespace Joomla\\CMS\\Uri {
     final class Uri
     {
         public static function root(bool $pathOnly = false): string
@@ -23,38 +23,58 @@ namespace {
     require_once $root . '/lib_fpi_slider_pro/src/Visual/VisualConfiguration.php';
     require_once $root . '/mod_fpi_slider_pro/src/Visual/EngineRenderer.php';
 
-    $engines = \FpiSliderPro\Library\Visual\EngineRegistry::all();
+    $engines = \\FpiSliderPro\\Library\\Visual\\EngineRegistry::all();
+    $skins = \\FpiSliderPro\\Library\\Visual\\SkinRegistry::all();
     if (count($engines) !== 12) {
         throw new RuntimeException('Expected exactly 12 visual engines.');
     }
+    if (count($skins) !== 6) {
+        throw new RuntimeException('Expected exactly 6 visual skins.');
+    }
 
+    $combinations = 0;
     foreach (array_keys($engines) as $engine) {
-        foreach (['images/demo.jpg', '/cms/images/demo.jpg'] as $image) {
-            $html = \FpiSliderPro\Site\Visual\EngineRenderer::render(
-                [[
-                    'type' => 'image',
-                    'image' => $image,
-                    'image_alt' => 'Renderer smoke test',
-                    'title' => 'Renderer smoke test',
-                    'content' => 'Test content',
-                ]],
-                $engine,
-                'clean_minimal',
-                'fade',
-                'fpi-smoke-' . $engine
-            );
+        $definition = \\FpiSliderPro\\Library\\Visual\\EngineRegistry::get($engine);
+        foreach (array_keys($skins) as $skin) {
+            if (!in_array($skin, $definition['skins'], true)) {
+                throw new RuntimeException('Engine/skin compatibility missing: ' . $engine . ' / ' . $skin);
+            }
 
-            if ($html === '' || !str_contains($html, 'fpi-engine-' . $engine)) {
-                throw new RuntimeException('Renderer produced no expected markup: ' . $engine);
+            foreach (['images/demo.jpg', '/cms/images/demo.jpg'] as $image) {
+                $html = \\FpiSliderPro\\Site\\Visual\\EngineRenderer::render(
+                    [[
+                        'type' => 'image',
+                        'image' => $image,
+                        'image_alt' => 'Renderer smoke test',
+                        'title' => 'Renderer smoke test',
+                        'content' => 'Test content',
+                    ]],
+                    $engine,
+                    $skin,
+                    'fade',
+                    'fpi-smoke-' . $engine . '-' . $skin
+                );
+
+                if ($html === '' || !str_contains($html, 'fpi-engine-' . $engine)) {
+                    throw new RuntimeException('Renderer produced no expected markup: ' . $engine . ' / ' . $skin);
+                }
+                if (!str_contains($html, 'fpi-skin-' . $skin)) {
+                    throw new RuntimeException('Renderer omitted selected skin class: ' . $engine . ' / ' . $skin);
+                }
+                if (!str_contains($html, 'src="/cms/images/demo.jpg"')) {
+                    throw new RuntimeException('Incorrect or missing image URL for ' . $engine . ' / ' . $skin . ': ' . $image);
+                }
+                if (str_contains($html, '/cms/cms/')) {
+                    throw new RuntimeException('Joomla subdirectory was prefixed twice for ' . $engine . ' / ' . $skin);
+                }
             }
-            if (!str_contains($html, 'src="/cms/images/demo.jpg"')) {
-                throw new RuntimeException('Incorrect or missing image URL for ' . $engine . ': ' . $image);
-            }
-            if (str_contains($html, '/cms/cms/')) {
-                throw new RuntimeException('Joomla subdirectory was prefixed twice for ' . $engine);
-            }
+            $combinations++;
         }
     }
 
-    echo "PASS: all 12 visual renderers emit valid Joomla-root image URLs for relative and already-rooted media paths.\n";
+    if ($combinations !== 72) {
+        throw new RuntimeException('Expected all 72 engine/skin combinations; tested ' . $combinations . '.');
+    }
+
+    echo "PASS: all 72 engine/skin combinations render with their selected classes and valid Joomla-root media URLs for both relative and already-rooted paths.\\n";
 }
