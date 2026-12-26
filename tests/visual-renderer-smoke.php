@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-namespace Joomla\\CMS\\Uri {
+namespace Joomla\CMS\Uri {
     final class Uri
     {
         public static function root(bool $pathOnly = false): string
@@ -23,8 +23,8 @@ namespace {
     require_once $root . '/lib_fpi_slider_pro/src/Visual/VisualConfiguration.php';
     require_once $root . '/mod_fpi_slider_pro/src/Visual/EngineRenderer.php';
 
-    $engines = \\FpiSliderPro\\Library\\Visual\\EngineRegistry::all();
-    $skins = \\FpiSliderPro\\Library\\Visual\\SkinRegistry::all();
+    $engines = \FpiSliderPro\Library\Visual\EngineRegistry::all();
+    $skins = \FpiSliderPro\Library\Visual\SkinRegistry::all();
     if (count($engines) !== 12) {
         throw new RuntimeException('Expected exactly 12 visual engines.');
     }
@@ -34,14 +34,14 @@ namespace {
 
     $combinations = 0;
     foreach (array_keys($engines) as $engine) {
-        $definition = \\FpiSliderPro\\Library\\Visual\\EngineRegistry::get($engine);
+        $definition = \FpiSliderPro\Library\Visual\EngineRegistry::get($engine);
         foreach (array_keys($skins) as $skin) {
             if (!in_array($skin, $definition['skins'], true)) {
                 throw new RuntimeException('Engine/skin compatibility missing: ' . $engine . ' / ' . $skin);
             }
 
             foreach (['images/demo.jpg', '/cms/images/demo.jpg'] as $image) {
-                $html = \\FpiSliderPro\\Site\\Visual\\EngineRenderer::render(
+                $html = \FpiSliderPro\Site\Visual\EngineRenderer::render(
                     [[
                         'type' => 'image',
                         'image' => $image,
@@ -76,5 +76,5 @@ namespace {
         throw new RuntimeException('Expected all 72 engine/skin combinations; tested ' . $combinations . '.');
     }
 
-    echo "PASS: all 72 engine/skin combinations render with their selected classes and valid Joomla-root media URLs for both relative and already-rooted paths.\\n";
+    echo "PASS: all 72 engine/skin combinations render with their selected classes and valid Joomla-root media URLs for both relative and already-rooted paths.\n";
 }
