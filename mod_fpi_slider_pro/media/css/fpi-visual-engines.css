@@ -288,3 +288,9 @@
 .fpi-engine-product_showcase:not(.fpi-setting-no-center-mode) .fpi-engine-track{justify-content:center}
 .fpi-engine-bento_showcase.fpi-setting-featured_span-3x2 .fpi-engine-slide.is-featured{grid-column:span 3;grid-row:span 2}
 @media(max-width:767px){.fpi-engine-bento_showcase.fpi-setting-featured_span-3x2 .fpi-engine-slide.is-featured{grid-column:span 2;grid-row:span 1}}
+
+/* Overlay-based engines have absolutely positioned media and copy. Their active
+   slide must retain the track's height or the media wrapper collapses to zero. */
+.fpi-engine-cinematic_hero .fpi-engine-slide.is-active,
+.fpi-engine-fullscreen_gallery .fpi-engine-slide.is-active,
+.fpi-engine-video_showcase .fpi-engine-slide.is-active{min-height:inherit}
