@@ -1,3 +1,6 @@
+## 13.1.9 — 2026-12-26
+- No plugin code changes. This release aligns the Ajax plugin package version with the module, library and package release.
+
 # FPI Slider Pro Ajax Import/Export Plugin Changelog
 
 ## 13.1.2 — 2026-12-25
