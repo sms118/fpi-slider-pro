@@ -76,5 +76,17 @@ namespace {
         throw new RuntimeException('Expected all 72 engine/skin combinations; tested ' . $combinations . '.');
     }
 
+    $radiusHtml = \FpiSliderPro\Site\Visual\EngineRenderer::render(
+        [['type'=>'image','image'=>'images/demo.jpg','title'=>'Radius regression']],
+        'editorial_split',
+        'clean_minimal',
+        'fade',
+        'fpi-radius-regression',
+        ['engineSettings'=>['media_radius'=>17]]
+    );
+    if (!str_contains($radiusHtml, '--fpi-v-radius:17px;')) {
+        throw new RuntimeException('The editorial media_radius setting is not connected to the CSS variable consumed by the renderer.');
+    }
+
     echo "PASS: all 72 engine/skin combinations render with their selected classes and valid Joomla-root media URLs for both relative and already-rooted paths.\n";
 }
