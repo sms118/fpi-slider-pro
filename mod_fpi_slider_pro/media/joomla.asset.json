@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
   "name": "mod_fpi_slider_pro",
-  "version": "13.1.4",
+  "version": "13.1.9",
   "description": "FPI Slider Pro frontend and administrator assets",
   "license": "GPL-2.0-or-later",
   "assets": [
@@ -9,7 +9,7 @@
       "name": "mod_fpi_slider_pro.style",
       "type": "style",
       "uri": "mod_fpi_slider_pro/css/fpi-slider-pro.css",
-      "version": "13.1.4"
+      "version": "13.1.9"
     },
     {
       "name": "mod_fpi_slider_pro.script",
@@ -18,13 +18,13 @@
       "attributes": {
         "defer": true
       },
-      "version": "13.1.4"
+      "version": "13.1.9"
     },
     {
       "name": "mod_fpi_slider_pro.layer-editor-style",
       "type": "style",
       "uri": "mod_fpi_slider_pro/css/fpi-layer-editor.css",
-      "version": "13.1.4"
+      "version": "13.1.9"
     },
     {
       "name": "mod_fpi_slider_pro.layer-editor-script",
@@ -33,7 +33,7 @@
       "attributes": {
         "defer": true
       },
-      "version": "13.1.4"
+      "version": "13.1.9"
     },
     {
       "name": "mod_fpi_slider_pro.admin-fields",
@@ -42,7 +42,7 @@
       "attributes": {
         "defer": true
       },
-      "version": "13.1.4"
+      "version": "13.1.9"
     },
     {
       "name": "mod_fpi_slider_pro.backup-tools",
@@ -55,13 +55,13 @@
         "core",
         "messages"
       ],
-      "version": "13.1.4"
+      "version": "13.1.9"
     },
     {
       "name": "mod_fpi_slider_pro.visual-engines",
       "type": "style",
       "uri": "mod_fpi_slider_pro/css/fpi-visual-engines.css",
-      "version": "13.1.4"
+      "version": "13.1.9"
     },
     {
       "name": "mod_fpi_slider_pro.visual-engines-script",
@@ -70,7 +70,7 @@
       "attributes": {
         "defer": true
       },
-      "version": "13.1.4"
+      "version": "13.1.9"
     }
   ]
 }
