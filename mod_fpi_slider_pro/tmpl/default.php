@@ -76,7 +76,17 @@ $mid = 'fpi-slider-pro-' . (int) $module->id . '-' . (int) $GLOBALS['__fpi_slide
 // New independent visual-engine renderer. The legacy renderer remains available
 // only while the administrator explicitly selects the legacy compatibility mode.
 $visualEngine = (string) $params->get('visual_engine', 'cinematic_hero');
-if ($visualEngine !== 'legacy' && class_exists('\\FpiSliderPro\\Site\\Visual\\EngineRenderer')) {
+if ($visualEngine !== 'legacy') {
+    // EngineRenderer is loaded by mod_fpi_slider_pro.php before this layout is included.
+    // Use the class constant instead of a manually escaped class-name string.
+    if (!class_exists(\FpiSliderPro\Site\Visual\EngineRenderer::class, false)) {
+        \Joomla\CMS\Log\Log::add(
+            'FPI Slider Pro visual engine was selected but EngineRenderer is not loaded.',
+            \Joomla\CMS\Log\Log::ERROR,
+            'fpi_slider'
+        );
+        return;
+    }
     $visualSkin = (string) $params->get('visual_skin', 'dark_luxury');
     $visualMotion = (string) $params->get('visual_motion', 'fade');
     $engineSettingsRaw = (string) $params->get('engine_settings', '{}');
