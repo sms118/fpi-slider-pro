@@ -70,6 +70,15 @@ jobs:
               selector = f'.fpi-engine-{engine} .fpi-engine-slide.is-active'
               if selector not in css:
                   raise SystemExit(f'Missing non-collapsing active slide rule for {engine}')
+          js = (root / 'media/js/fpi-visual-engines.js').read_text()
+          if "slide.inert = !isMultiCardLayout && !current;" not in js:
+              raise SystemExit('Multi-card Bento slides must remain keyboard accessible')
+          if '&& !isStaticGrid' not in js:
+              raise SystemExit('Bento grid must not run slideshow autoplay')
+          if 'event.pointerId !== pointerStart.pointerId' not in js:
+              raise SystemExit('Pointer end events must match the initiating pointer')
+          if 'overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory' not in css:
+              raise SystemExit('Product and portfolio tracks must support native horizontal scrolling')
           if 'min-height:inherit' not in css:
               raise SystemExit('Overlay engine active slides must inherit track height')
           print('Renderer, media URL, fallback, 12-engine, 6-skin and slide-height checks passed')
