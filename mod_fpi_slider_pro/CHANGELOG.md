@@ -4,6 +4,9 @@
 - Fixed overlay-based Cinematic Hero, Fullscreen Gallery and Video Showcase slides collapsing to zero height: their active slide now inherits the visual track height so absolutely positioned media has a real containing block.
 - Prevented double-prefixing Joomla subdirectory paths when shared content URLs are normalized by the visual renderer.
 - Thumbnail Gallery thumbnails now use the same safe Joomla-root media normalization as primary slide media.
+- Product Showcase and Portfolio Slider tracks now support native horizontal scrolling and scroll snapping instead of clipping the cards with `overflow:hidden`.
+- Bento Showcase is treated as a multi-card grid: its visible cards remain available to assistive technology, slideshow autoplay is disabled for this static grid, and misleading previous/next controls are omitted.
+- Pointer completion events are matched to the pointer that initiated the gesture, preventing a second pointer from prematurely ending a drag.
 - Added CI regression checks for renderer entrypoint, missing-renderer fallback, 12 renderer registrations, six skin registrations, media URL normalization and overlay slide height.
 - CI validates PHP syntax and package construction; live Joomla/browser verification remains outstanding.
 
