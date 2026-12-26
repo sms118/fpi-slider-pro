@@ -130,7 +130,7 @@ final class EngineRenderer
             $html .= '<nav class="fpi-thumbnail-nav" aria-label="Slide thumbnails">';
             foreach ($slides as $thumbIndex => $thumbSlide) {
                 if (!is_array($thumbSlide)) { continue; }
-                $thumbImage = self::safeUrl((string) ($thumbSlide['image'] ?? $thumbSlide['video_poster'] ?? ''));
+                $thumbImage = self::safeMedia((string) ($thumbSlide['image'] ?? $thumbSlide['video_poster'] ?? ''));
                 $thumbTitle = self::e((string) ($thumbSlide['title'] ?? ('Slide ' . ($thumbIndex + 1))));
                 $html .= '<button type="button" class="fpi-thumbnail-button' . ($thumbIndex === 0 ? ' is-active' : '') . '" data-fpi-thumb="' . (int) $thumbIndex . '" aria-label="' . $thumbTitle . '" aria-pressed="' . ($thumbIndex === 0 ? 'true' : 'false') . '">';
                 if ($thumbImage !== '') {
@@ -235,7 +235,10 @@ final class EngineRenderer
             return '';
         }
 
-        $resolved = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/') . '/' . ltrim($path, '/');
+        $root = rtrim(\\Joomla\\CMS\\Uri\\Uri::root(true), '/');
+        $rootPrefix = $root . '/';
+        $alreadyRooted = $root !== '' && ($path === $root || str_starts_with($path, $rootPrefix));
+        $resolved = $alreadyRooted ? $path : $root . '/' . ltrim($path, '/');
         if (isset($parts['query'])) {
             $resolved .= '?' . $parts['query'];
         }
