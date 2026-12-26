@@ -35,6 +35,35 @@ jobs:
               raise SystemExit('Module bootstrap does not load EngineRenderer before the layout')
           print('Visual engine entrypoint and bootstrap checks passed')
           PY
+      - name: Validate visual renderer and media URL invariants
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('mod_fpi_slider_pro')
+          engine = (root / 'src/Visual/EngineRenderer.php').read_text()
+          abstract = (root / 'src/Visual/Renderers/AbstractRenderer.php').read_text()
+          template = (root / 'tmpl/default.php').read_text()
+          registry = (root / 'src/Visual/Renderers/RendererRegistry.php').read_text()
+          skins = Path('lib_fpi_slider_pro/src/Visual/SkinRegistry.php').read_text()
+          if "$thumbImage = self::safeMedia(" not in engine:
+              raise SystemExit('Thumbnail image URLs must use safeMedia normalization')
+          for source, label in ((engine, 'EngineRenderer'), (abstract, 'AbstractRenderer')):
+              if '$alreadyRooted' not in source or 'str_starts_with($path, $rootPrefix)' not in source:
+                  raise SystemExit(f'{label} must avoid double-prefixing Joomla subdirectory paths')
+          if "class_exists(\\FpiSliderPro\\Site\\Visual\\EngineRenderer::class, false)" not in template:
+              raise SystemExit('Template visual-engine class check is missing')
+          if "falling back to the legacy renderer" not in template:
+              raise SystemExit('Missing-renderer fallback must preserve legacy output')
+          renderer_count = len(re.findall(r"=>[A-Za-z0-9_]+Renderer::class", registry))
+          skin_count = len(re.findall(r"'(?:dark_luxury|clean_minimal|glass_modern|bold_editorial|corporate_premium|neon_creative)'\\s*=>", skins))
+          if renderer_count != 12:
+              raise SystemExit(f'Expected 12 registered renderers, found {renderer_count}')
+          if skin_count != 6:
+              raise SystemExit(f'Expected 6 registered skins, found {skin_count}')
+          print('Renderer, media URL, fallback, 12-engine and 6-skin checks passed')
+          PY
       - name: Validate cache-busting asset versions
         shell: bash
         run: |
