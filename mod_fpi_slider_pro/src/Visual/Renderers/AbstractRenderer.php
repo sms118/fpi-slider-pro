@@ -60,7 +60,7 @@ abstract class AbstractRenderer implements RendererInterface
             return $validated;
         }
 
-        $root = rtrim(\\Joomla\\CMS\\Uri\\Uri::root(true), '/');
+        $root = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/');
         $path = (string) ($parts['path'] ?? '');
 
         if ($path === '') {
