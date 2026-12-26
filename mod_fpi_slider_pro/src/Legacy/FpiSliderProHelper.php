@@ -746,7 +746,18 @@ class FpiSliderProHelper
             return '';
         }
 
-        return rtrim(Uri::root(true), '/') . '/' . ltrim($p, '/');
+        $root = rtrim(Uri::root(true), '/');
+        $rootPrefix = $root . '/';
+        $alreadyRooted = $root !== '' && ($path === $root || str_starts_with($path, $rootPrefix));
+        $resolved = $alreadyRooted ? $path : $root . '/' . ltrim($path, '/');
+        if (isset($parsed['query'])) {
+            $resolved .= '?' . $parsed['query'];
+        }
+        if (isset($parsed['fragment'])) {
+            $resolved .= '#' . $parsed['fragment'];
+        }
+
+        return $resolved;
     }
 
     private function sanitizeRichText(string $html, int $max): string
