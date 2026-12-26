@@ -126,7 +126,6 @@
 @media(max-width:767px){.fpi-visual-engine{border-radius:var(--fpi-v-radius)}.fpi-skin-glass_modern .fpi-engine-copy{backdrop-filter:blur(8px)}}
 
 /* Security/accessibility: render the existing responsive layer model in every visual engine. */
-.fpi-visual-engine .fpi-engine-slide{position:relative}
 .fpi-visual-engine .fpi-slider-pro__layers{position:absolute;inset:0;z-index:5;pointer-events:none}
 .fpi-visual-engine .fpi-slider-pro__layer{position:absolute;pointer-events:auto;max-width:90%;text-shadow:0 2px 8px rgba(0,0,0,.35)}
 .fpi-visual-engine .fpi-engine-slide.is-active .fpi-anim-none{opacity:1}
@@ -159,7 +158,6 @@
 @media(prefers-reduced-motion:reduce){.fpi-visual-engine .fpi-slider-pro__layer,.fpi-motion-parallax .fpi-engine-media,.fpi-motion-morph .fpi-engine-media-wrap,.fpi-motion-three_d .fpi-engine-slide{animation:none!important;transition:none!important;transform:none!important;clip-path:none!important}}
 
 /* Engine overlays: the existing responsive layer model is rendered by every visual engine. */
-.fpi-visual-engine .fpi-engine-slide{position:relative}
 .fpi-visual-engine .fpi-slider-pro__layers{position:absolute;inset:0;z-index:5;pointer-events:none}
 .fpi-visual-engine .fpi-slider-pro__layer{position:absolute;pointer-events:auto;max-width:90%;text-shadow:0 2px 8px rgba(0,0,0,.35)}
 .fpi-visual-engine .fpi-engine-slide.is-active .fpi-anim-none{opacity:1}
