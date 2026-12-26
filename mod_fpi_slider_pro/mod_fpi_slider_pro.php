@@ -68,7 +68,7 @@ try {
         // missing/invalid joomla.asset.json must never leave the slider unstyled.
         // Uri::root(true) also preserves installations in a subdirectory.
         $mediaBase = rtrim(Uri::root(true), '/') . '/media/mod_fpi_slider_pro';
-        $assetVersion = '13.1.8';
+        $assetVersion = '13.1.9';
 
         $wa->registerAndUseStyle(
             'mod_fpi_slider_pro.direct-style',
