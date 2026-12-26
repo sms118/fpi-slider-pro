@@ -16,7 +16,8 @@
     const track = root.querySelector('[data-fpi-track]');
     const scrollEngines = ['product_showcase', 'horizontal_cards', 'portfolio_slider'];
     const isScrollLayout = scrollEngines.includes(root.dataset.fpiEngine);
-    const isMultiCardLayout = isScrollLayout || root.dataset.fpiEngine === 'bento_showcase';\n    const isStaticGrid = root.dataset.fpiEngine === 'bento_showcase';
+    const isMultiCardLayout = isScrollLayout || root.dataset.fpiEngine === 'bento_showcase';
+    const isStaticGrid = root.dataset.fpiEngine === 'bento_showcase';
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pauseOnHover = root.dataset.pauseOnHover !== '0';
     const loop = root.dataset.loop !== '0';
