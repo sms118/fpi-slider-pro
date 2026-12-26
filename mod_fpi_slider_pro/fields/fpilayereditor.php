@@ -46,11 +46,11 @@ class JFormFieldFpilayereditor extends FormField
             // the editor stylesheet when the extension registry is incomplete.
             $wa->registerAndUseStyle(
                 'mod_fpi_slider_pro.direct-layer-editor-style',
-                $mediaBase . '/css/fpi-layer-editor.css?v=13.1.5'
+                $mediaBase . '/css/fpi-layer-editor.css?v=13.1.9'
             );
             $wa->registerAndUseScript(
                 'mod_fpi_slider_pro.direct-layer-editor-script',
-                $mediaBase . '/js/fpi-layer-editor.js?v=13.1.5',
+                $mediaBase . '/js/fpi-layer-editor.js?v=13.1.9',
                 [],
                 ['defer' => true]
             );
