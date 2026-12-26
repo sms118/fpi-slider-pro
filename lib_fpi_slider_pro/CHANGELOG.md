@@ -1,3 +1,6 @@
+## 13.1.9 — 2026-12-26
+- No library API changes. This release aligns the shared-library package version with the module, Ajax plugin and package release.
+
 # FPI Slider Pro Shared Library Changelog
 
 ## 13.1.3 — 2026-12-25
