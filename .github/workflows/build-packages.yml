@@ -57,12 +57,19 @@ jobs:
           if "falling back to the legacy renderer" not in template:
               raise SystemExit('Missing-renderer fallback must preserve legacy output')
           renderer_count = len(re.findall(r"=>[A-Za-z0-9_]+Renderer::class", registry))
-          skin_count = len(re.findall(r"'(?:dark_luxury|clean_minimal|glass_modern|bold_editorial|corporate_premium|neon_creative)'\s*=>", skins))
+          skin_count = sum(f"'{name}' =>" in skins for name in ('dark_luxury','clean_minimal','glass_modern','bold_editorial','corporate_premium','neon_creative'))
           if renderer_count != 12:
               raise SystemExit(f'Expected 12 registered renderers, found {renderer_count}')
           if skin_count != 6:
               raise SystemExit(f'Expected 6 registered skins, found {skin_count}')
-          print('Renderer, media URL, fallback, 12-engine and 6-skin checks passed')
+          css = (root / 'media/css/fpi-visual-engines.css').read_text()
+          for engine in ('cinematic_hero','fullscreen_gallery','video_showcase'):
+              selector = f'.fpi-engine-{engine} .fpi-engine-slide.is-active'
+              if selector not in css:
+                  raise SystemExit(f'Missing non-collapsing active slide rule for {engine}')
+          if 'min-height:inherit' not in css:
+              raise SystemExit('Overlay engine active slides must inherit track height')
+          print('Renderer, media URL, fallback, 12-engine, 6-skin and slide-height checks passed')
           PY
       - name: Validate cache-busting asset versions
         shell: bash
