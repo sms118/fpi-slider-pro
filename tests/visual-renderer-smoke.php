@@ -24,7 +24,7 @@ namespace {
     require_once $root . '/mod_fpi_slider_pro/src/Visual/EngineRenderer.php';
     require_once $root . '/mod_fpi_slider_pro/src/Legacy/FpiSliderProHelper.php';
 
-    $mediaHelper = new \\FpiSliderProHelper(new \\stdClass());
+    $mediaHelper = new \FpiSliderProHelper(new \stdClass());
     foreach ([
         'images/demo.jpg' => '/cms/images/demo.jpg',
         '/cms/images/demo.jpg' => '/cms/images/demo.jpg',
