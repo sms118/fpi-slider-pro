@@ -89,6 +89,12 @@ namespace {
         throw new RuntimeException('Media elements are not configured to fill their frame.');
     }
 
+    if (substr_count($visualCss, '.fpi-visual-engine .fpi-engine-slide{position:relative}') !== 0) {
+        throw new RuntimeException('A global visual-engine rule overrides the base absolute slide stacking.');
+    }
+    if (!str_contains($visualCss, '.fpi-engine-slide{position:absolute;inset:0;')) {
+        throw new RuntimeException('Base visual-engine slides must retain absolute stacking.');
+    }
     $combinations = 0;
     foreach (array_keys($engines) as $engine) {
         $definition = \FpiSliderPro\Library\Visual\EngineRegistry::get($engine);
