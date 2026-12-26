@@ -19,6 +19,9 @@ jobs:
           set -euo pipefail
           find mod_fpi_slider_pro lib_fpi_slider_pro plg_ajax_fpiimport -name '*.php' -print0 | xargs -0 -n1 php -l
           php -l script.php
+      - name: Smoke-test all 12 visual renderers
+        run: php tests/visual-renderer-smoke.php
+
       - name: Validate visual engine entrypoint
         shell: bash
         run: |
