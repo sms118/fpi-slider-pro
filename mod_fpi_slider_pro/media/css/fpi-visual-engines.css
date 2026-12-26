@@ -293,7 +293,16 @@
    slide must retain the track's height or the media wrapper collapses to zero. */
 .fpi-engine-cinematic_hero .fpi-engine-slide.is-active,
 .fpi-engine-fullscreen_gallery .fpi-engine-slide.is-active,
-.fpi-engine-video_showcase .fpi-engine-slide.is-active{min-height:inherit}
+/* Overlay engines must give their active slide a real containing block.
+   Absolute media/caption children otherwise collapse the slide to intrinsic content size. */
+.fpi-engine-cinematic_hero .fpi-engine-slide.is-active,
+.fpi-engine-fullscreen_gallery .fpi-engine-slide.is-active,
+.fpi-engine-video_showcase .fpi-engine-slide.is-active{width:100%;height:100%;min-height:inherit}
+.fpi-engine-cinematic_hero .fpi-engine-media-wrap,
+.fpi-engine-fullscreen_gallery .fpi-fullscreen-frame,
+.fpi-engine-video_showcase .fpi-engine-media-wrap{width:100%;height:100%}
+.fpi-visual-engine .fpi-engine-media-wrap>.fpi-engine-media{display:block;width:100%!important;height:100%!important;max-width:none!important;object-fit:var(--fpi-engine-object-fit,cover)}
+
 
 /* Horizontal product and portfolio tracks must remain user-scrollable. */
 .fpi-engine-product_showcase .fpi-engine-track,
