@@ -142,7 +142,7 @@ final class EngineRenderer
             }
             $html .= '</nav>';
         }
-        if (count($slides) > 1 && ($showNavigation || $showPagination || $showPlayPause || $showFullscreen || !empty($engineSettings['show_counter']))) {
+        if ($engine !== 'bento_showcase' && count($slides) > 1 && ($showNavigation || $showPagination || $showPlayPause || $showFullscreen || !empty($engineSettings['show_counter']))) {
             $html .= '<div class="fpi-engine-controls">';
             if ($showNavigation) $html .= '<button type="button" data-fpi-prev aria-label="Previous slide">‹</button>';
             if (($showPagination && $paginationType === 'fraction') || !empty($engineSettings['show_counter'])) $html .= '<span data-fpi-counter>01 / ' . sprintf('%02d', count($slides)) . '</span>';
