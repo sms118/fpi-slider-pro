@@ -60,14 +60,18 @@ abstract class AbstractRenderer implements RendererInterface
             return $validated;
         }
 
-        $root = rtrim(\Joomla\CMS\Uri\Uri::root(true), '/');
+        $root = rtrim(\\Joomla\\CMS\\Uri\\Uri::root(true), '/');
         $path = (string) ($parts['path'] ?? '');
 
         if ($path === '') {
             return '';
         }
 
-        $resolved = $root . '/' . ltrim($path, '/');
+        // getMediaUrl() can already return an installation-root path. Avoid
+        // prefixing the Joomla subdirectory twice when normalizing it again.
+        $rootPrefix = $root . '/';
+        $alreadyRooted = $root !== '' && ($path === $root || str_starts_with($path, $rootPrefix));
+        $resolved = $alreadyRooted ? $path : $root . '/' . ltrim($path, '/');
 
         if (isset($parts['query'])) {
             $resolved .= '?' . $parts['query'];
