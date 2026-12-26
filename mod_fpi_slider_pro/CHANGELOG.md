@@ -7,6 +7,8 @@
 - Product Showcase and Portfolio Slider tracks now support native horizontal scrolling and scroll snapping instead of clipping the cards with `overflow:hidden`.
 - Bento Showcase is treated as a multi-card grid: its visible cards remain available to assistive technology, slideshow autoplay is disabled for this static grid, and misleading previous/next controls are omitted.
 - Pointer completion events are matched to the pointer that initiated the gesture, preventing a second pointer from prematurely ending a drag.
+- Corrected the media-radius token contract: per-engine radius overrides now target the dedicated media token, and the shared media wrapper consumes that token while preserving each skin's general corner radius.
+- Expanded renderer regression coverage to all 72 engine/skin combinations, both Joomla-relative and already-rooted media paths, all 12 engine CSS families, six distinct skin token sets, and the media-radius override.
 - Added CI regression checks for renderer entrypoint, missing-renderer fallback, 12 renderer registrations, six skin registrations, media URL normalization and overlay slide height.
 - CI validates PHP syntax and package construction; live Joomla/browser verification remains outstanding.
 
